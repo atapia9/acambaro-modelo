@@ -13,7 +13,7 @@ DEPLOY_PATH="${DEPLOY_PATH:-/var/www/piloto}"
 cd "$(git rev-parse --show-toplevel)"
 
 # Todo lo versionado, menos lo que solo sirve al repositorio.
-FILES="$(git ls-files | grep -vE '^(\.gitignore|\.github/|scripts/)')"
+FILES="$(git ls-files | grep -vE '^(\.gitignore|\.github/|scripts/|deploy/)')"
 
 echo "Publicando $(echo "$FILES" | wc -l | tr -d ' ') archivos (commit $(git rev-parse --short HEAD)) en $DEPLOY_HOST:$DEPLOY_PATH"
 

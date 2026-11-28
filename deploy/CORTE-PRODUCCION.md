@@ -1,0 +1,132 @@
+# Corte a producción: acambaro.com.mx de WordPress.com a la VM de GCP
+
+**Preparado:** 28 de noviembre de 2026. **Estado:** listo para ejecutar, **no ejecutado**.
+Esta carpeta (`deploy/`) no se publica en el sitio.
+
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+
+---
+
+## 0. Antes de decidir la fecha: lo que el sitio nuevo todavía no tiene
+
+El corte reemplaza la portada pública de WordPress por este modelo estático. Hoy el modelo:
+
+| Bloqueo | Detalle | Qué pasaría en producción |
+| :--- | :--- | :--- |
+| **Directorio de ejemplo** | `data/directorio.json` tiene 8 fichas y las 8 son ficticias (`ficticio: true`). | El público vería negocios de ejemplo en la portada de `acambaro.com.mx`. |
+| ~~Formularios sin envío~~ **Resuelto en código** | Diagnóstico y levantamiento envían a `/api/*`, al receptor `deploy/formularios/`. | Falta instalarlo en la VM: `deploy/formularios/INSTALAR.md`. Hazlo antes del corte. |
+| **Decisión registrada distinta** | `docs/decision-dueno-de-la-ficha.md` dice que WordPress es dueño de la ficha publicada y de los formularios. | Habría que actualizar esa decisión, o el corte la contradice. |
+| **Sin `sitemap.xml` ni contenido del blog** | Las 9 entradas y las páginas `/contacto/`, `/about/` y `/preguntas-frecuentes/` siguen solo en WordPress. | El Caddyfile las manda a WordPress.com (ver §2) para no romperlas, pero Google las verá en otro dominio. |
+
+Con el receptor instalado ya no se pierden prospectos. Lo que sigue pendiente es de contenido (fichas reales) y de
+decisión (actualizar `docs/decision-dueno-de-la-ficha.md`).
+
+---
+
+## 1. Qué se mueve y qué no
+
+| Registro | Hoy | Después del corte |
+| :--- | :--- | :--- |
+| `@` A | 192.0.78.24 / .25 (WordPress, protegido) | **35.209.123.194** (registro propio que reemplaza a los de WordPress) |
+| `www` | Lo cubre el comodín `*` → `acambaro.com.mx` | Igual, más un CNAME `www` explícito (recomendado) |
+| `piloto` A | 35.209.123.194 | Sin cambio |
+| MX, SPF, DKIM de Proton, DMARC | Proton Mail | **Sin cambio**: el correo no se interrumpe |
+| `resend._domainkey`, `send`, `rsend` | Resend | Sin cambio |
+| Verificaciones de Google, Bing y OpenAI | TXT y CNAME | Sin cambio |
+| Comodín `*` → `acambaro.com.mx` | Apunta a WordPress | Apuntará a la VM. Caddy solo responde a los nombres configurados. |
+
+El dominio sigue registrado en WordPress.com con sus mismos servidores DNS. Solo cambia a dónde apunta la raíz.
+
+---
+
+## 2. Qué hace el nuevo Caddyfile (`deploy/caddy/Caddyfile.produccion` + `deploy/caddy/sitio.caddy`)
+
+Ya se validó y se probó en la VM con una copia temporal:
+
+- `acambaro.com.mx` sirve `/var/www/piloto`, la misma carpeta que ya publica GitHub Actions.
+- `/api/*` va al receptor de formularios. El bloque común vive en `/etc/caddy/sitio.caddy`, que se instala con
+  `deploy/formularios/INSTALAR.md` (paso 3). Si ya hiciste esa instalación, el corte solo cambia el `Caddyfile`.
+- `www.acambaro.com.mx` redirige con 301 a `acambaro.com.mx`.
+- `piloto.acambaro.com.mx` sigue funcionando igual.
+- `/aviso-de-privacidad/` va con 301 a `/aviso-de-privacidad.html`, y `/diagnostico/` a `/sdda/diagnostico.html`.
+- Cualquier ruta que no exista en el sitio nuevo (entradas del blog, `/contacto/`, `/feed/`, `/wp-content/...`) va con
+  **302** a `https://jatapia99-tvcaz.wordpress.com` con la misma ruta. Es temporal: cuando el contenido se migre o se
+  descarte, ese bloque se cambia por un 404.
+
+Caddy emite solo los certificados de `acambaro.com.mx` y `www`, en cuanto el DNS apunta a la VM.
+
+---
+
+## 3. Pasos del corte (unos 20 minutos más la propagación)
+
+### Paso 1. WordPress.com: cambiar el dominio principal (obligatorio y primero)
+
+En WordPress.com → **Mejoras → Dominios** del sitio, marca `jatapia99-tvcaz.wordpress.com` como **dominio principal**.
+
+> **Por qué primero:** hoy `jatapia99-tvcaz.wordpress.com` redirige a `acambaro.com.mx` (comprobado: 301). Si el DNS
+> cambia antes, el sitio nuevo mandaría lo faltante a WordPress, y WordPress lo devolvería al sitio nuevo: un bucle.
+
+Comprobación: `curl -sI https://jatapia99-tvcaz.wordpress.com/contacto/` debe dar `200`, no `301`.
+
+### Paso 2. VM: instalar el Caddyfile (desde Cloud Shell, con `sudo`)
+
+Desde esta Mac, sube el archivo:
+
+```bash
+scp ~/ACA-2026/acambaro-modelo/deploy/caddy/Caddyfile.produccion piloto-web:/tmp/Caddyfile
+```
+
+En la VM (`gcloud compute ssh piloto-web --zone=us-central1-a`):
+
+```bash
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.piloto.bak
+sudo install -m 644 /tmp/Caddyfile /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+```
+
+Mientras el DNS siga apuntando a WordPress, Caddy reintentará los certificados nuevos sin afectar al piloto.
+
+### Paso 3. DNS en WordPress.com: apuntar la raíz
+
+En **Dominios → acambaro.com.mx → Registros DNS → Agregar registro**:
+
+1. Tipo **A**, nombre vacío (`@`), valor `35.209.123.194`, TTL `300`. Reemplaza automáticamente los A de WordPress.
+2. Opcional, recomendado: tipo **CNAME**, nombre `www`, valor `acambaro.com.mx.`. Así `www` ya no depende del comodín.
+
+No borres ni edites ningún otro registro.
+
+### Paso 4. Verificar (después de 5 a 30 minutos)
+
+```bash
+dig +short acambaro.com.mx @1.1.1.1
+```
+
+Debe responder solo `35.209.123.194`.
+
+```bash
+for u in https://acambaro.com.mx/ https://www.acambaro.com.mx/ https://acambaro.com.mx/sdda/ https://acambaro.com.mx/contacto/ https://piloto.acambaro.com.mx/; do printf "%-40s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$u"; done
+```
+
+Esperado: `200`, `301 → acambaro.com.mx`, `200`, `302 → wordpress.com`, `200`.
+
+También prueba que el correo sigue llegando: envía un mensaje a tu dirección `@acambaro.com.mx` desde otra cuenta.
+
+### Paso 5. Después del corte
+
+- Cambia la verificación del workflow (`.github/workflows/deploy-piloto.yml`) para que pruebe `https://acambaro.com.mx`.
+- En Google Search Console, sube un `sitemap.xml` del sitio nuevo cuando exista.
+- Cuando el contenido de WordPress se haya migrado o descartado, cambia el bloque `handle @falta` por un 404 y decide
+  qué hacer con el sitio de WordPress.com.
+
+---
+
+## 4. Vuelta atrás (menos de 10 minutos)
+
+1. En los registros DNS de WordPress.com, **borra el A de `@`** que agregaste (y el CNAME `www`, si lo agregaste).
+   Vuelven solos los A de WordPress.
+2. Vuelve a marcar `acambaro.com.mx` como dominio principal del sitio de WordPress.com.
+3. La VM puede quedarse con el Caddyfile nuevo sin causar daño. Para dejarla como antes:
+   `sudo cp /etc/caddy/Caddyfile.piloto.bak /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
+
+El TTL de la raíz es de 300 segundos, así que la vuelta atrás se propaga en minutos.

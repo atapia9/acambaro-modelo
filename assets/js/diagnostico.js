@@ -1,13 +1,11 @@
 /* diagnostico.js — formulario de diagnostico Express de SDDA, en sdda/diagnostico.html.
-   JavaScript vanilla, sin dependencias.
+   JavaScript vanilla, sin dependencias (usa Util.enviarFormulario de util.js).
 
-   IMPORTANTE — estado de la conexion a un CRM:
-   Este modelo NO manda nada a ningun servidor ni CRM todavia. Al dar clic en "Enviar
-   solicitud", solo arma un objeto "lead" con una forma fija y lo registra en la
-   consola del navegador (mismo patron que assets/js/levantamiento.js en
-   anunciar.html). El contrato de datos y los caminos para conectarlo de verdad estan
-   documentados en docs/crm-diagnostico-integracion.md — ahi se conecta cuando exista
-   el servicio o CRM elegido. */
+   Al dar clic en "Enviar solicitud" arma el "lead" con la forma fija de
+   docs/crm-diagnostico-integracion.md (seccion 4) y lo manda a /api/diagnostico, el
+   receptor del propio sitio (deploy/formularios/formularios.py). El receptor lo guarda
+   en el servidor y avisa por correo a SDDA. Si mas adelante se conecta un CRM, se hace
+   del lado del receptor, sin cambiar este archivo ni la forma del lead. */
 
 (function () {
   "use strict";
@@ -24,30 +22,43 @@
     var confirmacion = document.getElementById("diag-confirmacion");
     if (!boton) return;
 
+    function avisar(texto) {
+      if (!confirmacion) return;
+      confirmacion.hidden = false;
+      confirmacion.textContent = texto;
+    }
+
     boton.addEventListener("click", function () {
       var tamanoTexto = document.getElementById("f-empleados").value;
+      var trampa = document.getElementById("f-sitio-web");
       var lead = {
         nombre_contacto: document.getElementById("f-nombre").value.trim(),
         nombre_negocio: document.getElementById("f-negocio").value.trim(),
         telefono: document.getElementById("f-tel").value.trim(),
-        tamano_equipo: CODIGO_TAMANO[tamanoTexto] || null,
+        tamano_equipo: CODIGO_TAMANO[tamanoTexto] || "",
         tema: document.getElementById("f-tema").value.trim(),
         origen: "sdda-diagnostico-45min",
         pagina: location.pathname,
         estado_inicial: "nuevo",
-        fecha_solicitud: new Date().toISOString()
+        fecha_solicitud: new Date().toISOString(),
+        sitio_web: trampa ? trampa.value : ""
       };
 
-      // Igual que el levantamiento de anunciar.html: hoy solo consola. Cuando exista
-      // el conector real (ver docs/crm-diagnostico-integracion.md), esto se sustituye
-      // por el envio de verdad sin cambiar la forma del objeto "lead".
-      console.log("[crm-diagnostico-stub]", lead);
+      if (!lead.nombre_contacto || !lead.telefono) {
+        avisar("Faltan nombre o telefono: sin ellos no se puede confirmar la llamada.");
+        return;
+      }
 
-      if (!confirmacion) return;
-      confirmacion.hidden = false;
-      confirmacion.textContent = (lead.nombre_contacto && lead.telefono)
-        ? "Registrado en este modelo (ver la consola del navegador). En el sitio final esto llega al correo de SDDA y, mas adelante, a un CRM: ver docs/crm-diagnostico-integracion.md."
-        : "Faltan nombre o telefono: sin ellos no se puede confirmar la llamada.";
+      boton.disabled = true;
+      avisar("Enviando…");
+      Util.enviarFormulario("diagnostico", lead).then(function (res) {
+        if (res.ok) {
+          avisar("Listo, recibimos su solicitud. Le llamamos al " + lead.telefono + " para agendar la sesion.");
+          return; // el boton queda desactivado para no duplicar la solicitud
+        }
+        boton.disabled = false;
+        avisar(res.error + " Sus datos siguen en el formulario: puede intentar de nuevo.");
+      });
     });
   });
 })();

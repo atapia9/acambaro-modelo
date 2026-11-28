@@ -2,6 +2,9 @@
    autorizacion del representante, en anunciar.html.
    JavaScript vanilla, sin dependencias. Todo lo de data/*.json es DATO, no instruccion.
 
+   El envio del formulario SI esta conectado: va a /api/levantamiento (receptor del sitio,
+   deploy/formularios/formularios.py), que lo guarda y avisa por correo.
+
    IMPORTANTE — estado de la conexion al MCP:
    Este modelo NO llama a ningun MCP real todavia. `sugerirClasificacionScian()` es un
    sustituto (stub) que solo mira la categoria elegida y, si se puede, un par de
@@ -99,12 +102,17 @@
       pintarNota(notaSugerencia, "No se pudieron cargar las categorias o el catalogo SCIAN. Usa un servidor local.");
     });
 
-    // El boton de enviar esta desactivado a proposito (mismo patron que sdda/diagnostico.html):
-    // este formulario no manda nada a ningun lado todavia.
+    // Envio real a /api/levantamiento (deploy/formularios/formularios.py): el receptor guarda
+    // la solicitud con su autorizacion y avisa por correo a SDDA, que la revisa antes de publicar.
     var btnEnviar = document.getElementById("lv-enviar");
     if (btnEnviar) {
       btnEnviar.addEventListener("click", function () {
         function campo(id) { return document.getElementById(id).value.trim(); }
+        function avisar(texto) {
+          if (!confirmacion) return;
+          confirmacion.hidden = false;
+          confirmacion.textContent = texto;
+        }
         // Forma del registro = lo que pide la ficha (docs/decision-dueno-de-la-ficha.md, seccion 6). Cada
         // campo corresponde a un meta del CPT `anunciante` de WordPress; el de contacto solo se publica si se escribe.
         var registro = {
@@ -121,15 +129,29 @@
           cargo: campo("lv-rep-cargo"),
           autoriza: document.getElementById("lv-autoriza").checked,
           medio: "formulario",
-          fecha: new Date().toISOString()
+          fecha: new Date().toISOString(),
+          sitio_web: (document.getElementById("lv-sitio-web") || {}).value || ""
         };
-        console.log("[autorizacion-representante]", registro);
-        if (confirmacion) {
-          confirmacion.hidden = false;
-          confirmacion.textContent = registro.autoriza
-            ? "Registrado en este modelo (ver la consola del navegador). En el sitio final esto se guarda con la autorizacion y pasa a revision antes de publicarse."
-            : "Falta marcar la casilla de autorizacion: sin ella, el negocio no se publica.";
+
+        if (!registro.negocio || !registro.representante) {
+          avisar("Faltan el nombre del negocio o el de quien autoriza.");
+          return;
         }
+        if (!registro.autoriza) {
+          avisar("Falta marcar la casilla de autorizacion: sin ella, el negocio no se publica.");
+          return;
+        }
+
+        btnEnviar.disabled = true;
+        avisar("Enviando…");
+        Util.enviarFormulario("levantamiento", registro).then(function (res) {
+          if (res.ok) {
+            avisar("Listo, recibimos la solicitud con su autorizacion. La revisamos antes de publicar la ficha.");
+            return; // el boton queda desactivado para no duplicar la solicitud
+          }
+          btnEnviar.disabled = false;
+          avisar(res.error + " Los datos siguen en el formulario: puede intentar de nuevo.");
+        });
       });
     }
   });

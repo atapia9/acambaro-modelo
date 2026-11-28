@@ -1,0 +1,36 @@
+# Bloque comun del sitio. Va en /etc/caddy/sitio.caddy y lo importan
+# Caddyfile.piloto (hoy) y Caddyfile.produccion (despues del corte).
+# Instrucciones: deploy/CORTE-PRODUCCION.md y deploy/formularios/INSTALAR.md
+
+(sitio) {
+	root * /var/www/piloto
+	encode gzip
+
+	# Formularios: el receptor corre en la misma VM (deploy/formularios/formularios.py).
+	handle /api/* {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy 127.0.0.1:8090
+	}
+
+	# Paginas del WordPress que ya tienen equivalente en el sitio nuevo.
+	redir /aviso-de-privacidad  /aviso-de-privacidad.html 301
+	redir /aviso-de-privacidad/ /aviso-de-privacidad.html 301
+	redir /diagnostico          /sdda/diagnostico.html 301
+	redir /diagnostico/         /sdda/diagnostico.html 301
+
+	# Mientras dure la transicion, lo que no exista aqui sigue viviendo en WordPress.com
+	# (entradas del blog, /contacto/, /feed/, imagenes de /wp-content/). Cuando ya no haga
+	# falta, cambia este bloque por un 404 normal.
+	@falta not file {
+		try_files {path} {path}/index.html
+	}
+	handle @falta {
+		redir https://jatapia99-tvcaz.wordpress.com{uri} 302
+	}
+
+	handle {
+		file_server
+	}
+}

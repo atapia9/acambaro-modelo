@@ -1,9 +1,17 @@
 # Recoleccion de leads del diagnostico Express — estado y propuesta de integracion a un CRM
 
 **Fecha:** 17 de septiembre de 2026.
-**Estado: NO conectado.** Lo que hay en el prototipo es un sustituto local (stub) que
-arma el dato y lo registra en la consola del navegador; no se manda a ningun correo,
-formulario de terceros ni CRM todavia.
+**Actualizacion del 28 de noviembre de 2026: conectado por correo, todavia sin CRM.**
+Se eligio una variante de la opcion B de la seccion 5: un receptor propio en la misma VM
+del sitio (`deploy/formularios/formularios.py`), en `/api/diagnostico` del mismo dominio.
+Guarda cada lead en el servidor y avisa por correo con Resend. Como el envio va al mismo
+dominio, la CSP no cambio. El contrato de la seccion 4 se mantuvo. La nota de privacidad
+de la seccion 7 ya se aplico en `aviso-de-privacidad.html`. El CRM sigue pendiente y se
+conectaria del lado del receptor. Lo que sigue abajo es el estado original.
+
+**Estado original (17 de septiembre de 2026): NO conectado.** Lo que habia en el prototipo
+era un sustituto local (stub) que armaba el dato y lo registraba en la consola del
+navegador; no se mandaba a ningun correo, formulario de terceros ni CRM.
 
 Mismo patron que ya se uso para la clasificacion SCIAN de `anunciar.html` — ver
 `docs/mcp-clasificacion-integracion.md` — aplicado ahora al formulario de

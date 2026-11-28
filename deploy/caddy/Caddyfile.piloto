@@ -1,0 +1,8 @@
+# /etc/caddy/Caddyfile ANTES del corte: solo el piloto, ya con los formularios.
+# Requiere /etc/caddy/sitio.caddy. Instrucciones: deploy/formularios/INSTALAR.md
+
+import /etc/caddy/sitio.caddy
+
+piloto.acambaro.com.mx {
+	import sitio
+}

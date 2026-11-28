@@ -1,0 +1,17 @@
+# /etc/caddy/Caddyfile DESPUES del corte a produccion de acambaro.com.mx
+# Requiere /etc/caddy/sitio.caddy. Instrucciones: deploy/CORTE-PRODUCCION.md
+
+import /etc/caddy/sitio.caddy
+
+acambaro.com.mx {
+	import sitio
+}
+
+www.acambaro.com.mx {
+	redir https://acambaro.com.mx{uri} 301
+}
+
+# El piloto sigue disponible para pruebas.
+piloto.acambaro.com.mx {
+	import sitio
+}
