@@ -10,7 +10,8 @@
   <meta http-equiv="Expires" content="0">
   <title>Directorio de negocios de Acambaro — acambaro.com.mx</title>
   <meta name="description" content="Directorio local de negocios y servicios de Acambaro, Guanajuato, por categoria. Modelo de prueba: los negocios marcados como de ejemplo son ficticios.">
-  <link rel="stylesheet" href="assets/css/estilo.css?v=5">
+  <link rel="icon" href="assets/img/logo-acambaro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=6">
   <script src="assets/js/tema.js?v=1" defer></script>
   <script src="assets/js/clima.js?v=1" defer></script>
 </head>
@@ -20,13 +21,13 @@
   <div class="clima" aria-live="polite">
     <div class="contenedor">
       <span id="clima-texto">Clima: cargando…</span>
-      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener" target="_blank">Datos: Open-Meteo</a>
+      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Datos: Open-Meteo</a>
     </div>
   </div>
 
   <header class="cabecera">
     <div class="contenedor">
-      <a class="cabecera__marca" href="index.html">acambaro.com.mx</a>
+      <a class="cabecera__marca" href="index.html"><img class="cabecera__logo" src="assets/img/logo-acambaro.svg" alt="" width="44" height="44"><span>acambaro.com.mx</span></a>
       <span class="cabecera__lema">Directorio de negocios de Acambaro</span>
       <nav class="cabecera__nav" aria-label="Navegacion principal">
         <a href="index.html">Directorio</a>
@@ -49,7 +50,7 @@
       <h2 id="buscador-titulo" class="visualmente-oculto">Buscar en el directorio</h2>
       <form id="buscador" class="buscador" role="search" autocomplete="off">
         <label for="q" class="visualmente-oculto">Buscar negocio por nombre</label>
-        <input type="search" id="q" name="q" placeholder="Buscar por nombre (ej. tortilleria)">
+        <input type="search" id="q" maxlength="60" name="q" placeholder="Buscar por nombre (ej. tortilleria)">
         <label for="q-cat" class="visualmente-oculto">Ir a una categoria</label>
         <select id="q-cat" name="c">
           <option value="">Ver por categoria…</option>
@@ -103,7 +104,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/util.js?v=2"></script>
+  <script src="assets/js/util.js?v=3"></script>
   <script src="assets/js/espacios.js?v=3"></script>
   <script src="assets/js/directorio.js?v=5"></script>
 </body>

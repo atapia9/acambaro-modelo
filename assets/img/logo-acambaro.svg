@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 800 800" role="img" aria-label="acambaro.com.mx">
+  <!-- Isotipo de acambaro.com.mx (version vectorial plana del logo).
+       Azul: compas de dibujo con flecha de crecimiento. Ambar: hoja y trazo de la K.
+       El contorno blanco mantiene la marca legible sobre fondos oscuros o azules. -->
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="84" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M370 150 L105 625"/>
+    <path d="M370 150 L465 312"/>
+    <path d="M150 598 L262 540 L378 292 L420 378"/>
+    <path d="M222 432 L322 432"/>
+    <circle cx="370" cy="150" r="46"/>
+    <circle cx="105" cy="625" r="46"/>
+    <path d="M66 648 L112 748 L150 648 Z"/>
+    <path d="M322 468 L382 540 L655 150"/>
+    <path d="M545 222 C560 120 640 60 752 42 C752 150 720 240 600 272"/>
+    <path d="M548 410 L652 640 L534 640 L478 505"/>
+  </g>
+  <g fill="none" stroke="#1856a1" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M370 150 L105 625"/>
+    <path d="M370 150 L465 312"/>
+    <path d="M150 598 L262 540 L378 292 L420 378"/>
+    <path d="M222 432 L322 432"/>
+  </g>
+  <g fill="#1856a1" stroke="#1856a1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="370" cy="150" r="46"/>
+    <circle cx="105" cy="625" r="46"/>
+    <path d="M66 648 L112 748 L150 648 Z"/>
+  </g>
+  <g fill="none" stroke="#f0aa10" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M322 468 L382 540 L655 150"/>
+    <path d="M545 222 C560 120 640 60 752 42 C752 150 720 240 600 272"/>
+    <path d="M548 410 L652 640 L534 640 L478 505"/>
+  </g>
+  <circle cx="370" cy="150" r="16" fill="#ffffff" fill-opacity=".55"/>
+  <circle cx="105" cy="625" r="16" fill="#ffffff" fill-opacity=".55"/>
+</svg>

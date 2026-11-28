@@ -147,14 +147,24 @@ section { padding-block: 1.75rem; }
 .cabecera .contenedor {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 0.25rem 1rem;
 }
 .cabecera__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--azul-texto);
   text-decoration: none;
+}
+/* Isotipo vectorial (assets/img/logo-acambaro.svg). Su contorno blanco lo
+   mantiene visible en modo oscuro y sobre la barra azul de SDDA. */
+.cabecera__logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
 }
 .cabecera__lema {
   font-size: 0.85rem;

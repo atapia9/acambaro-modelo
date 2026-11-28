@@ -10,7 +10,8 @@
   <meta http-equiv="Expires" content="0">
   <title>Diagnostico Express gratuito de 45 minutos — SDDA</title>
   <meta name="description" content="Agende el diagnostico Express de SDDA: 45 minutos, sin costo, sin compromiso. Solicitud por formulario; le llamamos para agendar.">
-  <link rel="stylesheet" href="../assets/css/estilo.css?v=5">
+  <link rel="icon" href="../assets/img/logo-acambaro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/estilo.css?v=6">
   <script src="../assets/js/tema.js?v=1" defer></script>
   <script src="../assets/js/clima.js?v=1" defer></script>
 </head>
@@ -20,13 +21,13 @@
   <div class="clima" aria-live="polite">
     <div class="contenedor">
       <span id="clima-texto">Clima: cargando…</span>
-      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener" target="_blank">Datos: Open-Meteo</a>
+      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Datos: Open-Meteo</a>
     </div>
   </div>
 
   <header class="cabecera cabecera--sdda">
     <div class="contenedor">
-      <a class="cabecera__marca" href="index.html">SDDA</a>
+      <a class="cabecera__marca" href="index.html"><img class="cabecera__logo" src="../assets/img/logo-acambaro.svg" alt="" width="44" height="44"><span>SDDA</span></a>
       <span class="cabecera__lema">Servicios Digitales de Acambaro</span>
       <nav class="cabecera__nav" aria-label="Navegacion de SDDA">
         <a href="servicios.html">Servicios</a>
@@ -59,15 +60,15 @@
       <form class="formulario" aria-label="Solicitud de diagnostico">
         <p>
           <label for="f-nombre">Su nombre</label>
-          <input type="text" id="f-nombre" name="nombre" autocomplete="name">
+          <input type="text" id="f-nombre" maxlength="80" name="nombre" autocomplete="name">
         </p>
         <p>
           <label for="f-negocio">Nombre del negocio</label>
-          <input type="text" id="f-negocio" name="negocio">
+          <input type="text" id="f-negocio" maxlength="120" name="negocio">
         </p>
         <p>
           <label for="f-tel">Telefono</label>
-          <input type="tel" id="f-tel" name="telefono" autocomplete="tel">
+          <input type="tel" id="f-tel" maxlength="20" name="telefono" autocomplete="tel">
         </p>
         <p>
           <label for="f-empleados">Cuantas personas trabajan en el negocio</label>
@@ -81,7 +82,7 @@
         </p>
         <p>
           <label for="f-tema">Que le preocupa hoy del negocio</label>
-          <textarea id="f-tema" name="tema"></textarea>
+          <textarea id="f-tema" maxlength="1000" name="tema"></textarea>
         </p>
         <p class="campo-trampa" aria-hidden="true">
           <label for="f-sitio-web">No llene este campo</label>
@@ -112,7 +113,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/util.js?v=2"></script>
+  <script src="../assets/js/util.js?v=3"></script>
   <script src="../assets/js/diagnostico.js?v=2"></script>
 </body>
 </html>
