@@ -16,10 +16,18 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 Por cada envío válido: **1)** lo agrega a `/var/lib/formularios/<formulario>.jsonl` (una línea por envío) y
 **2)** manda un aviso por correo con Resend. Si el correo falla, el envío ya quedó guardado.
 
-Protecciones: solo escucha en `127.0.0.1` (Caddy le pasa `/api/*`), acepta solo JSON de hasta 16 KB, valida y
-recorta cada campo, ignora campos desconocidos, descarta en silencio los envíos que llenan el campo trampa
-oculto, acepta máximo 5 envíos por IP cada 10 minutos y 200 al día. Corre como usuario temporal sin
-privilegios, con el sistema de archivos en solo lectura salvo su carpeta de datos y un límite de 64 MB de memoria.
+Protecciones: solo escucha en `127.0.0.1` (Caddy le pasa únicamente `POST /api/diagnostico`,
+`POST /api/levantamiento` y `GET /api/salud`); solo acepta envíos cuyo encabezado `Origin` sea uno de los
+dominios del sitio (otra página no puede usar el navegador de sus visitantes para mandar formularios); exige
+`Content-Type: application/json` exacto y cuerpos de hasta 16 KB; corta las conexiones lentas a los 15 segundos;
+valida y recorta cada campo, ignora campos desconocidos, descarta en silencio los envíos que llenan el campo
+trampa oculto, acepta máximo 5 envíos por IP cada 10 minutos y 200 al día (si se llega al tope, manda **un**
+correo de alerta). Borra solos los envíos con más de `RETENCION_DIAS` días (365 por omisión). Corre como
+usuario temporal sin privilegios ni capacidades, con el sistema de archivos en solo lectura salvo su carpeta
+de datos, llamadas al sistema filtradas y un límite de 64 MB de memoria y 64 hilos.
+
+Caddy (`deploy/caddy/sitio.caddy`) agrega los encabezados de seguridad (HSTS, CSP con `frame-ancestors`,
+`nosniff`, etc.), responde 404 a archivos ocultos e internos y deja el resto del sitio en solo lectura.
 
 Las páginas no necesitan cambios en su política de seguridad: el envío va al mismo dominio (`connect-src 'self'`).
 
@@ -57,7 +65,8 @@ sudo install -m 600 -o root -g root /tmp/formularios.env.ejemplo /etc/formulario
 sudo nano /etc/formularios.env
 ```
 
-En `nano`, llena `RESEND_API_KEY` y `FORM_TO` (tu correo), revisa `FORM_FROM` y guarda con Ctrl+O, Enter, Ctrl+X.
+En `nano`, llena `RESEND_API_KEY` y `FORM_TO` (tu correo), revisa `FORM_FROM` y `RETENCION_DIAS`, y guarda con
+Ctrl+O, Enter, Ctrl+X.
 
 ```bash
 sudo systemctl daemon-reload
@@ -80,7 +89,8 @@ sudo systemctl reload caddy
 curl -s https://piloto.acambaro.com.mx/api/salud
 ```
 
-Debe responder `{"ok": true}`. `sitio.caddy` ya incluye las redirecciones hacia WordPress.com; en el piloto no
+Debe responder `{"ok": true}`. Si ya corriste `infra/endurecer-vm.sh` con esta versión, este paso ya está hecho.
+`sitio.caddy` ya incluye las redirecciones hacia WordPress.com; en el piloto no
 afectan nada, porque nadie enlaza ahí las rutas viejas.
 
 ## Paso 4. Publicar el sitio y probar
@@ -109,10 +119,11 @@ sudo truncate -s 0 /var/lib/formularios/diagnostico.jsonl /var/lib/formularios/l
 | Ver si hubo fallos de correo | `sudo journalctl -u formularios --since today --no-pager` |
 | Reiniciar el receptor | `sudo systemctl restart formularios` |
 | Cambiar la llave o el destinatario | `sudo nano /etc/formularios.env` y luego reiniciar |
-| Dejar una copia para respaldar | `sudo cp /var/lib/formularios/*.jsonl ~/ && sudo chown $USER ~/*.jsonl` |
+| Dejar una copia para respaldar | `sudo install -m 600 -o $USER /var/lib/formularios/*.jsonl ~/` |
 
-Los archivos de `/var/lib/formularios/` solo los puede leer root. Después de dejar la copia en tu carpeta de la VM,
-la bajas con `gcloud compute scp` desde Cloud Shell. Borra esa copia de la VM cuando ya la tengas.
+Los archivos de `/var/lib/formularios/` solo los puede leer root, y la copia queda legible solo para ti. Bájala
+con `gcloud compute scp` desde Cloud Shell y **bórrala de la VM** en cuanto la tengas (`rm ~/*.jsonl`): tiene
+datos personales. Guarda tu copia fuera de la VM con el mismo cuidado y respeta el mismo plazo de retención.
 
 Para actualizar `formularios.py` más adelante, repite los pasos 1 y 2 (sin volver a copiar `formularios.env`)
 y reinicia con `sudo systemctl restart formularios`.

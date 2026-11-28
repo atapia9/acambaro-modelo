@@ -17,10 +17,15 @@ formularios antes de que exista el receptor en la VM.
   `anunciar.html`), con aviso de privacidad actualizado. Probados de punta a punta con una copia temporal en la VM.
 - Receptor `deploy/formularios/` y Caddy `deploy/caddy/`.
 - Guía del corte a producción: `deploy/CORTE-PRODUCCION.md`.
+- Revisión de seguridad (27-nov-2026): rama al día con `main` (logo y endurecimiento); Caddy unificado en
+  `deploy/caddy/sitio.caddy` con encabezados de seguridad; el receptor exige el `Origin` del sitio y JSON exacto,
+  corta conexiones lentas, avisa por correo al llegar al tope diario y borra envíos de más de 365 días.
 
 ## Para retomar, en este orden
 
-1. **Instalar el receptor en la VM** con `deploy/formularios/INSTALAR.md`, pasos 2 y 3. Se corren con `sudo` dentro
+1. **Instalar el receptor en la VM** con `deploy/formularios/INSTALAR.md`, pasos 1 a 3 (vuelve a subir los
+   archivos: cambiaron en la revisión de seguridad). Si en su lugar corres `infra/endurecer-vm.sh` de esta rama,
+   el paso 3 (Caddy) ya queda hecho. Se corren con `sudo` dentro
    de la VM (`gcloud compute ssh piloto-web ...`), no en Cloud Shell. Los archivos se subieron a `/tmp` de la VM
    el 28 de noviembre; si la VM se reinició, `/tmp` se vació y hay que repetir el paso 1.
 2. Comprobar desde la Mac: `curl -s https://piloto.acambaro.com.mx/api/salud` debe responder `{"ok": true}`.

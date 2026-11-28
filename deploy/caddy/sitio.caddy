@@ -1,36 +1,70 @@
 # Bloque comun del sitio. Va en /etc/caddy/sitio.caddy y lo importan
 # Caddyfile.piloto (hoy) y Caddyfile.produccion (despues del corte).
 # Instrucciones: deploy/CORTE-PRODUCCION.md y deploy/formularios/INSTALAR.md
+#
+# Incluye el endurecimiento de infra/ (encabezados de seguridad, solo lectura salvo
+# los formularios, 404 a lo oculto). Todo va dentro de un solo `route` para que las
+# reglas se apliquen EN ESTE ORDEN y ninguna se salte a otra.
 
 (sitio) {
 	root * /var/www/piloto
-	encode gzip
+	encode zstd gzip
 
-	# Formularios: el receptor corre en la misma VM (deploy/formularios/formularios.py).
-	handle /api/* {
-		request_body {
+	header {
+		# HTTPS obligatorio por 1 año. Sin includeSubDomains: no forzar otros
+		# subdominios de acambaro.com.mx (correo, etc.) que no controla esta VM.
+		Strict-Transport-Security "max-age=31536000"
+		# Misma politica que el <meta> de cada pagina, mas lo que un <meta> no puede
+		# declarar. Los formularios usan fetch al mismo dominio: connect-src 'self'.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+
+	route {
+		# 1) Archivos ocultos y lo que no es del sitio: 404 (antes que el reenvio a WordPress).
+		@oculto path /.* */.* *.md *.sh *.py *.env *.bak *.yml *.jsonl
+		respond @oculto 404
+
+		# 2) Formularios: el receptor corre en la misma VM (deploy/formularios/formularios.py).
+		#    Solo POST a las dos rutas que existen; /api/salud solo GET. Lo demas de /api: 404.
+		@formulario {
+			path /api/diagnostico /api/levantamiento
+			method POST
+		}
+		@salud {
+			path /api/salud
+			method GET HEAD
+		}
+		request_body @formulario {
 			max_size 32KB
 		}
-		reverse_proxy 127.0.0.1:8090
-	}
+		reverse_proxy @formulario 127.0.0.1:8090
+		reverse_proxy @salud 127.0.0.1:8090
+		respond /api/* 404
 
-	# Paginas del WordPress que ya tienen equivalente en el sitio nuevo.
-	redir /aviso-de-privacidad  /aviso-de-privacidad.html 301
-	redir /aviso-de-privacidad/ /aviso-de-privacidad.html 301
-	redir /diagnostico          /sdda/diagnostico.html 301
-	redir /diagnostico/         /sdda/diagnostico.html 301
+		# 3) El resto del sitio es de solo lectura.
+		@noLectura not method GET HEAD
+		respond @noLectura 405
 
-	# Mientras dure la transicion, lo que no exista aqui sigue viviendo en WordPress.com
-	# (entradas del blog, /contacto/, /feed/, imagenes de /wp-content/). Cuando ya no haga
-	# falta, cambia este bloque por un 404 normal.
-	@falta not file {
-		try_files {path} {path}/index.html
-	}
-	handle @falta {
-		redir https://jatapia99-tvcaz.wordpress.com{uri} 302
-	}
+		# 4) Paginas del WordPress que ya tienen equivalente en el sitio nuevo.
+		redir /aviso-de-privacidad  /aviso-de-privacidad.html 301
+		redir /aviso-de-privacidad/ /aviso-de-privacidad.html 301
+		redir /diagnostico          /sdda/diagnostico.html 301
+		redir /diagnostico/         /sdda/diagnostico.html 301
 
-	handle {
+		# 5) Mientras dure la transicion, lo que no exista aqui sigue viviendo en WordPress.com
+		#    (entradas del blog, /contacto/, /feed/, imagenes de /wp-content/). Cuando ya no haga
+		#    falta, borra estas dos lineas: lo que no exista dara 404 normal.
+		@falta not file {path} {path}/index.html
+		redir @falta https://jatapia99-tvcaz.wordpress.com{uri} 302
+
+		# 6) Archivos del sitio.
 		file_server
 	}
 }

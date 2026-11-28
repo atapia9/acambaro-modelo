@@ -1,25 +1,38 @@
 #!/usr/bin/env bash
-# Endurece la VM del piloto. Se corre UNA vez, en la VM, con una cuenta que tenga sudo
-# (el usuario "deploy" no la tiene, a proposito):
+# Endurece la VM del piloto. Se corre en la VM con una cuenta que tenga sudo
+# (el usuario "deploy" no la tiene, a proposito). Desde la Mac:
 #
-#   scp infra/Caddyfile infra/endurecer-vm.sh <tu-usuario-admin>@35.209.123.194:/tmp/
-#   ssh <tu-usuario-admin>@35.209.123.194 'sudo bash /tmp/endurecer-vm.sh /tmp/Caddyfile'
+#   scp deploy/caddy/sitio.caddy deploy/caddy/Caddyfile.piloto infra/endurecer-vm.sh piloto-web:/tmp/
 #
-# Es idempotente: correrlo dos veces no rompe nada. Cada cambio deja respaldo.
+# y en la VM (gcloud compute ssh piloto-web --zone=us-central1-a):
+#
+#   sudo bash /tmp/endurecer-vm.sh /tmp
+#
+# La configuracion de Caddy (encabezados de seguridad, formularios, solo lectura,
+# 404 a lo oculto) vive en deploy/caddy/. Es idempotente y cada cambio deja respaldo.
 set -euo pipefail
 
-CADDYFILE_NUEVO="${1:-/tmp/Caddyfile}"
+ORIGEN="${1:-/tmp}"
 [ "$(id -u)" = 0 ] || { echo "Correr con sudo"; exit 1; }
-[ -f "$CADDYFILE_NUEVO" ] || { echo "No encuentro $CADDYFILE_NUEVO"; exit 1; }
+for f in sitio.caddy Caddyfile.piloto; do
+  [ -f "$ORIGEN/$f" ] || { echo "No encuentro $ORIGEN/$f"; exit 1; }
+done
 sello="$(date +%Y%m%d-%H%M%S)"
 
-echo "== 1) Caddy: encabezados de seguridad"
-caddy validate --config "$CADDYFILE_NUEVO" --adapter caddyfile
+echo "== 1) Caddy: encabezados de seguridad y formularios"
+prueba="$(mktemp -d)"
+cp "$ORIGEN/sitio.caddy" "$prueba/"
+sed "s|/etc/caddy/sitio.caddy|$prueba/sitio.caddy|" "$ORIGEN/Caddyfile.piloto" > "$prueba/Caddyfile"
+caddy validate --config "$prueba/Caddyfile" --adapter caddyfile
+rm -rf "$prueba"
 cp -a /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.respaldo-$sello"
-install -m 644 -o root -g root "$CADDYFILE_NUEVO" /etc/caddy/Caddyfile
+[ -f /etc/caddy/sitio.caddy ] && cp -a /etc/caddy/sitio.caddy "/etc/caddy/sitio.caddy.respaldo-$sello"
+install -m 644 -o root -g root "$ORIGEN/sitio.caddy" /etc/caddy/sitio.caddy
+install -m 644 -o root -g root "$ORIGEN/Caddyfile.piloto" /etc/caddy/Caddyfile
 if ! systemctl reload caddy; then
   echo "Fallo la recarga: restaurando el respaldo"
   cp -a "/etc/caddy/Caddyfile.respaldo-$sello" /etc/caddy/Caddyfile
+  [ -f "/etc/caddy/sitio.caddy.respaldo-$sello" ] && cp -a "/etc/caddy/sitio.caddy.respaldo-$sello" /etc/caddy/sitio.caddy
   systemctl reload caddy
   exit 1
 fi

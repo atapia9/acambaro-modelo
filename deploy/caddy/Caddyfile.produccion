@@ -1,6 +1,11 @@
 # /etc/caddy/Caddyfile DESPUES del corte a produccion de acambaro.com.mx
 # Requiere /etc/caddy/sitio.caddy. Instrucciones: deploy/CORTE-PRODUCCION.md
 
+{
+	# La API de administracion de Caddy solo escucha en la propia VM.
+	admin localhost:2019
+}
+
 import /etc/caddy/sitio.caddy
 
 acambaro.com.mx {
@@ -11,7 +16,8 @@ www.acambaro.com.mx {
 	redir https://acambaro.com.mx{uri} 301
 }
 
-# El piloto sigue disponible para pruebas.
+# El piloto sigue disponible para pruebas (sin indexar; el sitio real SI se indexa).
 piloto.acambaro.com.mx {
 	import sitio
+	header X-Robots-Tag "noindex, nofollow"
 }
