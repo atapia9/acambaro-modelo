@@ -20,6 +20,8 @@ formularios antes de que exista el receptor en la VM.
 - Revisión de seguridad (27-nov-2026): rama al día con `main` (logo y endurecimiento); Caddy unificado en
   `deploy/caddy/sitio.caddy` con encabezados de seguridad; el receptor exige el `Origin` del sitio y JSON exacto,
   corta conexiones lentas, avisa por correo al llegar al tope diario y borra envíos de más de 365 días.
+- **Decisión (27-nov-2026):** plazo de conservación de los formularios confirmado en **12 meses**
+  (`RETENCION_DIAS=365`, aviso de privacidad, sección «Con quien se comparten»).
 
 ## Para retomar, en este orden
 
