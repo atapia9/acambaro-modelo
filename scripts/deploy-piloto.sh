@@ -12,8 +12,10 @@ DEPLOY_PATH="${DEPLOY_PATH:-/var/www/piloto}"
 
 cd "$(git rev-parse --show-toplevel)"
 
-# Todo lo versionado, menos lo que solo sirve al repositorio.
-FILES="$(git ls-files | grep -vE '^(\.gitignore|\.github/|scripts/)')"
+# Lista BLANCA: solo lo que el sitio necesita (paginas, estilos, scripts, imagenes, datos).
+# Documentos internos (docs/, *.md, infra/, scripts/) NO se publican en el servidor.
+FILES="$(git ls-files | grep -E '^([^/]+\.html|sdda/[^/]+\.html|assets/(css|js|img)/[^/]+\.(css|js|svg|png|jpg|webp)|data/[^/]+\.json)$')"
+[ -n "$FILES" ] || { echo "Nada que publicar"; exit 1; }
 
 echo "Publicando $(echo "$FILES" | wc -l | tr -d ' ') archivos (commit $(git rev-parse --short HEAD)) en $DEPLOY_HOST:$DEPLOY_PATH"
 

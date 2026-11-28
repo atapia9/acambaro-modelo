@@ -21,7 +21,7 @@
   <div class="clima" aria-live="polite">
     <div class="contenedor">
       <span id="clima-texto">Clima: cargando…</span>
-      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener" target="_blank">Datos: Open-Meteo</a>
+      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Datos: Open-Meteo</a>
     </div>
   </div>
 
@@ -60,15 +60,15 @@
       <form class="formulario" aria-label="Solicitud de diagnostico">
         <p>
           <label for="f-nombre">Su nombre</label>
-          <input type="text" id="f-nombre" name="nombre" autocomplete="name">
+          <input type="text" id="f-nombre" maxlength="80" name="nombre" autocomplete="name">
         </p>
         <p>
           <label for="f-negocio">Nombre del negocio</label>
-          <input type="text" id="f-negocio" name="negocio">
+          <input type="text" id="f-negocio" maxlength="120" name="negocio">
         </p>
         <p>
           <label for="f-tel">Telefono</label>
-          <input type="tel" id="f-tel" name="telefono" autocomplete="tel">
+          <input type="tel" id="f-tel" maxlength="20" name="telefono" autocomplete="tel">
         </p>
         <p>
           <label for="f-empleados">Cuantas personas trabajan en el negocio</label>
@@ -82,7 +82,7 @@
         </p>
         <p>
           <label for="f-tema">Que le preocupa hoy del negocio</label>
-          <textarea id="f-tema" name="tema"></textarea>
+          <textarea id="f-tema" maxlength="1000" name="tema"></textarea>
         </p>
         <p>
           <button type="button" id="diag-enviar" class="boton">Enviar solicitud (desactivado en el modelo)</button>

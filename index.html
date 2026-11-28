@@ -21,7 +21,7 @@
   <div class="clima" aria-live="polite">
     <div class="contenedor">
       <span id="clima-texto">Clima: cargando…</span>
-      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener" target="_blank">Datos: Open-Meteo</a>
+      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Datos: Open-Meteo</a>
     </div>
   </div>
 
@@ -50,7 +50,7 @@
       <h2 id="buscador-titulo" class="visualmente-oculto">Buscar en el directorio</h2>
       <form id="buscador" class="buscador" role="search" autocomplete="off">
         <label for="q" class="visualmente-oculto">Buscar negocio por nombre</label>
-        <input type="search" id="q" name="q" placeholder="Buscar por nombre (ej. tortilleria)">
+        <input type="search" id="q" maxlength="60" name="q" placeholder="Buscar por nombre (ej. tortilleria)">
         <label for="q-cat" class="visualmente-oculto">Ir a una categoria</label>
         <select id="q-cat" name="c">
           <option value="">Ver por categoria…</option>

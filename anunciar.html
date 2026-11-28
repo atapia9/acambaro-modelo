@@ -21,7 +21,7 @@
   <div class="clima" aria-live="polite">
     <div class="contenedor">
       <span id="clima-texto">Clima: cargando…</span>
-      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener" target="_blank">Datos: Open-Meteo</a>
+      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Datos: Open-Meteo</a>
     </div>
   </div>
 
@@ -92,7 +92,7 @@
     <section id="anunciar-contacto" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo">Pedir un lugar</h2>
       <p>En el sitio final esto sera un formulario. Por ahora, el contacto es directo.</p>
-      <a class="boton" href="https://wa.me/524170000000" rel="noopener" target="_blank">Escribir por WhatsApp (numero de ejemplo)</a>
+      <a class="boton" href="https://wa.me/524170000000" rel="noopener noreferrer" target="_blank">Escribir por WhatsApp (numero de ejemplo)</a>
     </section>
 
     <!-- SECCION: levantamiento del negocio, clasificacion SCIAN sugerida y autorizacion
@@ -107,19 +107,19 @@
       <p class="nota-ficticio">
         La clasificacion que se ve aqui es una <strong>sugerencia local del modelo</strong>,
         no una conexion real. El formulario tampoco envia nada todavia: ver
-        <a href="docs/mcp-clasificacion-integracion.md">docs/mcp-clasificacion-integracion.md</a>.
+        <code>docs/mcp-clasificacion-integracion.md</code> (en el repositorio).
         Donde vivira la ficha una vez enviada esta en
-        <a href="docs/decision-dueno-de-la-ficha.md">docs/decision-dueno-de-la-ficha.md</a>.
+        <code>docs/decision-dueno-de-la-ficha.md</code> (en el repositorio).
       </p>
 
       <form id="lv-formulario" class="formulario" aria-label="Levantamiento del negocio">
         <p>
           <label for="lv-nombre">Nombre del negocio</label>
-          <input type="text" id="lv-nombre" name="nombre">
+          <input type="text" id="lv-nombre" maxlength="120" name="nombre">
         </p>
         <p>
           <label for="lv-giro">Que hace el negocio (breve)</label>
-          <textarea id="lv-giro" name="giro"></textarea>
+          <textarea id="lv-giro" maxlength="300" name="giro"></textarea>
         </p>
         <p>
           <label for="lv-categoria">Categoria del directorio</label>
@@ -139,23 +139,23 @@
         </p>
         <p>
           <label for="lv-descripcion">Descripcion para la ficha (opcional)</label>
-          <textarea id="lv-descripcion" name="descripcion"></textarea>
+          <textarea id="lv-descripcion" maxlength="1000" name="descripcion"></textarea>
         </p>
         <p>
           <label for="lv-direccion">Direccion</label>
-          <input type="text" id="lv-direccion" name="direccion">
+          <input type="text" id="lv-direccion" maxlength="200" name="direccion">
         </p>
         <p>
           <label for="lv-horario">Horario (opcional)</label>
-          <input type="text" id="lv-horario" name="horario">
+          <input type="text" id="lv-horario" maxlength="120" name="horario">
         </p>
         <p>
           <label for="lv-telefono">Telefono (opcional)</label>
-          <input type="tel" id="lv-telefono" name="telefono" autocomplete="tel">
+          <input type="tel" id="lv-telefono" maxlength="20" name="telefono" autocomplete="tel">
         </p>
         <p>
           <label for="lv-whatsapp">WhatsApp (opcional)</label>
-          <input type="tel" id="lv-whatsapp" name="whatsapp">
+          <input type="tel" id="lv-whatsapp" maxlength="20" name="whatsapp">
         </p>
         <p class="lv-sugerencia">Solo se publica el telefono y el WhatsApp que escriba aqui.</p>
 
@@ -165,11 +165,11 @@
           direccion, horario, telefono y WhatsApp. El nombre y el cargo de quien autoriza no se publican.</p>
         <p>
           <label for="lv-rep-nombre">Nombre de quien autoriza</label>
-          <input type="text" id="lv-rep-nombre" name="representante" autocomplete="name">
+          <input type="text" id="lv-rep-nombre" maxlength="80" name="representante" autocomplete="name">
         </p>
         <p>
           <label for="lv-rep-cargo">Cargo en el negocio</label>
-          <input type="text" id="lv-rep-cargo" name="cargo">
+          <input type="text" id="lv-rep-cargo" maxlength="80" name="cargo">
         </p>
         <p>
           <label class="formulario__casilla">

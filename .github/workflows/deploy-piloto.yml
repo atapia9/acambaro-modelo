@@ -22,7 +22,10 @@ jobs:
       name: piloto
       url: https://piloto.acambaro.com.mx
     steps:
-      - uses: actions/checkout@v4
+      # Fijada por SHA (v4.2.2): una etiqueta movida no puede inyectar codigo en el despliegue.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
 
       - name: Preparar SSH
         env:
@@ -50,4 +53,9 @@ jobs:
           for p in / /sdda/ /assets/css/estilo.css; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://piloto.acambaro.com.mx$p")
             echo "$p -> $code"; [ "$code" = 200 ]
+          done
+          # Lo interno NO debe quedar publicado.
+          for p in /README.md /docs/retroalimentacion.md /scripts/deploy-piloto.sh; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://piloto.acambaro.com.mx$p")
+            echo "$p -> $code (debe ser 404)"; [ "$code" = 404 ]
           done

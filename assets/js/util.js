@@ -22,8 +22,12 @@
   // categoria y la ficha de negocio; solo cambia la clase que trae el estilo.
   function botonWhatsApp(numero, clase) {
     var a = el("a", clase, "Escribir por WhatsApp");
-    a.href = "https://wa.me/" + numero;
-    a.rel = "noopener";
+    // El numero viene de data/*.json: solo se aceptan digitos (10 a 15), para que
+    // un dato mal capturado no pueda armar otra ruta u otro destino en el enlace.
+    var limpio = String(numero == null ? "" : numero).replace(/\D/g, "");
+    if (!/^\d{10,15}$/.test(limpio)) { a.hidden = true; return a; }
+    a.href = "https://wa.me/" + limpio;
+    a.rel = "noopener noreferrer";
     a.target = "_blank";
     return a;
   }
