@@ -1,0 +1,53 @@
+name: Desplegar piloto (GCP)
+
+# Cada push a main publica el sitio en https://piloto.acambaro.com.mx
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# Un despliegue a la vez; si llega otro push, el que esta en curso termina primero.
+concurrency:
+  group: deploy-piloto
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: piloto
+      url: https://piloto.acambaro.com.mx
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar SSH
+        env:
+          SSH_KEY: ${{ secrets.PILOTO_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/piloto
+          chmod 600 ~/.ssh/piloto
+          # Llave publica del servidor (fija: si cambia, el despliegue se detiene).
+          echo '35.209.123.194 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDIvmti/jisSKTLd73InYy4d4c74qZQVEshekvbvHc71' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'EOF'
+          Host piloto-web
+            HostName 35.209.123.194
+            User deploy
+            IdentityFile ~/.ssh/piloto
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Publicar
+        run: bash scripts/deploy-piloto.sh
+
+      - name: Verificar
+        run: |
+          for p in / /sdda/ /assets/css/estilo.css; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://piloto.acambaro.com.mx$p")
+            echo "$p -> $code"; [ "$code" = 200 ]
+          done
