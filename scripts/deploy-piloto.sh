@@ -14,7 +14,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 # Lista BLANCA: solo lo que el sitio necesita (paginas, estilos, scripts, imagenes, datos).
 # Documentos internos (docs/, *.md, infra/, scripts/) NO se publican en el servidor.
-FILES="$(git ls-files | grep -E '^([^/]+\.html|sdda/[^/]+\.html|assets/(css|js|img)/[^/]+\.(css|js|svg|png|jpg|webp)|data/[^/]+\.json)$')"
+FILES="$(git ls-files | grep -E '^([^/]+\.html|(sdda|diagnostico-expres)/[^/]+\.html|assets/(css|js|img)/[^/]+\.(css|js|svg|png|jpg|webp)|data/[^/]+\.json)$')"
 [ -n "$FILES" ] || { echo "Nada que publicar"; exit 1; }
 
 echo "Publicando $(echo "$FILES" | wc -l | tr -d ' ') archivos (commit $(git rev-parse --short HEAD)) en $DEPLOY_HOST:$DEPLOY_PATH"

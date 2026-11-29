@@ -9,6 +9,12 @@ Modelo (prototipo) de dos sitios hermanos en un solo repositorio:
   `aviso-de-privacidad.html`.
 - **SDDA**: la consultoria de administracion y mercadotecnia. Tres paginas.
   Archivos: `sdda/index.html`, `sdda/servicios.html`, `sdda/diagnostico.html`.
+- **Diagnostico expres — `/diagnostico-expres/`**: oferta gratuita de entrada de
+  Acambaro.com.mx (revision de presencia digital). Se destaca en la portada (enlace
+  ambar en la navegacion y franja bajo la intro). El registro es el formulario externo
+  de Google Forms; estas paginas no recaban datos ni cargan scripts de terceros.
+  Archivos: `diagnostico-expres/index.html`, `diagnostico-expres/aviso-privacidad.html`
+  (copiados del repo `diagnostico-expres`; su aviso de privacidad es propio).
 
 Este modelo se traduce despues a WordPress con el tema Kadence. El HTML esta
 escrito por secciones (`<section>` con `id`) para que cada seccion se vuelva un
@@ -177,6 +183,8 @@ disponible" y no rompe nada mas de la pagina.
 /sdda/index.html            SDDA, portada
 /sdda/servicios.html
 /sdda/diagnostico.html
+/diagnostico-expres/index.html            Diagnostico expres gratuito (enlace al formulario externo)
+/diagnostico-expres/aviso-privacidad.html aviso de privacidad propio del Diagnostico expres
 /assets/css/estilo.css      hoja unica, variables en :root
 /assets/js/util.js          helpers compartidos (crear elementos, fetch fresco, boton de WhatsApp)
 /assets/js/espacios.js      banda de destacados + tabla de tarifas

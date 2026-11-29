@@ -46,3 +46,22 @@ minimo de viewport de 500 px y la captura saldria con el layout de escritorio.
 - Menos relleno vertical en intro, buscador y seccion de categorias.
 - Campo y selector del buscador con menos relleno.
 - Descripcion de cada categoria recortada a 2 lineas (`-webkit-line-clamp`).
+
+## Re-medicion con la franja del Diagnostico expres (28 de noviembre de 2026)
+
+Se agrego bajo la intro una franja ambar compacta que lleva a `/diagnostico-expres/`
+y, en pantallas de 600 px o mas, un enlace ambar "Diagnostico gratis" en el menu
+(en celular se oculta: haria saltar el menu a otra linea). Medido en 380x740 con el
+navegador integrado de Claude (getBoundingClientRect):
+
+| Elemento | top | bottom |
+|---|---|---|
+| H1 | 160 | 210 |
+| Linea de apoyo | 216 | 260 |
+| Franja Diagnostico expres | 272 | 325 |
+| Tarjetas fila 1 (cat. 1 y 2) | 465 | 588 |
+| Tarjetas fila 2 (cat. 3 y 4) | 597 | 720 |
+
+CUMPLE: las 4 categorias terminan en 720 (< 740). Queda poco margen (20 px): no
+agregar otra linea arriba de la rejilla sin volver a medir. Nota: el H1 ya estaba
+en 160 antes de la franja (el gadget de clima y el logo lo bajaron desde 116).
