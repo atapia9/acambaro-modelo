@@ -180,6 +180,33 @@ section { padding-block: 1.75rem; }
 .cabecera__nav a { color: var(--azul-texto); text-decoration: none; }
 .cabecera__nav a:hover { text-decoration: underline; }
 
+/* Iconos de redes en el encabezado. En celular se acomodan en la MISMA linea que la
+   marca (a la derecha), para no agregar altura: la portada tiene solo ~20 px de
+   margen en la regla del fold (docs/verificacion-fold.md). En pantallas anchas van
+   al final, despues del menu. */
+.cabecera__redes {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  order: 1;
+}
+.cabecera__lema, .cabecera__nav { order: 2; }
+.cabecera__redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--azul-texto);
+  border-radius: var(--radio);
+}
+.cabecera__redes a:hover { background: var(--gris-fondo); }
+.cabecera--sdda .cabecera__redes a { color: var(--blanco-fijo); }
+.cabecera--sdda .cabecera__redes a:hover { background: rgba(255, 255, 255, 0.15); }
+@media (min-width: 900px) {
+  .cabecera__redes { order: 3; margin-left: 0; }
+}
+
 /* El encabezado de SDDA se ve distinto: barra azul llena, sin lema comercial */
 .cabecera--sdda {
   background: var(--azul);
