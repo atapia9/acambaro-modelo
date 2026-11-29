@@ -19,7 +19,7 @@ for linea in sys.stdin:
     if e.get("logger","").find("access") < 0 or e.get("ts",0) < desde: continue
     r = e.get("request",{}); h = r.get("headers",{}); total += 1
     ua = (h.get("User-Agent") or [""])[0]; ruta = urllib.parse.urlsplit(r.get("uri","/")).path
-    st = e.get("status",0); estados[st//100*100] += 1
+    st = e.get("status",0); estados[f"{st//100}xx"] += 1
     if st == 404: faltan[ruta] += 1
     if any(b in ua.lower() for b in BOT) or not ua: bots += 1; continue
     if r.get("method") != "GET" or st != 200 or ruta.endswith(ACTIVO) or ruta.startswith("/api/"): continue
@@ -33,6 +33,6 @@ print("\nPor dia (paginas vistas / visitantes aprox.):")
 for d in sorted(por_dia)[-14:]: print(f"  {d}  {por_dia[d]:5d}  {len(vis[d]):4d}")
 print("\nPaginas mas vistas:");  [print(f"  {n:5d}  {p}") for p,n in pv.most_common(10)]
 print("\nDe donde llegan:");      [print(f"  {n:5d}  {p}") for p,n in ref.most_common(8)]
-print("\nRespuestas:", ", ".join(f"{k}: {v}" for k,v in sorted(estados.items())))
+print("\nRespuestas (2xx bien, 3xx redireccion, 4xx no encontrado o rechazado, 5xx falla):", ", ".join(f"{k}: {v}" for k,v in sorted(estados.items())))
 print("404 mas pedidos (casi siempre escaneos):"); [print(f"  {n:5d}  {p}") for p,n in faltan.most_common(5)]
 ' "$DIAS"
