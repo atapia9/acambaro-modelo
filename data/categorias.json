@@ -1,5 +1,5 @@
 {
-  "_comentario": "Categorias del directorio, en palabras de un vecino que busca algo, no en lenguaje de registro de empresas. Reglas del modelo: entre 8 y 12; una categoria SIN fichas no se muestra (nada de huecos); cada tarjeta muestra cuantas fichas tiene; URL propia /categoria.html?c=slug. PROPUESTA para que Armando la corrija: los nombres y descripciones son un primer intento a partir de los giros que suele haber en una ciudad del tamano de Acambaro.",
+  "_comentario": "Categorias del directorio, en palabras de un vecino que busca algo, no en lenguaje de registro de empresas. Reglas del modelo: entre 8 y 12; una categoria SIN fichas no se muestra (nada de huecos); cada tarjeta muestra cuantas fichas tiene; URL propia /categoria.html?c=slug. PROPUESTA para que Armando la corrija: los nombres y descripciones son un primer intento a partir de los giros que suele haber en una ciudad del tamano de Acámbaro.",
   "categorias": [
     {
       "id": "comida-y-abarrotes",

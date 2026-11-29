@@ -1,4 +1,4 @@
-# Portal Acambaro + SDDA — modelo navegable
+# Portal Acámbaro + SDDA — modelo navegable
 
 Modelo (prototipo) de dos sitios hermanos en un solo repositorio:
 
@@ -27,7 +27,7 @@ junto con el plan de diseno.
 
 > ## Aviso
 > **Los negocios con `"ficticio": true` son ficticios.** No corresponden a ningun
-> negocio real de Acambaro; se muestran con la etiqueta **"Negocio de ejemplo"** y
+> negocio real de Acámbaro; se muestran con la etiqueta **"Negocio de ejemplo"** y
 > sus telefonos son ceros. Un negocio con `"ficticio": false` es real y se publica
 > solo con la autorizacion de su representante. Los precios de `data/tarifas.json`
 > marcados como `"supuesto"` son de prueba, no son una oferta.
@@ -153,7 +153,7 @@ cambia es la superficie de la pagina y el texto que va sobre ella (`--blanco`,
 
 ### Gadget de clima — la unica llamada a un dominio ajeno de todo el sitio
 
-Arriba de cada pagina, en la esquina superior, se ve el clima de Acambaro
+Arriba de cada pagina, en la esquina superior, se ve el clima de Acámbaro
 (`assets/js/clima.js`), con datos reales de [Open-Meteo](https://open-meteo.com):
 gratuito, sin llave ni registro. Se actualiza solo cada 30 minutos.
 
@@ -165,7 +165,7 @@ es la unica excepcion, y esta declarada en tres lugares para que no se pierda:
    `https://api.open-meteo.com`.
 3. En `aviso-de-privacidad.html`, seccion "Con quien se comparten".
 
-No se manda ningun dato de quien visita el sitio: las coordenadas de Acambaro
+No se manda ningun dato de quien visita el sitio: las coordenadas de Acámbaro
 (20.0339, -100.7344) estan fijas en el codigo, no se pide la ubicacion del
 visitante. Si el servicio falla o no hay conexion, el gadget dice "Clima no
 disponible" y no rompe nada mas de la pagina.

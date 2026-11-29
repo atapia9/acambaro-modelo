@@ -250,7 +250,7 @@
 
     var cat = categoriasPorId[n.categoria];
     var nombreCat = cat ? cat.nombre : "";
-    document.title = n.nombre + " — Directorio de Acambaro";
+    document.title = n.nombre + " — Directorio de Acámbaro";
     cont.innerHTML = "";
 
     var cab = el("div", "ficha-cabecera");
@@ -287,7 +287,7 @@
     // Solo las fichas de ejemplo llevan el aviso: una ficha real no puede decir que es ficticia.
     if (n.ficticio) {
       cont.appendChild(el("p", "nota-ficticio",
-        "Negocio de ejemplo. Los datos de esta ficha son ficticios y no corresponden a ningun negocio real de Acambaro."));
+        "Negocio de ejemplo. Los datos de esta ficha son ficticios y no corresponden a ningun negocio real de Acámbaro."));
     }
   }
 
@@ -336,7 +336,7 @@
         if (ruta) ruta.textContent = nombreCat;
         var desc = document.getElementById("cat-desc");
         if (desc) desc.textContent = cat && cat.descripcion_corta ? cat.descripcion_corta : "";
-        document.title = nombreCat + " — Directorio de Acambaro";
+        document.title = nombreCat + " — Directorio de Acámbaro";
 
         pintarFiltro(categorias, conteo, slug);
 

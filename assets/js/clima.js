@@ -1,6 +1,6 @@
 /* clima.js — gadget de clima en la esquina superior de cada pagina.
    JavaScript vanilla. Esta es la UNICA llamada a un dominio ajeno de todo el sitio:
-   pide el clima actual de Acambaro a Open-Meteo (api.open-meteo.com), un servicio
+   pide el clima actual de Acámbaro a Open-Meteo (api.open-meteo.com), un servicio
    publico y gratuito, sin llave ni registro. NO manda ningun dato de quien visita el
    sitio: las coordenadas son fijas, no se pide la ubicacion del visitante. Declarado
    en aviso-de-privacidad.html y en la CSP (connect-src) de cada pagina. */
@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  var LAT = 20.0339, LON = -100.7344; // Acambaro, Guanajuato
+  var LAT = 20.0339, LON = -100.7344; // Acámbaro, Guanajuato
   var URL = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
     "&current=temperature_2m,weather_code&timezone=America%2FMexico_City";
   var REFRESCO_MS = 30 * 60 * 1000; // 30 minutos
@@ -39,7 +39,7 @@
         var actual = datos.current || {};
         var temp = Math.round(actual.temperature_2m);
         var desc = DESCRIPCIONES[actual.weather_code] || "sin dato";
-        el.textContent = "Acambaro: " + temp + "°C, " + desc;
+        el.textContent = "Acámbaro: " + temp + "°C, " + desc;
       })
       .catch(function (err) {
         console.error("[clima]", err);

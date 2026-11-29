@@ -10,8 +10,8 @@ CUMPLE. Ver `portada-380x740.png` (captura a 380x740, densidad 2x = 760x1480 px)
 
 En la captura, arriba del limite de 740 px se ven:
 
-- H1 "El directorio de negocios de Acambaro" (2 lineas)
-- Linea de apoyo "Para vecinos de Acambaro: a que taller, tienda o servicio ir…" (2 lineas)
+- H1 "El directorio de negocios de Acámbaro" (2 lineas)
+- Linea de apoyo "Para vecinos de Acámbaro: a que taller, tienda o servicio ir…" (2 lineas)
 - Buscador (campo de nombre + selector de categoria)
 - Encabezado "Que estas buscando"
 - **4 categorias completas** con su conteo y su borde inferior:
