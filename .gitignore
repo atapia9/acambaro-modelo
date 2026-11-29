@@ -9,3 +9,7 @@
 
 # Dependencias (no se usan, pero por si acaso)
 node_modules/
+
+# Python
+__pycache__/
+*.pyc

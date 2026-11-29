@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Receptor de los formularios de acambaro.com.mx (diagnostico y levantamiento).
+
+Corre en la VM detras de Caddy (que le pasa /api/*), solo en 127.0.0.1. Sin dependencias:
+solo la biblioteca estandar de Python 3.
+
+Por cada envio valido:
+  1. lo agrega a  <DATA_DIR>/<formulario>.jsonl  (una linea JSON por envio), y
+  2. avisa por correo con la API de Resend.
+Si el correo falla, el envio ya quedo guardado: no se pierde ningun prospecto.
+
+Rutas:
+  POST /api/diagnostico    contrato: docs/crm-diagnostico-integracion.md, seccion 4
+  POST /api/levantamiento  contrato: assets/js/levantamiento.js (registro del representante)
+  GET  /api/salud          comprobacion simple
+
+Variables de entorno (en /etc/formularios.env, nunca en el repositorio):
+  RESEND_API_KEY   llave de Resend. Sin ella, no se manda correo (modo prueba: solo se guarda).
+  FORM_FROM        remitente, de un dominio verificado en Resend (p. ej. "Formularios <formularios@...>")
+  FORM_TO          a quien le llegan los avisos (una o varias direcciones separadas por coma)
+  DATA_DIR         carpeta donde se guardan los envios (por omision /var/lib/formularios)
+  PORT             puerto local (por omision 8090)
+  FORM_ORIGINS     origenes desde los que se aceptan envios, separados por coma
+                   (por omision los tres dominios del sitio)
+  RETENCION_DIAS   dias que se conservan los envios guardados (por omision 365; 0 = sin borrar)
+"""
+
+import json
+import os
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from collections import defaultdict, deque
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+DATA_DIR = os.environ.get("DATA_DIR", "/var/lib/formularios")
+PORT = int(os.environ.get("PORT", "8090"))
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
+FORM_FROM = os.environ.get("FORM_FROM", "").strip()
+FORM_TO = [d.strip() for d in os.environ.get("FORM_TO", "").split(",") if d.strip()]
+FORM_ORIGINS = {o.strip().rstrip("/") for o in os.environ.get(
+    "FORM_ORIGINS",
+    "https://acambaro.com.mx,https://www.acambaro.com.mx,https://piloto.acambaro.com.mx",
+).split(",") if o.strip()}
+RETENCION_DIAS = int(os.environ.get("RETENCION_DIAS", "365"))
+
+MAX_CUERPO = 16 * 1024          # bytes por envio
+LIMITE_IP = (5, 10 * 60)        # 5 envios por IP cada 10 minutos, por formulario
+LIMITE_DIA = 200                # tope total de envios por dia (freno ante abuso)
+TRAMPA = "sitio_web"            # campo oculto: las personas lo dejan vacio, los bots no
+TIEMPO_ESPERA = 15              # segundos maximos por conexion (clientes lentos no acaparan hilos)
+
+# Campos aceptados por formulario: nombre -> (tipo, largo maximo, obligatorio)
+FORMULARIOS = {
+    "diagnostico": {
+        "titulo": "Diagnostico Express",
+        "campos": {
+            "nombre_contacto": (str, 120, True),
+            "nombre_negocio": (str, 160, False),
+            "telefono": (str, 30, True),
+            "tamano_equipo": (str, 20, False),
+            "tema": (str, 2000, False),
+            "origen": (str, 60, False),
+            "pagina": (str, 200, False),
+            "estado_inicial": (str, 30, False),
+            "fecha_solicitud": (str, 40, False),
+        },
+        "asunto": lambda d: "Diagnostico Express: %s" % (d.get("nombre_negocio") or d["nombre_contacto"]),
+    },
+    "levantamiento": {
+        "titulo": "Alta de negocio en el directorio",
+        "campos": {
+            "negocio": (str, 160, True),
+            "giro": (str, 160, False),
+            "categoria": (str, 60, False),
+            "scian_elegido": (str, 20, False),
+            "descripcion": (str, 1000, False),
+            "direccion": (str, 300, False),
+            "horario": (str, 200, False),
+            "telefono": (str, 30, False),
+            "whatsapp": (str, 30, False),
+            "representante": (str, 120, True),
+            "cargo": (str, 120, False),
+            "autoriza": (bool, 0, True),
+            "medio": (str, 30, False),
+            "fecha": (str, 40, False),
+        },
+        "asunto": lambda d: "Alta de negocio: %s" % d["negocio"],
+    },
+}
+
+_candado = threading.Lock()
+_por_ip = defaultdict(deque)
+_por_dia = {"dia": None, "n": 0, "avisado": False}
+
+
+def ahora():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def log(*partes):
+    print(ahora(), *partes, file=sys.stderr, flush=True)
+
+
+def permitido(ip, formulario):
+    """Limite por IP y tope diario. Devuelve True si se acepta el envio."""
+    t = time.time()
+    hoy = time.strftime("%Y-%m-%d", time.gmtime(t))
+    n, ventana = LIMITE_IP
+    with _candado:
+        if _por_dia["dia"] != hoy:
+            _por_dia.update(dia=hoy, n=0, avisado=False)
+        if _por_dia["n"] >= LIMITE_DIA:
+            if not _por_dia["avisado"]:
+                _por_dia["avisado"] = True
+                threading.Thread(target=avisar_tope, daemon=True).start()
+            return False
+        cola = _por_ip[(ip, formulario)]
+        while cola and t - cola[0] > ventana:
+            cola.popleft()
+        if len(cola) >= n:
+            return False
+        cola.append(t)
+        _por_dia["n"] += 1
+        # Limpieza ocasional para que el diccionario no crezca sin fin.
+        if len(_por_ip) > 5000:
+            for k in [k for k, v in _por_ip.items() if not v or t - v[-1] > ventana]:
+                del _por_ip[k]
+        return True
+
+
+def validar(formulario, datos):
+    """Devuelve (registro_limpio, None) o (None, mensaje_de_error)."""
+    if not isinstance(datos, dict):
+        return None, "Formato invalido."
+    esquema = FORMULARIOS[formulario]["campos"]
+    limpio = {}
+    for nombre, (tipo, largo, obligatorio) in esquema.items():
+        valor = datos.get(nombre)
+        if tipo is bool:
+            valor = valor is True
+            if obligatorio and not valor:
+                return None, "Falta la autorizacion."
+        else:
+            valor = valor if isinstance(valor, str) else ""
+            valor = " ".join(valor.split()) if nombre not in ("tema", "descripcion") else valor.strip()
+            if len(valor) > largo:
+                return None, "El campo %s es demasiado largo." % nombre
+            if obligatorio and not valor:
+                return None, "Falta el campo %s." % nombre
+        limpio[nombre] = valor
+    return limpio, None
+
+
+def guardar(formulario, registro):
+    os.makedirs(DATA_DIR, mode=0o700, exist_ok=True)
+    ruta = os.path.join(DATA_DIR, formulario + ".jsonl")
+    linea = json.dumps(registro, ensure_ascii=False) + "\n"
+    with _candado:
+        fd = os.open(ruta, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(fd, "a", encoding="utf-8") as f:
+            f.write(linea)
+
+
+def enviar_correo(formulario, registro):
+    """Aviso por correo con Resend de un envio ya guardado. Devuelve True si se envio."""
+    info = FORMULARIOS[formulario]
+    asunto = " ".join(info["asunto"](registro).split())[:150]
+    renglones = ["%s — recibido %s" % (info["titulo"], registro["recibido"]), ""]
+    for k, v in registro.items():
+        if k in ("recibido", "formulario"):
+            continue
+        if isinstance(v, bool):
+            v = "si" if v else "no"
+        renglones.append("%s: %s" % (k, v if v != "" else "—"))
+    return _correo(asunto, "\n".join(renglones), formulario)
+
+
+def _correo(asunto, texto, etiqueta="aviso"):
+    """Manda un correo de texto plano con Resend. Devuelve True si se envio."""
+    if not (RESEND_API_KEY and FORM_FROM and FORM_TO):
+        log("correo: sin configurar (modo prueba)", etiqueta)
+        return False
+    cuerpo = json.dumps({
+        "from": FORM_FROM,
+        "to": FORM_TO,
+        "subject": asunto,
+        "text": texto,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=cuerpo,
+        method="POST",
+        headers={
+            "Authorization": "Bearer " + RESEND_API_KEY,
+            "Content-Type": "application/json",
+            "User-Agent": "formularios-acambaro/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            log("correo: enviado", etiqueta, r.status)
+            return True
+    except urllib.error.HTTPError as e:
+        log("correo: Resend respondio", e.code, e.read()[:300].decode("utf-8", "replace"))
+    except Exception as e:  # red, DNS, tiempo agotado
+        log("correo: fallo", repr(e))
+    return False
+
+
+def avisar_tope():
+    """Un solo correo al dia si se llega al tope: puede ser abuso y hay prospectos rechazados."""
+    log("limite: se alcanzo el tope diario de", LIMITE_DIA, "envios")
+    _correo(
+        "[formularios] Se alcanzo el tope diario de envios",
+        "El receptor llego a %d envios hoy (UTC) y esta rechazando los siguientes hasta manana.\n"
+        "Puede ser abuso (bots) o un dia con mucha demanda. Revisa:\n"
+        "  sudo journalctl -u formularios --since today --no-pager\n"
+        "Para subir el tope cambia LIMITE_DIA en /opt/formularios/formularios.py y reinicia." % LIMITE_DIA,
+    )
+
+
+def purgar():
+    """Borra los envios guardados con mas de RETENCION_DIAS dias (aviso de privacidad)."""
+    if RETENCION_DIAS <= 0:
+        return
+    limite = datetime.now(timezone.utc).timestamp() - RETENCION_DIAS * 86400
+    for formulario in FORMULARIOS:
+        ruta = os.path.join(DATA_DIR, formulario + ".jsonl")
+        if not os.path.exists(ruta):
+            continue
+        with _candado:
+            with open(ruta, encoding="utf-8") as f:
+                lineas = f.readlines()
+            quedan = []
+            for linea in lineas:
+                try:
+                    recibido = datetime.fromisoformat(json.loads(linea)["recibido"]).timestamp()
+                except (ValueError, KeyError, TypeError):
+                    recibido = None  # linea ilegible: se conserva para revisarla a mano
+                if recibido is None or recibido >= limite:
+                    quedan.append(linea)
+            if len(quedan) != len(lineas):
+                tmp = ruta + ".tmp"
+                fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.writelines(quedan)
+                os.replace(tmp, ruta)
+                log("retencion: borrados", len(lineas) - len(quedan), "envios viejos de", formulario)
+
+
+def purgar_cada_dia():
+    while True:
+        try:
+            purgar()
+        except Exception as e:  # nunca tumbar el receptor por la limpieza
+            log("retencion: fallo", repr(e))
+        time.sleep(24 * 3600)
+
+
+class Receptor(BaseHTTPRequestHandler):
+    server_version = "formularios"
+    sys_version = ""
+    timeout = TIEMPO_ESPERA  # aplica a cada lectura del socket
+
+    def log_message(self, fmt, *args):
+        pass  # el registro util lo hace log(); no guardar IPs en cada peticion
+
+    def responder(self, codigo, datos):
+        cuerpo = json.dumps(datos, ensure_ascii=False).encode("utf-8")
+        self.send_response(codigo)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def ip(self):
+        # Caddy pone la IP real del visitante en X-Forwarded-For; el servicio solo escucha en 127.0.0.1.
+        return (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[-1].strip()
+
+    def do_GET(self):
+        if self.path == "/api/salud":
+            return self.responder(200, {"ok": True})
+        self.responder(404, {"ok": False, "error": "No existe."})
+
+    def do_POST(self):
+        formulario = self.path.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+        if not self.path.startswith("/api/") or formulario not in FORMULARIOS:
+            return self.responder(404, {"ok": False, "error": "No existe."})
+        # Solo el propio sitio puede enviar: el navegador siempre manda Origin en un POST con fetch.
+        origen = (self.headers.get("Origin") or "").rstrip("/")
+        if origen not in FORM_ORIGINS:
+            log("origen: rechazado", origen[:80] or "(sin Origin)")
+            return self.responder(403, {"ok": False, "error": "Origen no permitido."})
+        # Tipo EXACTO: "text/plain; application/json" no requiere permiso previo (CORS) y se rechaza.
+        tipo = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
+        if tipo != "application/json":
+            return self.responder(415, {"ok": False, "error": "Se espera JSON."})
+        try:
+            largo = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            largo = -1
+        if largo <= 0 or largo > MAX_CUERPO:
+            return self.responder(413, {"ok": False, "error": "Envio demasiado grande."})
+        try:
+            datos = json.loads(self.rfile.read(largo).decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return self.responder(400, {"ok": False, "error": "Formato invalido."})
+
+        # Campo trampa lleno: se responde como si todo saliera bien y no se guarda nada.
+        if isinstance(datos, dict) and str(datos.get(TRAMPA) or "").strip():
+            log("trampa: envio descartado", formulario)
+            return self.responder(200, {"ok": True})
+
+        registro, error = validar(formulario, datos)
+        if error:
+            return self.responder(422, {"ok": False, "error": error})
+        if not permitido(self.ip(), formulario):
+            log("limite: envio rechazado", formulario)
+            return self.responder(429, {"ok": False, "error": "Demasiados envios. Intente mas tarde."})
+
+        registro = {"formulario": formulario, "recibido": ahora(), **registro}
+        try:
+            guardar(formulario, registro)
+        except OSError as e:
+            log("guardar: fallo", repr(e))
+            return self.responder(500, {"ok": False, "error": "No se pudo guardar. Intente mas tarde."})
+        log("guardado:", formulario)
+        enviar_correo(formulario, registro)
+        self.responder(200, {"ok": True})
+
+
+def main():
+    threading.Thread(target=purgar_cada_dia, daemon=True).start()
+    servidor = ThreadingHTTPServer(("127.0.0.1", PORT), Receptor)
+    servidor.daemon_threads = True
+    log("escuchando en 127.0.0.1:%d, datos en %s, correo %s" % (
+        PORT, DATA_DIR, "activo" if (RESEND_API_KEY and FORM_FROM and FORM_TO) else "SIN CONFIGURAR (modo prueba)"))
+    servidor.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

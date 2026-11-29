@@ -1,0 +1,48 @@
+[Unit]
+Description=Receptor de formularios de acambaro.com.mx
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/formularios/formularios.py
+EnvironmentFile=/etc/formularios.env
+Environment=DATA_DIR=/var/lib/formularios
+Environment=PORT=8090
+# Usuario temporal sin privilegios; los envios quedan en /var/lib/formularios.
+DynamicUser=yes
+StateDirectory=formularios
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+
+# Endurecimiento
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectProc=invisible
+ProcSubset=pid
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+MemoryDenyWriteExecute=yes
+MemoryMax=64M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

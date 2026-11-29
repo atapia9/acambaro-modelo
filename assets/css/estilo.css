@@ -246,6 +246,15 @@ section { padding-block: 1.75rem; }
   margin-top: 0.35rem;
 }
 
+/* Campo trampa de los formularios: invisible para personas y lectores de pantalla;
+   los bots que llenan todo lo rellenan y el receptor descarta ese envio. */
+.campo-trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+
 /* Texto solo para lectores de pantalla */
 .visualmente-oculto {
   position: absolute;

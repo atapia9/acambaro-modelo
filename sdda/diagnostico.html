@@ -9,9 +9,9 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Diagnostico Express gratuito de 45 minutos — SDDA</title>
-  <meta name="description" content="Agende el diagnostico Express de SDDA: 45 minutos, sin costo, sin compromiso. Formulario del modelo, sin envio real todavia.">
+  <meta name="description" content="Agende el diagnostico Express de SDDA: 45 minutos, sin costo, sin compromiso. Solicitud por formulario; le llamamos para agendar.">
   <link rel="icon" href="../assets/img/logo-acambaro.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/estilo.css?v=9">
+  <link rel="stylesheet" href="../assets/css/estilo.css?v=10">
   <script src="../assets/js/tema.js?v=1" defer></script>
   <script src="../assets/js/clima.js?v=1" defer></script>
 </head>
@@ -60,7 +60,7 @@
 
     <section id="diag-formulario">
       <h2>Pedir la sesion</h2>
-      <p class="nota-ficticio">Este formulario es del modelo: todavia no envia nada. En el sitio final llega al correo de SDDA.</p>
+      <p>Deje sus datos y le llamamos para agendar la sesion. Los campos de nombre y telefono son obligatorios.</p>
       <form class="formulario" aria-label="Solicitud de diagnostico">
         <p>
           <label for="f-nombre">Su nombre</label>
@@ -88,16 +88,20 @@
           <label for="f-tema">Que le preocupa hoy del negocio</label>
           <textarea id="f-tema" maxlength="1000" name="tema"></textarea>
         </p>
-        <p>
-          <button type="button" id="diag-enviar" class="boton">Enviar solicitud (desactivado en el modelo)</button>
+        <p class="campo-trampa" aria-hidden="true">
+          <label for="f-sitio-web">No llene este campo</label>
+          <input type="text" id="f-sitio-web" name="sitio_web" tabindex="-1" autocomplete="off">
         </p>
-        <p id="diag-confirmacion" class="nota-ficticio" hidden></p>
+        <p>
+          <button type="button" id="diag-enviar" class="boton">Enviar solicitud</button>
+        </p>
+        <p id="diag-confirmacion" class="nota-ficticio" aria-live="polite" hidden></p>
       </form>
     </section>
 
     <section id="diag-datos">
       <h2>Que se hace con sus datos</h2>
-      <p>Los datos de este formulario se usan solo para contactarle y agendar la sesion. No se comparten con terceros. Puede pedir que se borren en cualquier momento. Vea el <a href="../aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+      <p>Los datos de este formulario se usan solo para contactarle y agendar la sesion. Se guardan en el servidor del sitio y se avisan por correo a SDDA; no se venden ni se comparten para otros fines. Puede pedir que se borren en cualquier momento. Vea el <a href="../aviso-de-privacidad.html">aviso de privacidad</a>.</p>
     </section>
 
   </main>
@@ -117,6 +121,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/diagnostico.js?v=1"></script>
+  <script src="../assets/js/util.js?v=3"></script>
+  <script src="../assets/js/diagnostico.js?v=2"></script>
 </body>
 </html>

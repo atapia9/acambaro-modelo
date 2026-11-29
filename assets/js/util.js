@@ -1,5 +1,6 @@
-/* util.js — helpers compartidos por directorio.js, espacios.js y levantamiento.js:
-   crear elementos, pedir un JSON siempre fresco y armar el boton de WhatsApp.
+/* util.js — helpers compartidos por directorio.js, espacios.js, levantamiento.js y
+   diagnostico.js: crear elementos, pedir un JSON siempre fresco, armar el boton de
+   WhatsApp y enviar un formulario al receptor del sitio.
    JavaScript vanilla, sin dependencias. Se carga antes que esos scripts y expone
    su API en `window.Util` (variable global unica de todo el sitio). */
 
@@ -32,5 +33,25 @@
     return a;
   }
 
-  window.Util = { el: el, traer: traer, botonWhatsApp: botonWhatsApp };
+  // Manda un formulario al receptor del propio sitio (/api/<nombre>, ver
+  // deploy/formularios/formularios.py). Siempre resuelve con { ok, error }: nunca rechaza,
+  // para que cada formulario solo tenga que pintar el mensaje.
+  function enviarFormulario(nombre, datos) {
+    return fetch("/api/" + nombre, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+      cache: "no-store"
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && j.ok) return { ok: true };
+        if (r.status === 429) return { ok: false, error: "Ya recibimos varios envios desde aqui. Intente de nuevo en unos minutos." };
+        return { ok: false, error: j.error || "No se pudo enviar." };
+      });
+    }).catch(function () {
+      return { ok: false, error: "No se pudo conectar con el sitio." };
+    });
+  }
+
+  window.Util = { el: el, traer: traer, botonWhatsApp: botonWhatsApp, enviarFormulario: enviarFormulario };
 })();

@@ -11,7 +11,7 @@
   <title>Anunciar mi negocio — acambaro.com.mx</title>
   <meta name="description" content="Espacios de anunciante en el directorio de Acambaro: portada, categoria y ficha basica. Precios de prueba.">
   <link rel="icon" href="assets/img/logo-acambaro.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/estilo.css?v=9">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=10">
   <script src="assets/js/tema.js?v=1" defer></script>
   <script src="assets/js/clima.js?v=1" defer></script>
 </head>
@@ -110,10 +110,9 @@
         (INEGI) corresponde el negocio.</p>
       <p class="nota-ficticio">
         La clasificacion que se ve aqui es una <strong>sugerencia local del modelo</strong>,
-        no una conexion real. El formulario tampoco envia nada todavia: ver
+        no una conexion real: ver
         <code>docs/mcp-clasificacion-integracion.md</code> (en el repositorio).
-        Donde vivira la ficha una vez enviada esta en
-        <code>docs/decision-dueno-de-la-ficha.md</code> (en el repositorio).
+        El formulario si se envia: SDDA revisa cada solicitud antes de publicar la ficha.
       </p>
 
       <form id="lv-formulario" class="formulario" aria-label="Levantamiento del negocio">
@@ -183,10 +182,14 @@
         </p>
         <p class="lv-sugerencia">La fecha de esta autorizacion se registra al enviar. Vea el
           <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
-        <p>
-          <button type="button" id="lv-enviar" class="boton">Enviar solicitud (desactivado en el modelo)</button>
+        <p class="campo-trampa" aria-hidden="true">
+          <label for="lv-sitio-web">No llene este campo</label>
+          <input type="text" id="lv-sitio-web" name="sitio_web" tabindex="-1" autocomplete="off">
         </p>
-        <p id="lv-confirmacion" class="nota-ficticio" hidden></p>
+        <p>
+          <button type="button" id="lv-enviar" class="boton">Enviar solicitud</button>
+        </p>
+        <p id="lv-confirmacion" class="nota-ficticio" aria-live="polite" hidden></p>
       </form>
     </section>
 
@@ -203,8 +206,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/util.js?v=1"></script>
+  <script src="assets/js/util.js?v=3"></script>
   <script src="assets/js/espacios.js?v=3"></script>
-  <script src="assets/js/levantamiento.js?v=3"></script>
+  <script src="assets/js/levantamiento.js?v=4"></script>
 </body>
 </html>
