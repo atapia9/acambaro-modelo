@@ -5,7 +5,7 @@
 Datos clave:
 - Ubicación: Acámbaro, Guanajuato, México. Idioma: español (México).
 - Diagnóstico exprés: revisión gratuita de cómo los clientes encuentran un negocio en internet; para micronegocios de cualquier región del país. Se pide con un formulario y las recomendaciones llegan por correo.
-- SDDA: el primer paso siempre es un Diagnóstico Express gratuito de 45 minutos. Precios en pesos mexicanos más IVA.
+- SDDA: el primer paso siempre es un Diagnóstico Exprés gratuito de 30 minutos. Precios en pesos mexicanos más IVA.
 - Canal de YouTube: https://www.youtube.com/@AcambaroComMX · Facebook: https://www.facebook.com/acambaroguanajuatomexico/ · LinkedIn: https://www.linkedin.com/company/acambaro-com-mx/
 
 ## Páginas principales
@@ -13,8 +13,8 @@ Datos clave:
 - [Inicio y directorio](https://acambaro.com.mx/): negocios de Acámbaro por categoría.
 - [Diagnóstico exprés gratuito](https://acambaro.com.mx/diagnostico-expres/): qué es, para quién es y cómo pedirlo.
 - [SDDA](https://acambaro.com.mx/sdda/): consultoría de administración y mercadotecnia en Acámbaro.
-- [Servicios y precios de SDDA](https://acambaro.com.mx/sdda/servicios.html): Diagnóstico Express (gratis), Mapa de Oportunidades ($6,900), Taller ($16,900), Sprint ($29,900) y Acompañamiento ($14,900 al mes).
-- [Agendar el Diagnóstico Express de SDDA](https://acambaro.com.mx/sdda/diagnostico.html)
+- [Servicios y precios de SDDA](https://acambaro.com.mx/sdda/servicios.html): Diagnóstico Exprés (gratis), Mapa de Oportunidades ($6,900), Taller ($16,900), Sprint ($29,900) y Acompañamiento ($14,900 al mes).
+- [Agendar el Diagnóstico Exprés de SDDA](https://acambaro.com.mx/sdda/diagnostico.html)
 - [Anunciar un negocio](https://acambaro.com.mx/anunciar.html): alta en el directorio y espacios de anunciante.
 
 ## Opcional

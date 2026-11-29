@@ -1,4 +1,4 @@
-/* diagnostico.js — formulario de diagnostico Express de SDDA, en sdda/diagnostico.html.
+/* diagnostico.js — formulario de diagnostico Exprés de SDDA, en sdda/diagnostico.html.
    JavaScript vanilla, sin dependencias (usa Util.enviarFormulario de util.js).
 
    Al dar clic en "Enviar solicitud" arma el "lead" con la forma fija de

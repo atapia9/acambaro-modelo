@@ -56,7 +56,7 @@ TIEMPO_ESPERA = 15              # segundos maximos por conexion (clientes lentos
 # Campos aceptados por formulario: nombre -> (tipo, largo maximo, obligatorio)
 FORMULARIOS = {
     "diagnostico": {
-        "titulo": "Diagnostico Express",
+        "titulo": "Diagnóstico Exprés",
         "campos": {
             "nombre_contacto": (str, 120, True),
             "nombre_negocio": (str, 160, False),
@@ -68,7 +68,7 @@ FORMULARIOS = {
             "estado_inicial": (str, 30, False),
             "fecha_solicitud": (str, 40, False),
         },
-        "asunto": lambda d: "Diagnostico Express: %s" % (d.get("nombre_negocio") or d["nombre_contacto"]),
+        "asunto": lambda d: "Diagnóstico Exprés: %s" % (d.get("nombre_negocio") or d["nombre_contacto"]),
     },
     "levantamiento": {
         "titulo": "Alta de negocio en el directorio",
