@@ -1,0 +1,27 @@
+# robots.txt — acambaro.com.mx
+# Todo el sitio publico se puede rastrear. /api/ son los formularios: no hay nada que indexar.
+# El piloto (piloto.acambaro.com.mx) sirve este mismo archivo, pero sus paginas llevan
+# "X-Robots-Tag: noindex" desde el servidor, asi que no aparece en buscadores.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Buscadores y asistentes de IA: permitidos de forma explicita (GEO), para que puedan
+# leer y citar el directorio y los servicios.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+Sitemap: https://acambaro.com.mx/sitemap.xml
