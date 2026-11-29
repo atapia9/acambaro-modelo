@@ -613,7 +613,7 @@ section { padding-block: 1.75rem; }
 .sitio-sdda p { max-width: 34rem; }
 /* En SDDA los enlaces del CUERPO van subrayados y en azul; los botones y los
    enlaces de cabecera/pie conservan su propio estilo. */
-.sitio-sdda main a:not(.boton) { color: var(--azul-texto); text-decoration: underline; }
+.sitio-sdda main a:not(.boton):not(.franja-diagnostico) { color: var(--azul-texto); text-decoration: underline; }
 .sitio-sdda main a.boton { color: var(--blanco-fijo); text-decoration: none; }
 
 /* Lista de servicios de SDDA: sin tarjetas, separada por filetes */
