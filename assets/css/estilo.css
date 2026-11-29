@@ -195,7 +195,7 @@ section { padding-block: 1.75rem; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
+  width: 2rem; /* 3 iconos caben junto a la marca hasta 360 px de ancho */
   height: 2.5rem;
   color: var(--azul-texto);
   border-radius: var(--radio);
@@ -205,6 +205,7 @@ section { padding-block: 1.75rem; }
 .cabecera--sdda .cabecera__redes a:hover { background: rgba(255, 255, 255, 0.15); }
 @media (min-width: 900px) {
   .cabecera__redes { order: 3; margin-left: 0; }
+  .cabecera__redes a { width: 2.5rem; }
 }
 
 /* El encabezado de SDDA se ve distinto: barra azul llena, sin lema comercial */
