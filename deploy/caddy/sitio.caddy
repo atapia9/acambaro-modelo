@@ -8,6 +8,30 @@
 
 (sitio) {
 	root * /var/www/piloto
+
+	# Registro de visitas para estadisticas (scripts/estadisticas-visitas.sh).
+	# Privacidad: IP recortada (/24 en IPv4, /48 en IPv6), sin cookies, sin encabezados
+	# de respuesta ni datos TLS. Retencion de ~3 meses: la rotacion la hace logrotate
+	# (deploy/caddy/logrotate-acceso), no Caddy; ver aviso-de-privacidad.html.
+	log {
+		output file /var/log/caddy/acceso.log {
+			roll_disabled
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>remote_port delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>tls delete
+				resp_headers delete
+			}
+		}
+	}
 	encode zstd gzip
 
 	header {

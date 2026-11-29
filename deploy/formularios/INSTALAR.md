@@ -93,6 +93,20 @@ Debe responder `{"ok": true}`. Si ya corriste `infra/endurecer-vm.sh` con esta v
 `sitio.caddy` ya incluye las redirecciones hacia WordPress.com; en el piloto no
 afectan nada, porque nadie enlaza ahí las rutas viejas.
 
+## Paso 3b. Registro de visitas (desde el 29 de noviembre de 2026)
+
+`sitio.caddy` guarda un registro de visitas en `/var/log/caddy/acceso.log`: IP recortada, sin cookies.
+Lo rota `deploy/caddy/logrotate-acceso` cada semana y borra lo de más de 91 días. Crea el archivo
+**antes** de validar: si `caddy validate` (que corre como root) lo crea, queda de root y Caddy no puede
+recargar.
+
+```bash
+sudo install -o caddy -g caddy -m 640 /dev/null /var/log/caddy/acceso.log
+sudo install -m 644 -o root -g root /tmp/logrotate-acceso /etc/logrotate.d/caddy-acceso
+```
+
+Para ver el resumen, desde la Mac: `scripts/estadisticas-visitas.sh 30`.
+
 ## Paso 4. Publicar el sitio y probar
 
 Haz push a `main`; GitHub Actions publica las páginas nuevas. Después, en `https://piloto.acambaro.com.mx`:

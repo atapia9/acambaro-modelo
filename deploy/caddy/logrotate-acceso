@@ -1,0 +1,14 @@
+# /etc/logrotate.d/caddy-acceso — registro de visitas del sitio (ver deploy/caddy/sitio.caddy).
+# Rota cada semana, guarda 13 semanas y borra lo que pase de 91 dias: ~3 meses, como dice
+# aviso-de-privacidad.html. copytruncate porque Caddy mantiene el archivo abierto.
+/var/log/caddy/acceso.log {
+	weekly
+	rotate 13
+	maxage 91
+	missingok
+	notifempty
+	copytruncate
+	compress
+	delaycompress
+	su caddy caddy
+}
