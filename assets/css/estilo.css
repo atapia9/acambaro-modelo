@@ -186,7 +186,7 @@ section { padding-block: 1.75rem; }
    al final, despues del menu. */
 .cabecera__redes {
   display: flex;
-  gap: 0.15rem;
+  gap: 0.1rem;
   margin-left: auto;
   order: 1;
 }
@@ -195,7 +195,7 @@ section { padding-block: 1.75rem; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem; /* 3 iconos caben junto a la marca hasta 360 px de ancho */
+  width: 1.5rem; /* 4 iconos (24 px, minimo tactil WCAG 2.2) caben junto a la marca hasta 360 px de ancho */
   height: 2.5rem;
   color: var(--azul-texto);
   border-radius: var(--radio);
@@ -204,7 +204,7 @@ section { padding-block: 1.75rem; }
 .cabecera--sdda .cabecera__redes a { color: var(--blanco-fijo); }
 .cabecera--sdda .cabecera__redes a:hover { background: rgba(255, 255, 255, 0.15); }
 @media (min-width: 900px) {
-  .cabecera__redes { order: 3; margin-left: 0; }
+  .cabecera__redes { order: 3; margin-left: 0; gap: 0.15rem; }
   .cabecera__redes a { width: 2.5rem; }
 }
 
