@@ -798,3 +798,19 @@ section { padding-block: 1.75rem; }
   }
   .rejilla-espacios.es-tira { scroll-snap-type: none; }
 }
+
+/* ----- Acceso discreto a /citas/ (solo portada): signo pi apenas visible ----- */
+.acceso-pi {
+  position: fixed;
+  right: 0.6rem;
+  bottom: 0.4rem;
+  z-index: 50;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.35rem;
+  color: currentColor;
+  opacity: 0.18;
+  text-decoration: none;
+}
+.acceso-pi:hover,
+.acceso-pi:focus-visible { opacity: 0.7; }
