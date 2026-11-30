@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Agendar una cita con SDDA — acambaro.com.mx</title>
+  <meta name="description" content="Elija el día y la hora que le acomoden para su cita con SDDA. Para prospectos y clientes de acambaro.com.mx. La confirmación le llega por correo.">
+  <link rel="icon" href="../assets/img/logo-acambaro.svg" type="image/svg+xml">
+  <!-- SEO: inicio (generado por scripts/seo-cabeceras.py; ver docs/seo.md) -->
+  <link rel="canonical" href="https://acambaro.com.mx/citas/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="acambaro.com.mx">
+  <meta property="og:title" content="Agendar una cita con SDDA — acambaro.com.mx">
+  <meta property="og:description" content="Elija el día y la hora que le acomoden para su cita con SDDA. Para prospectos y clientes de acambaro.com.mx. La confirmación le llega por correo.">
+  <meta property="og:url" content="https://acambaro.com.mx/citas/">
+  <meta property="og:image" content="https://acambaro.com.mx/assets/img/og-acambaro.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="acambaro.com.mx: directorio de negocios de Acámbaro, Guanajuato">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#123f5c">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://acambaro.com.mx/#organizacion",
+   "name": "Acambaro.com.mx",
+   "alternateName": [
+    "acambaro.com.mx",
+    "Directorio de Acámbaro"
+   ],
+   "url": "https://acambaro.com.mx/",
+   "logo": "https://acambaro.com.mx/assets/img/apple-touch-icon.png",
+   "email": "informacion@acambaro.com.mx",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Acámbaro",
+    "addressRegion": "Guanajuato",
+    "addressCountry": "MX"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Acámbaro, Guanajuato"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@AcambaroComMX",
+    "https://www.facebook.com/acambaroguanajuatomexico/",
+    "https://www.linkedin.com/company/acambaro-com-mx/",
+    "https://www.instagram.com/acambarocommx/"
+   ]
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://acambaro.com.mx/sdda/#sdda",
+   "name": "SDDA — Servicios Digitales de Acámbaro",
+   "alternateName": "SDDA",
+   "url": "https://acambaro.com.mx/sdda/",
+   "image": "https://acambaro.com.mx/assets/img/og-acambaro.png",
+   "parentOrganization": {
+    "@id": "https://acambaro.com.mx/#organizacion"
+   },
+   "description": "Consultoría de administración y mercadotecnia para dueños de negocios de 5 a 50 personas.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Acámbaro",
+    "addressRegion": "Guanajuato",
+    "addressCountry": "MX"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Acámbaro, Guanajuato"
+   },
+   "email": "informacion@acambaro.com.mx"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://acambaro.com.mx/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "SDDA",
+     "item": "https://acambaro.com.mx/sdda/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Agendar una cita",
+     "item": "https://acambaro.com.mx/citas/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <!-- SEO: fin -->
+  <link rel="stylesheet" href="../assets/css/estilo.css?v=13">
+  <script src="../assets/js/tema.js?v=1" defer></script>
+  <script src="../assets/js/clima.js?v=2" defer></script>
+</head>
+<body class="sitio-sdda">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <div class="clima" aria-live="polite">
+    <div class="contenedor">
+      <span id="clima-texto">Clima: cargando…</span>
+      <a class="clima__fuente" href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Datos: Open-Meteo</a>
+    </div>
+  </div>
+
+  <header class="cabecera cabecera--sdda">
+    <div class="contenedor">
+      <a class="cabecera__marca" href="../sdda/"><img class="cabecera__logo" src="../assets/img/logo-acambaro.svg" alt="" width="44" height="44"><span>SDDA</span></a>
+      <span class="cabecera__lema">Servicios Digitales de Acámbaro</span>
+      <nav class="cabecera__nav" aria-label="Navegacion de SDDA">
+        <a href="../sdda/servicios.html">Servicios</a>
+        <a href="../sdda/diagnostico.html">Diagnóstico</a>
+        <button type="button" class="tema-boton" aria-pressed="false">Modo oscuro</button>
+      </nav>
+      <ul class="cabecera__redes" aria-label="Redes sociales">
+        <li><a href="https://www.youtube.com/@AcambaroComMX" target="_blank" rel="noopener noreferrer" aria-label="YouTube (abre en otra pestaña)" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm4 4v6l5-3z"/></svg></a></li>
+        <li><a href="https://www.facebook.com/acambaroguanajuatomexico/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (abre en otra pestaña)" title="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/company/acambaro-com-mx/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre en otra pestaña)" title="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.3 7.5V18h2.4v-7.5H7.3zM8.5 6.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm2.8 4.2V18h2.4v-3.9c0-1 .2-2 1.5-2s1.3 1.2 1.3 2.1V18h2.4v-4.3c0-2.1-.5-3.7-2.9-3.7-1.2 0-1.9.6-2.3 1.2v-1h-2.4z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/acambarocommx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre en otra pestaña)" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+
+    <section id="citas-intro">
+      <h1>Agende su cita</h1>
+      <p>Para prospectos y clientes de SDDA y acambaro.com.mx. Elija en el calendario el día y la hora que le acomoden; solo verá los horarios disponibles.</p>
+      <p><a class="boton" href="https://calendar.proton.me/bookings#6uDXSB-pp5BtX1NXXqAM4wdpIYdy0aFrPGhofbZ6D-I=" target="_blank" rel="noopener noreferrer">Elegir día y hora</a></p>
+    </section>
+
+    <section id="citas-como">
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li>Al dar clic se abre el calendario de reservas en otra pestaña.</li>
+        <li>Elija un horario libre. Si está en otra zona horaria, puede ajustarla ahí mismo.</li>
+        <li>Escriba su nombre y su correo, y confirme.</li>
+        <li>Le llega un correo de confirmación con los datos de la cita.</li>
+      </ol>
+      <p>Si ningún horario le acomoda, escríbanos por <a href="https://wa.me/525648589405?text=Hola%2C%20quiero%20agendar%20una%20cita%20con%20SDDA">WhatsApp al 56 4858 9405</a> o a <a href="mailto:armando.tapia@acambaro.com.mx?subject=Cita%20con%20SDDA">armando.tapia@acambaro.com.mx</a>.</p>
+    </section>
+
+    <section id="citas-datos">
+      <h2>Qué se hace con sus datos</h2>
+      <p>Las reservas las gestiona Proton Calendar, con cifrado. Su nombre y su correo se usan solo para confirmar y atender la cita. Vea el <a href="../aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+    </section>
+
+  </main>
+
+  <footer class="pie pie--sdda">
+    <div class="contenedor">
+      <p>SDDA — Servicios Digitales de Acámbaro.</p>
+      <p>
+        <a href="../aviso-de-privacidad.html">Aviso de privacidad</a>
+        &nbsp;·&nbsp;
+        <a href="../index.html">Directorio acambaro.com.mx</a>
+      </p>
+      <ul class="redes" aria-label="Redes sociales de acambaro.com.mx">
+        <li><a href="https://www.youtube.com/@AcambaroComMX" target="_blank" rel="noopener noreferrer"><svg class="redes__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm4 4v6l5-3z"/></svg><span>YouTube</span></a></li>
+        <li><a href="https://www.facebook.com/acambaroguanajuatomexico/" target="_blank" rel="noopener noreferrer"><svg class="redes__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z"/></svg><span>Facebook</span></a></li>
+        <li><a href="https://www.linkedin.com/company/acambaro-com-mx/" target="_blank" rel="noopener noreferrer"><svg class="redes__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.3 7.5V18h2.4v-7.5H7.3zM8.5 6.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm2.8 4.2V18h2.4v-3.9c0-1 .2-2 1.5-2s1.3 1.2 1.3 2.1V18h2.4v-4.3c0-2.1-.5-3.7-2.9-3.7-1.2 0-1.9.6-2.3 1.2v-1h-2.4z"/></svg><span>LinkedIn</span></a></li>
+        <li><a href="https://www.instagram.com/acambarocommx/" target="_blank" rel="noopener noreferrer"><svg class="redes__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><span>Instagram</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

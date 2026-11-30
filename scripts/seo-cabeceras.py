@@ -80,6 +80,8 @@ PAGINAS = {
              "description": "Conversación de 30 minutos, por llamada o en persona, para entender el negocio y decir qué conviene revisar primero.",
              "areaServed": ORG["areaServed"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}},
             migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Diagnóstico Exprés", "/sdda/diagnostico.html"))]),
+    "citas/index.html": dict(ruta="/citas/", titulo=None, desc=None,
+        ld=[SDDA, migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Agendar una cita", "/citas/"))]),
 }
 
 def esc(t):
