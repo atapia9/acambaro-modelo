@@ -63,9 +63,13 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   Armando) muestra el nombre comercial completo y enmascara los datos sensibles (teléfono, correo, web, calle y número,
   razón social) dejando sus tres primeros caracteres, hasta que el titular apruebe su publicación o los corrija. El
   enmascarado se hace en la VM al generar los JSON públicos; la base guarda los datos completos.
-- **Qué falta:** la aprobación del plan y las decisiones de su §0: D1 (publicar fichas del DENUE sin autorización), D2
-  (dueño de la ficha), D4 (qué cuenta como «campaña»), D5 (nombre comercial que es el nombre de una persona) y D6
-  (coordenadas y razón social de persona física). D3 quedó resuelta por el enmascarado. Después, las fases 1 a 8 de su §j.
+- **Decidido por Armando (revisión 2 del plan, 2-dic-2026):** D1 se publican fichas del DENUE y se modifica el aviso de
+  privacidad (debe salir junto con las fichas); D2 la base de la VM es dueña de la ficha; D3 teléfono enmascarado; D4 la
+  invitación uno a uno sigue permitida, nada de campañas con datos del DENUE; D5 un nombre comercial que parece de persona
+  se enmascara; D6 sin coordenadas: botón «Ubicación (Próximamente)» y, en un desarrollo aparte, el perfil en Google con
+  aprobación expresa del dueño.
+- **Qué falta:** la aprobación final del plan y empezar las fases 1 a 8 de su §j. Quedan como propuestas, sin respuesta
+  explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
 - **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
   de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes, versiones en la VM y
   revisión legal. Lista completa al final del plan.

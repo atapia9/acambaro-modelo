@@ -7,6 +7,7 @@ todo dato que pueda poner en riesgo la privacidad o que requiera la aprobación 
 primeros tres caracteres, hasta que el titular apruebe su publicación (formulario de aprobación) o lo actualice o
 corrija. Se mantienen la cita de la fuente, la fecha de actualización del origen y la de la sincronización con el sitio.
 Cambian §0, §c, §e, §f, §g, §h, §i, §j y la lista de POR VERIFICAR.
+**Revisión 2 (2-dic-2026):** Armando decidió D1 a D6 (§0). Cambian §0, §a, §f, §i y §j.
 **Rama:** `PROD`, creada desde `6f55bfa` («Estado: correccion del modo oscuro en los formularios»).
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
@@ -16,19 +17,23 @@ es lo que hay que confirmar antes de construir esa parte.
 
 ---
 
-## 0. Lo que tienes que decidir antes de que construya
+## 0. Decisiones
 
-Hay cuatro puntos en los que este plan **contradice algo que ya está decidido o publicado**. Los marco aquí para que no
-queden enterrados en las secciones:
+Seis puntos en los que este plan **contradecía algo que ya estaba decidido o publicado**. Armando los decidió el
+2-dic-2026 (revisión 2):
 
-| # | Choque | Dónde está lo que dice hoy | Mi recomendación |
+| # | Choque | Lo que decía | **Decisión de Armando** |
 |---|---|---|---|
-| D1 | Publicar fichas del DENUE **sin autorización** del negocio (estado `sin_verificar`) | Aviso de privacidad, «De dónde vienen los datos»: *«Nada de esto se publica sin la autorización de su representante»*. `decision-dueno-de-la-ficha.md` §6: el teléfono *«no se copia del DENUE»* | Publicar, pero solo con lo que el INEGI ya hace público y con las reglas de §f. **No antes** de cambiar el aviso (§i) y de que la revisión legal lo vea |
-| D2 | Quién es dueño de la ficha publicada | `decision-dueno-de-la-ficha.md` §2: WordPress | La base de la VM (ver §a) |
-| D3 | Teléfono del DENUE en fichas `sin_verificar` | El mismo §6 | **Resuelta por Armando (rev. 1):** se enmascara como los demás datos sensibles hasta que el titular lo apruebe (§f) |
-| D4 | «Nunca usar teléfonos ni correos del DENUE para campañas» | Aviso, «Para qué se usan»: *«Invitar a los negocios del DENUE a aparecer en el directorio»* | Definir «campaña» como envío masivo o automatizado. La invitación uno a uno, hecha por una persona, ¿sigue permitida? Necesito tu respuesta |
-| D5 | Nombre comercial completo cuando el DENUE trae como «nombre» el de una persona (el dueño) | Regla de la versión anterior de este plan: mostrar «<actividad> en <colonia>» | Mostrar el nombre completo, como pediste, **salvo** en ese caso: ahí es un nombre de persona, no de comercio. Propongo enmascararlo con la misma regla de tres caracteres. Confírmalo |
-| D6 | Coordenadas y razón social de persona física: la regla de tres caracteres no las protege | — | Coordenadas: no se publican hasta la aprobación (tres caracteres de una coordenada ubican el municipio, pero el resto se deduce del domicilio). Razón social de persona física: oculta del todo, la regla anterior era más estricta (§f) |
+| D1 | Publicar fichas del DENUE **sin autorización** del negocio (estado `sin_verificar`) | Aviso de privacidad, «De dónde vienen los datos»: *«Nada de esto se publica sin la autorización de su representante»*. `decision-dueno-de-la-ficha.md` §6: el teléfono *«no se copia del DENUE»* | **Se publican, y se modifica el aviso de privacidad** con el texto de §i. El aviso modificado debe estar publicado **antes o junto con** la primera ficha del DENUE (§j). La revisión legal sigue pendiente: recomiendo hacerla antes de fusionar `PROD` con `main` |
+| D2 | Quién es dueño de la ficha publicada | `decision-dueno-de-la-ficha.md` §2: WordPress | **Aceptada la propuesta: la base de la VM** (§a). Se actualiza el documento en la fase 1 |
+| D3 | Teléfono del DENUE en fichas `sin_verificar` | El mismo §6 | **De acuerdo:** se enmascara como los demás datos sensibles hasta que el titular lo apruebe (§f) |
+| D4 | «Nunca usar teléfonos ni correos del DENUE para campañas» | Aviso, «Para qué se usan»: *«Invitar a los negocios del DENUE a aparecer en el directorio»* | **La invitación uno a uno, hecha por una persona, sigue permitida.** «Campaña» = envío masivo o automatizado: ahí nunca se usan teléfonos ni correos del DENUE |
+| D5 | Nombre comercial cuando el DENUE trae como «nombre» el de una persona (el dueño) | Versión anterior: mostrar «<actividad> en <colonia>» | **Se enmascara** con la regla de tres caracteres, como los demás datos sensibles |
+| D6 | Coordenadas: la regla de tres caracteres no las protege | — | **No se publican.** Cada ficha lleva un botón desactivado **«Ubicación (Próximamente)»**. La ubicación llegará con un **desarrollo aparte** (fuera de este plan): construir de forma semiautomática el perfil del negocio en Google, solo si el dueño de la ficha lo decide, después de evaluarlo y con su **aprobación expresa** |
+
+**Sin respuesta explícita, quedan como propuse** (dime si no): la razón social de persona física se oculta del todo (ni
+tres caracteres), y la colonia y el código postal se muestran completos para que el buscador pueda distinguir negocios
+con el mismo nombre.
 
 **Cómo interpreto «se aplica a las bases de datos que servirán a esta rama».** La base de la VM guarda los datos
 **completos**: hacen falta para comparar con cada edición del DENUE y para comprobar la identidad de quien reclama la
@@ -60,7 +65,7 @@ dueña) se descartó en §4 por tres razones.
    lo que viene del INEGI y lo que se edita: eso no lo modela el CPT.
 3. *«Los datos personales quedan en un solo sistema».* Con la base en la VM siguen en un solo sistema: la VM.
 
-**Propuesta: «la base del directorio en la VM es dueña de la ficha publicada».**
+**Decidido (D2, 2-dic-2026): «la base del directorio en la VM es dueña de la ficha publicada».**
 
 | Dónde | Es dueño de |
 |---|---|
@@ -287,17 +292,17 @@ Ejemplos (inventados): teléfono `417•••••`; correo `ven••••�
 
 | Dato | Sin aprobación del titular | Con aprobación |
 |---|---|---|
-| Nombre comercial | **Completo** (rev. 1) — salvo D5: si es el nombre de una persona, enmascarado | Completo |
+| Nombre comercial | **Completo** (rev. 1). Si parece el nombre de una persona (D5): enmascarado. Se considera nombre de persona si coincide con la razón social de una persona física probable; la regla fina la reviso contigo con ejemplos ficticios | Completo |
 | Actividad, giro, categoría, estrato | Completos (describen el negocio, no a una persona) | Completos |
-| Colonia, localidad, CP | Completos: hacen falta para buscar y distinguir negocios con el mismo nombre. **Decídelo tú**: si los quieres enmascarados también, el buscador pierde el filtro por colonia | Completos |
+| Colonia, localidad, CP | Completos: hacen falta para buscar y distinguir negocios con el mismo nombre. (propuesta vigente, §0) | Completos |
 | Calle y número (exterior e interior) | Enmascarados | Completos |
 | Teléfono | Enmascarado | Completo, con la etiqueta «Teléfono confirmado por el negocio» |
 | Correo | Enmascarado | Completo |
 | Sitio web | Enmascarado | Completo |
 | WhatsApp, descripción, horario | No existen hasta que el titular los da; al darlos quedan aprobados | Completos |
 | Razón social, persona moral (régimen societario: `S.A.`, `S. de R.L.`, `S.C.`, `A.C.`, `S.A.P.I.`, `S.P.R.`, `S.A.S.`…) | Enmascarada | Completa |
-| Razón social, persona física probable | **Oculta del todo** (ni tres caracteres): son nombre y apellidos de una persona (D6) | Solo si el titular lo pide expresamente |
-| Coordenadas y enlace a mapas | **No se publican** (D6) | Se publican; sin mapa incrustado, la CSP no lo permite |
+| Razón social, persona física probable | **Oculta del todo** (ni tres caracteres): son nombre y apellidos de una persona (propuesta vigente, §0) | Solo si el titular lo pide expresamente |
+| Coordenadas y enlace a mapas | **No se publican** (D6): no van en ningún JSON público. En su lugar, el botón «Ubicación (Próximamente)» | **Tampoco** en este plan: la ubicación llega con el desarrollo aparte del perfil en Google (D6) |
 
 ### Otras reglas (sin cambio)
 
@@ -392,14 +397,17 @@ Sustituir en `aviso-de-privacidad.html`:
 
 > De las fichas que vienen del DENUE se publican completos el nombre comercial, la actividad y la colonia. El teléfono,
 > el correo, el sitio web, la calle y el número, y la razón social se muestran enmascarados (solo sus primeros tres
-> caracteres) hasta que el titular del negocio apruebe su publicación o los corrija. La ubicación en el mapa no se
-> publica hasta entonces. Si la razón social parece el nombre de una persona, no se publica. Cada ficha indica que su
+> caracteres) hasta que el titular del negocio apruebe su publicación o los corrija; si el nombre del negocio parece el
+> de una persona, también se enmascara. La ubicación en el mapa no se publica. Si la razón social parece el nombre de
+> una persona, no se publica. Cada ficha indica que su
 > fuente es el DENUE, la edición, la fecha en que se tomaron los datos y la de la última actualización en este sitio, y
 > qué datos cambió Acambaro.com.mx.
 
 **«Para qué se usan»** (sustituir la viñeta de invitación, según D4):
 
-> Los teléfonos y correos que vienen del DENUE no se usan para enviar publicidad ni campañas.
+> Invitar a los negocios del DENUE, uno por uno y por medio de una persona de SDDA, a revisar y aprobar su ficha. Los
+> teléfonos y correos que vienen del DENUE no se usan para enviar publicidad ni campañas masivas o automatizadas. Quien
+> no quiera que se le contacte puede decirlo y no se le vuelve a escribir.
 
 **«Cómo ejercer tus derechos»** (sustituir la primera viñeta):
 
@@ -430,9 +438,16 @@ Cada fase termina con `deploy/ESTADO.md` actualizado (sección «Rama PROD») y 
 | 3 | Sincronización | `deploy/directorio/denue_sync.py`, `deploy/directorio/pruebas/` (`unittest` con un servidor falso de la API: conteo que no cuadra, campo faltante, baja respetada, campo editado → revisión, ausente → posible cierre, el token no aparece en ningún registro) |
 | 4 | Reglas de publicación, enmascarado y JSON públicos | `deploy/directorio/publicar.py`, pruebas: persona física, baja, valores de 3 caracteres o menos, acentos, largo fijo de la marca, y una prueba que recorre **todos** los JSON generados y falla si aparece completo cualquier valor sensible no aprobado de la base |
 | 5 | Receptor: «¿Es tu negocio?» | `deploy/formularios/formularios.py`, `deploy/formularios/formularios.service` (`ReadWritePaths`), `deploy/caddy/sitio.caddy` (`/api/ficha`, `/datos/*`) |
-| 6 | Sitio | `negocio.html` (fuente, leyenda, botón), `assets/js/es-tu-negocio.js`, `assets/js/directorio.js` (lee `/datos/` con respaldo), `acerca-del-directorio.html`, pie de las páginas, `assets/css/estilo.css` (`?v=16` en las 11 páginas), `sitemap.xml`, `llms.txt` |
+| 6 | Sitio | `negocio.html` (fuente, fechas, leyenda, «¿Es tu negocio?», botón «Ubicación (Próximamente)»), `assets/js/es-tu-negocio.js`, `assets/js/directorio.js` (lee `/datos/` con respaldo), `acerca-del-directorio.html`, pie de las páginas, `assets/css/estilo.css` (`?v=16` en las 11 páginas), `sitemap.xml`, `llms.txt` |
 | 7 | Servicio y guía de instalación | `deploy/directorio/denue-sync.service`, `deploy/directorio/denue-sync.timer`, `deploy/directorio/INSTALAR.md` |
-| 8 | Aviso de privacidad (solo si la revisión legal lo aprueba) | `aviso-de-privacidad.html` |
+| 8 | Aviso de privacidad modificado (D1) | `aviso-de-privacidad.html` con el texto de §i y fecha de última actualización. Va en la misma fusión que la fase 6: el sitio no puede mostrar fichas del DENUE con el aviso anterior |
+
+**Fuera de este plan (D6):** el perfil del negocio en Google, construido de forma semiautomática con aprobación expresa
+del dueño. Cuando se diseñe tendrá su propio plan, porque probablemente exija conectarse a servicios de Google (cambio
+de CSP, del aviso de privacidad y de `README.md`, según la tabla «Si algo cambia» de `deploy/ESTADO.md`). Hasta
+entonces, el botón «Ubicación (Próximamente)» de la fase 6 es un `<button disabled>` sin enlace ni datos. Opcional: que
+registre un evento `ubicacion_proximamente` con `analitica.js` (sin datos personales) para medir cuántos dueños lo
+buscan antes de construirlo.
 
 **Cómo lo pruebo sin la VM ni el token:** las pruebas usan un servidor HTTP local que imita la API con
 `ejemplo-denue.json`; el receptor corre en local con `DATA_DIR` temporal y sin `RESEND_API_KEY` (modo prueba); el sitio,
