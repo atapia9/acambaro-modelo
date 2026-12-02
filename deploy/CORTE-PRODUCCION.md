@@ -118,6 +118,8 @@ También prueba que el correo sigue llegando: envía un mensaje a tu dirección 
 ### Paso 5. Después del corte
 
 - Cambia la verificación del workflow (`.github/workflows/deploy-piloto.yml`) para que pruebe `https://acambaro.com.mx`.
+  En el mismo paso, cambia lo esperado del atajo `sdda.acambaro.com.mx` a `301 https://acambaro.com.mx/sdda/`
+  (hoy espera `302` al piloto; si no se cambia, el siguiente despliegue falla).
 - En Google Search Console, sube un `sitemap.xml` del sitio nuevo cuando exista.
 - Revisa la analítica con la lista «Después del corte» de `docs/analitica.md` (eventos propios y GA4). Jetpack Stats
   deja de contar en este momento.

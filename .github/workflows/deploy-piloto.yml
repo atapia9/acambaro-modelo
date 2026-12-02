@@ -59,3 +59,7 @@ jobs:
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://piloto.acambaro.com.mx$p")
             echo "$p -> $code (debe ser 404)"; [ "$code" = 404 ]
           done
+          # Atajo sdda.acambaro.com.mx (deploy/SUBDOMINIO-SDDA.md). EN EL CORTE cambiar lo
+          # esperado a "301 https://acambaro.com.mx/sdda/" (deploy/CORTE-PRODUCCION.md, paso 5).
+          loc=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --retry 3 https://sdda.acambaro.com.mx/)
+          echo "sdda.acambaro.com.mx -> $loc"; [ "$loc" = "302 https://piloto.acambaro.com.mx/sdda/" ]

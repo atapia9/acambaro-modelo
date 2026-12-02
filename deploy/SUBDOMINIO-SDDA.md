@@ -147,10 +147,10 @@ cuente.
 
 ---
 
-## 4. Opcional: que el workflow vigile el atajo
+## 4. El workflow vigila el atajo
 
-Solo **después** de que el DNS ya apunte a la VM (antes fallaría el despliegue), puedes agregar al paso «Verificar»
-de `.github/workflows/deploy-piloto.yml`:
+**Hecho el 1-dic-2026**, ya con el DNS apuntando a la VM y el certificado emitido: el paso «Verificar» de
+`.github/workflows/deploy-piloto.yml` comprueba en cada despliegue que el atajo responde así:
 
 ```bash
 loc=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --retry 3 https://sdda.acambaro.com.mx/)
@@ -170,6 +170,9 @@ Cualquiera de las dos basta:
    El subdominio deja de responder (error de TLS, igual que hoy); el piloto no se toca.
 2. **DNS:** borra el registro A `sdda`. Con TTL de 300 segundos, en minutos vuelve a resolver por el comodín hacia
    WordPress (el estado de hoy).
+
+Con cualquiera de las dos, quita también las tres líneas del atajo en el paso «Verificar» de
+`.github/workflows/deploy-piloto.yml` (§4); si no, el siguiente despliegue se marca como fallido.
 
 ---
 
