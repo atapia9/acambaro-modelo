@@ -1,6 +1,7 @@
 # Subdominio `sdda.acambaro.com.mx` (atajo, modelo B)
 
-**Preparado:** 1 de diciembre de 2026. **Estado:** listo para ejecutar, **no ejecutado**.
+**Preparado:** 1 de diciembre de 2026. **Estado:** **activo desde el 2 de diciembre de 2026** (DNS, Caddy del piloto,
+certificado, comprobación del workflow y prueba del formulario hechos). Pendiente solo lo del día del corte (§6).
 Esta carpeta (`deploy/`) no se publica en el sitio.
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
