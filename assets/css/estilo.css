@@ -40,6 +40,11 @@ button { font: inherit; }
   --gris-claro: #dde0e2;
   --gris-fondo: #f5f6f7;
   --blanco: #ffffff;
+  /* Borde de campos de formulario: contraste minimo 3:1 contra el fondo (WCAG 1.4.11) */
+  --borde-campo: #8b9096;
+
+  /* Controles nativos (select, casillas, autollenado, cursor) en el tema claro */
+  color-scheme: light;
 
   /* Tipografia */
   --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -65,6 +70,8 @@ button { font: inherit; }
     --gris-claro: #333a40;
     --gris-fondo: #1c2226;
     --blanco: #14181b;
+    --borde-campo: #7a8188;
+    color-scheme: dark;
   }
 }
 :root[data-tema="oscuro"] {
@@ -75,6 +82,8 @@ button { font: inherit; }
   --gris-claro: #333a40;
   --gris-fondo: #1c2226;
   --blanco: #14181b;
+  --borde-campo: #7a8188;
+  color-scheme: dark;
 }
 
 /* ----- 3. Base ----- */
@@ -278,7 +287,7 @@ section { padding-block: 1.75rem; }
 .buscador select {
   font: inherit;
   padding: 0.45rem 0.55rem;
-  border: 1px solid var(--gris-medio);
+  border: 1px solid var(--borde-campo);
   border-radius: var(--radio);
   background: var(--blanco);
   color: var(--tinta);
@@ -642,9 +651,12 @@ section { padding-block: 1.75rem; }
   width: 100%;
   font: inherit;
   padding: 0.5rem;
-  border: 1px solid var(--gris-medio);
+  border: 1px solid var(--borde-campo);
   border-radius: var(--radio);
   background: var(--blanco);
+  /* Los campos no heredan el color del texto: sin esto, en modo oscuro se escribe
+     en negro sobre el fondo oscuro (contraste 1.2:1) y no se ve lo que se teclea. */
+  color: var(--tinta);
 }
 .formulario textarea { min-height: 5rem; }
 
