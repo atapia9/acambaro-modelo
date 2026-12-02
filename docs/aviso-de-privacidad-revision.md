@@ -70,6 +70,40 @@ autoriza.
     datos…» y el párrafo que la antecede (que enumera lo que se publica y lo que no) son el consentimiento en sí, y
     los redactó Claude junto con el aviso. Deben coincidir con el aviso y revisarlos la misma persona.
 
+## 4 bis. Revisión del 2 de diciembre de 2026: el DENUE como semilla del directorio (rama `PROD`)
+
+**Estado: PROPUESTA DE TEXTO**, no publicada. `aviso-de-privacidad.html` no se ha tocado. Armando decidió (D1 de
+`docs/plan-denue-prod.md`) publicar fichas tomadas del DENUE **sin autorización previa del negocio** y modificar el aviso
+para decirlo. El texto propuesto está en `docs/plan-denue-prod.md` §i; se aplica en la fase 8, que debe publicarse
+junto con la primera ficha del DENUE. **La revisión legal sigue pendiente** y conviene hacerla antes de fusionar `PROD`
+con `main`.
+
+**Qué cambia en el tratamiento:**
+
+| Hoy (§2 y §3) | Con la rama `PROD` |
+|---|---|
+| «Nada de esto se publica sin la autorización de su representante» | Se publica una ficha por cada negocio del DENUE en Acámbaro. Completos: nombre comercial, actividad, categoría, colonia y código postal. **Enmascarados** (tres primeros caracteres y una marca de largo fijo) hasta que el titular los apruebe o los corrija: teléfono, correo, sitio web, calle y número, razón social de persona moral, y el nombre comercial si parece el de una persona. No se publican: razón social de persona física y coordenadas |
+| La base vive en un repositorio privado de GitHub | La base vive en la VM de Google Cloud en Estados Unidos que ya aloja los formularios |
+| El JSON público no lleva razón social, correo ni coordenadas | Lleva la razón social de persona moral y el correo **enmascarados**; sigue sin coordenadas |
+| La baja depende de que alguien exporte y suba el archivo | La baja por el botón «¿Es tu negocio?» oculta la ficha de inmediato y la sincronización no la vuelve a publicar |
+| Invitar a los negocios del DENUE | Uno por uno y por medio de una persona de SDDA. Teléfonos y correos del DENUE nunca para campañas masivas o automatizadas (D4) |
+| — | Nuevo formulario «¿Es tu negocio?» (aprobar, reclamar, corregir, baja): nombre, cargo, teléfono, correo opcional y lo que pide. Se borra a los 12 meses, salvo la constancia de la autorización o de la baja |
+| — | Cada ficha cita al INEGI como fuente, con la edición y las fechas, y aclara que el directorio no es un producto oficial ni avalado por el INEGI |
+
+**Puntos abiertos nuevos para quien revise** (se suman a los diez de §4):
+
+11. **Publicar sin consentimiento datos tomados de una fuente de acceso público.** El DENUE es público, pero publicar el
+    nombre, la actividad y la colonia de un negocio que no lo pidió es un tratamiento propio de SDDA. Falta confirmar con
+    la normativa vigente (§4, punto 2) si basta con informarlo en el aviso y ofrecer la baja inmediata.
+12. **Personas físicas.** El enmascarado protege el teléfono, el correo, la calle y el nombre del dueño cuando el DENUE
+    lo usa como nombre del negocio. Pero el nombre comercial, la actividad y la colonia de un negocio pequeño pueden
+    bastar para identificar a una persona. ¿Es suficiente? Se relaciona con el punto 7.
+13. **El consentimiento del formulario «Aprobar la publicación de mis datos».** La casilla y su texto son el
+    consentimiento para publicar cada dato completo. Los redactará Claude en la fase 6; debe revisarlos la misma persona,
+    igual que el punto 10.
+14. **Proveedor y lugar.** La base se agrega a la VM de Google Cloud en Estados Unidos que el aviso ya menciona para los
+    formularios. Falta decidir si hay que nombrar la base aparte (se relaciona con el punto 6).
+
 ## 5. Lo que este borrador no cubre
 
 - El formulario de diagnóstico (`sdda/diagnostico.html`) y la clasificación SCIAN por MCP: hoy no envían nada. Sus

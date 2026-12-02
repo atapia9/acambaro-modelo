@@ -1,5 +1,10 @@
 # A-WORDPRESS.md — Puente a WordPress + Kadence
 
+> **Nota (2-dic-2026, rama `PROD`):** la ficha del directorio ya **no** se va a WordPress. La base del directorio en la
+> VM es su dueña (`docs/decision-dueno-de-la-ficha.md`, revisada; plan en `docs/plan-denue-prod.md`). Lo que este
+> documento dice del CPT `anunciante`, sus metas (§1), el formulario de alta y el vínculo `id_denue` queda como
+> referencia histórica. El resto (páginas, bloques, plantillas) sigue vigente si se usa WordPress para el contenido.
+
 Cómo se traduce cada archivo y cada sección del modelo HTML a WordPress con el tema
 Kadence. Este documento se escribe **mientras se construye el modelo**, no al final, y
 es el insumo para el Doc 05.

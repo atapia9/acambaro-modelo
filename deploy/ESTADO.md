@@ -68,7 +68,12 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   invitación uno a uno sigue permitida, nada de campañas con datos del DENUE; D5 un nombre comercial que parece de persona
   se enmascara; D6 sin coordenadas: botón «Ubicación (Próximamente)» y, en un desarrollo aparte, el perfil en Google con
   aprobación expresa del dueño.
-- **Qué falta:** la aprobación final del plan y empezar las fases 1 a 8 de su §j. Quedan como propuestas, sin respuesta
+- **Fase 1 hecha (2-dic-2026):** `docs/decision-dueno-de-la-ficha.md` reescrito (la base de la VM es dueña de la
+  ficha; la decisión de WordPress queda en «Historial»), nota al inicio de `A-WORDPRESS.md` y sección «4 bis» en
+  `docs/aviso-de-privacidad-revision.md` con los cambios al tratamiento y los puntos abiertos 11 a 14 para la revisión
+  legal. `aviso-de-privacidad.html` no se tocó (fase 8). El esquema suma la columna `giro`.
+- **Qué falta:** fases 2 a 8 del §j del plan; la siguiente es la 2 (esquema, `.env` de ejemplo, datos ficticios y
+  tabla SCIAN → categoría). Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
 - **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
   de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes, versiones en la VM y

@@ -135,7 +135,7 @@ Separa las columnas en tres grupos. La sincronización **solo escribe** el grupo
 | `estado_denue` | TEXT CHECK in (`presente`,`posible_cierre`) | 1 | `posible_cierre` si no vino en la última extracción |
 | `ausencias` | INTEGER DEFAULT 0 | 1 | Extracciones seguidas sin aparecer |
 | `categoria` | TEXT | 2 agregado | `id` de `data/categorias.json`, sugerido desde el SCIAN (tabla `scian_categoria`) y editable |
-| `descripcion`, `horario`, `whatsapp` | TEXT | 2 | Solo los da el dueño o SDDA |
+| `giro`, `descripcion`, `horario`, `whatsapp` | TEXT | 2 | Solo los da el dueño o SDDA. `giro` es «qué hace el negocio» en palabras del dueño (campo del formulario de alta); la `actividad` del DENUE no se sobrescribe (agregado en la fase 1) |
 | `campos_aprobados` | TEXT (JSON, lista) | 2 | Campos sensibles que el titular aprobó publicar completos (§f). Vacío = todo enmascarado. Sustituye al `correo_confirmado` de la versión anterior |
 | `aprobacion_fecha`, `aprobacion_solicitud` | TEXT / INTEGER → solicitudes | 2 | Cuándo y con qué solicitud se aprobó; constancia para el titular |
 | `persona_fisica_probable` | INTEGER 0/1 | 2 | Calculado al sincronizar; SDDA lo puede corregir |
