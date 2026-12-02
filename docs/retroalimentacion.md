@@ -110,3 +110,29 @@ mantiene o se re-ajusta, con la regla del Doc 04 §5:
   no se re-ajusta por falta de datos.
 
 Registrar aqui el resultado cuando se resuelva.
+
+---
+
+## 2026-12-02 — Catálogo homologado v0.3 publicado en las páginas de SDDA
+
+**Decisión de Armando (2 dic 2026):** se conservan los precios v2 ya publicados
+(Mapa $6,900, Taller $16,900, Sprint $29,900, Acompañamiento $14,900 al mes) y se agregan
+los servicios que faltaban en el sitio, con precios del catálogo homologado:
+
+| Servicio | Precio (MXN + IVA) |
+|---|---|
+| Consultoría 1:1, 60 min | $1,200 |
+| Diagnóstico Empresarial 360° | $2,490 |
+| Ponencia, 45-60 min, presencial | $5,990 |
+| Capacitación Ejecutiva y Empresarial, 3 h, hasta 10 personas | $7,490 |
+| Impulso Digital para PyMEs | $10,990 |
+
+Base de los precios nuevos: tarifa de MXN 1,200 por hora × horas estimadas, contrastada con
+una infografía de tarifas de ponencias, talleres y consultoría ajustada al sur de Guanajuato
+(factor regional 0.40, tipo de cambio de trabajo 1 USD = 19 MXN). Fuente de verdad: Notion ›
+SDDA › «Catálogo homologado de servicios y tarifas (v0.3)».
+
+Cambios en el repo: `sdda/index.html` y `sdda/servicios.html` (diez servicios y fecha de
+actualización visible), `llms.txt` y `sitemap.xml` (lastmod 2026-12-02).
+
+La revisión P6 de arriba sigue vigente y ahora incluye también los cinco precios nuevos.
