@@ -6,9 +6,12 @@
       UTM (campanas de YouTube, Facebook, etc.). No manda nada que identifique a la persona:
       ni IP (la ve Caddy, recortada), ni navegador, ni identificadores.
 
-   2) Google Analytics 4 (opcional): solo si GA4_ID tiene valor, solo en el dominio de
-      produccion (GA4_DOMINIOS) y solo si la persona lo acepta en el aviso. Sin aceptacion
-      no se descarga nada de Google.
+   2) Google Analytics 4 (opcional), mediante la etiqueta de Google de Tag Manager
+      (contenedor GTM_ID, que dispara la propiedad G-6RDBKMVB2J): solo si GTM_ID tiene
+      valor, solo en el dominio de produccion (GA4_DOMINIOS) y solo si la persona lo acepta
+      en el aviso. Sin aceptacion no se descarga nada de Google. Es el mismo codigo que da
+      Google para "instalar manualmente", pero activado aqui: la CSP del sitio no permite
+      scripts en linea y el aviso de privacidad promete pedir permiso antes.
 
    JavaScript vanilla, sin dependencias. Se carga con "defer" en <head> de todas las paginas.
    API publica: window.Analitica.evento(tipo, datos) y window.Analitica.preferencias(). */
@@ -17,8 +20,9 @@
   "use strict";
 
   // ---- Configuracion -------------------------------------------------------------------
-  // ID de medicion de GA4 ("G-XXXXXXXXXX"). Vacio = GA4 apagado (solo analitica propia).
-  var GA4_ID = "G-6RDBKMVB2J";
+  // Contenedor de Google Tag Manager ("GTM-XXXXXXX"). Vacio = GA4 apagado (solo analitica
+  // propia). Debe ser la UNICA etiqueta de Google del sitio (no agregar otra en el HTML).
+  var GTM_ID = "GTM-MBGVB82N";
   // GA4 solo corre en produccion: el piloto no ensucia las cifras. Funciona solo a
   // partir del corte del 1 de enero, cuando acambaro.com.mx apunte a la VM.
   var GA4_DOMINIOS = ["acambaro.com.mx", "www.acambaro.com.mx"];
@@ -134,7 +138,7 @@
 
   // ---- Google Analytics 4 con consentimiento --------------------------------------------
   function ga4Disponible() {
-    return !!GA4_ID && (GA4_DOMINIOS.indexOf(host) >= 0 || leer("localStorage", CLAVE_PRUEBA) === "1");
+    return !!GTM_ID && (GA4_DOMINIOS.indexOf(host) >= 0 || leer("localStorage", CLAVE_PRUEBA) === "1");
   }
 
   var gaCargado = false;
@@ -148,11 +152,14 @@
       analytics_storage: "granted", ad_storage: "denied",
       ad_user_data: "denied", ad_personalization: "denied"
     });
+    // Equivalente exacto del codigo "instalar manualmente" de Google:
+    //   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-..."></script>
+    //   window.dataLayer = window.dataLayer || []; function gtag(){...} gtag('js', new Date());
+    // La configuracion de GA4 (G-6RDBKMVB2J) vive en el contenedor, no aqui.
     window.gtag("js", new Date());
-    window.gtag("config", GA4_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+    s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
     document.head.appendChild(s);
   }
 

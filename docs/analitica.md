@@ -49,23 +49,26 @@ scripts/estadisticas-eventos.sh 30     # clics, conversiones y campañas
 
 ## Activar Google Analytics 4 (una sola vez)
 
-**Estado (1-dic-2026):** activo con `G-6RDBKMVB2J` (la etiqueta GA4 del contenedor de Tag Manager `GTM-MBGVB82N`;
-el sitio carga GA4 directo, sin Tag Manager, para no abrir más la CSP). Empieza a medir en el corte.
+**Estado (1-dic-2026):** activo con el contenedor de Tag Manager `GTM-MBGVB82N` (código «instalar manualmente» de
+Google), que dispara la propiedad GA4 `G-6RDBKMVB2J`. `analitica.js` lo carga solo en `acambaro.com.mx` y solo tras
+aceptar el aviso. Empieza a medir en el corte. Es la única etiqueta de Google: no pegar otra en el HTML.
+La CSP no permite scripts en línea: una etiqueta «HTML personalizado» de Tag Manager no correrá; para eso habría que
+abrir la CSP (y revisar el aviso de privacidad).
 
 1. En [analytics.google.com](https://analytics.google.com): crear la propiedad **acambaro.com.mx**, zona horaria México,
    moneda MXN, y un flujo de datos web con la URL `https://acambaro.com.mx`.
 2. En la propiedad: **Administrar → Recopilación y conservación de datos**: conservación **14 meses** (el aviso de privacidad
    lo dice así); **Google Signals desactivado**; en el flujo, desactivar la «medición mejorada» de clics de salida y de
    formularios (ya los manda `analitica.js`; si no, se cuentan doble).
-3. Copiar el ID de medición (`G-XXXXXXXXXX`) en `GA4_ID`, al principio de `assets/js/analitica.js`, subir el número de
+3. Copiar el ID del contenedor (`GTM-XXXXXXX`) en `GTM_ID`, al principio de `assets/js/analitica.js`, subir el número de
    versión `analitica.js?v=` en las páginas, y hacer push a `main`.
 4. Antes del corte GA4 no se ve en el piloto. Para probar el aviso ahí, en la consola del navegador:
    `localStorage.setItem("analitica-prueba", "1")` y recargar (quitarlo después con `removeItem`).
 
 La política de seguridad (CSP) del `<meta>` de cada página y de `deploy/caddy/sitio.caddy` ya permite los dominios de
-Google que usa GA4. Mientras `GA4_ID` esté vacío no se carga nada de Google.
+Google que usa GA4. Mientras `GTM_ID` esté vacío no se carga nada de Google.
 
-Si algún día se quita GA4: vaciar `GA4_ID`, quitar los dominios de Google de la CSP (páginas y `sitio.caddy`) y quitar
+Si algún día se quita GA4: vaciar `GTM_ID`, quitar los dominios de Google de la CSP (páginas y `sitio.caddy`) y quitar
 el párrafo «Google Analytics (opcional)» del aviso de privacidad.
 
 ## Instalar en la VM (receptor y Caddy)
@@ -96,6 +99,6 @@ curl -s https://piloto.acambaro.com.mx/api/salud
 ## Después del corte (1 de enero)
 
 - [ ] `scripts/estadisticas-eventos.sh 1` muestra eventos de páginas de `acambaro.com.mx`.
-- [ ] Con `GA4_ID` puesto: en `acambaro.com.mx` aparece el aviso; al aceptar, GA4 → **Tiempo real** muestra la visita.
+- [ ] En `acambaro.com.mx` aparece el aviso; al aceptar, GA4 → **Tiempo real** muestra la visita.
 - [ ] Search Console: enviar `https://acambaro.com.mx/sitemap.xml` (ver `docs/seo.md`).
 - [ ] Descargar de WordPress.com el histórico de Jetpack Stats si se quiere conservar la línea base (no se migra).
