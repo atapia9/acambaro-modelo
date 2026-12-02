@@ -4,6 +4,13 @@
 (function () {
   "use strict";
 
+  // Asistente "Su ficha en Google Maps" de SDDA (repo ficha-google-acambaro, Cloud Run).
+  // Cambiar por https://ficha.acambaro.com.mx cuando se mapee el dominio.
+  var FICHA_GOOGLE = "https://ficha-google-928611164506.us-central1.run.app";
+  // En el modelo todos los negocios son ficticios y no existen en el DENUE: el boton abre el
+  // asistente con su registro de demostracion (tambien ficticio, rotulado «Negocio de ejemplo»).
+  var DENUE_DEMO = "9999001";
+
   var TOPE_CATEGORIA = 12; // segundo nivel de inventario: hasta 12 destacados por categoria
   var N_ULTIMOS = 5;       // cuantos negocios recientes se muestran en la portada
 
@@ -273,11 +280,22 @@
     if (n.telefono) fila("Telefono", n.telefono, "ficha-tel");
     cont.appendChild(dl);
 
+    var acciones = el("div", "ficha-acciones");
     if (n.whatsapp) {
       var wa = botonWhatsApp(n.whatsapp, "boton");
       wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
-      cont.appendChild(wa);
+      acciones.appendChild(wa);
     }
+    // Perfil en Google (D6 del plan PROD). En PROD solo aparece en fichas reclamadas o verificadas.
+    if (n.ficticio) {
+      var gm = el("a", "boton boton--claro", "Solicitar mi ficha en Google Maps (demostración)");
+      gm.href = FICHA_GOOGLE + "/solicitar?denue=" + DENUE_DEMO;
+      gm.target = "_blank";
+      gm.rel = "noopener";
+      gm.addEventListener("click", function () { registrarClic(n.id, "ficha-google"); });
+      acciones.appendChild(gm);
+    }
+    if (acciones.childNodes.length) cont.appendChild(acciones);
 
     var volver = el("p");
     var vlink = el("a", null, "Volver a " + (nombreCat || "el directorio"));
