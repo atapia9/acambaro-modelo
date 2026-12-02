@@ -53,6 +53,19 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
    sitemap a Search Console y guardar el histórico de Jetpack Stats si se quiere la línea base. Tarea en Notion:
    «Revisar GA4 y analítica tras el corte»; hay un recordatorio de Claude programado para ese día a las 10:00.
 
+## Rama PROD (DENUE como semilla del directorio)
+
+Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`. **No se fusiona con `main`, no se despliega y no toca la VM**
+hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`, pero su `workflow_dispatch` (y
+`scripts/deploy-piloto.sh`) publicarían esta rama en el piloto si se lanzan desde ella.
+
+- **Qué hay:** el plan, `docs/plan-denue-prod.md` (fase 0). Sin código.
+- **Qué falta:** la aprobación del plan y las decisiones D1 a D4 de su §0 (publicar fichas del DENUE sin autorización,
+  quién es dueño de la ficha, teléfono del DENUE, qué cuenta como «campaña»). Después, las fases 1 a 8 de su §j.
+- **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
+  de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes, versiones en la VM y
+  revisión legal. Lista completa al final del plan.
+
 ## Si algo cambia, cambiar también
 
 | Si cambias... | Actualiza además |
