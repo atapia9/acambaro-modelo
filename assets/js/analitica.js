@@ -18,7 +18,7 @@
 
   // ---- Configuracion -------------------------------------------------------------------
   // ID de medicion de GA4 ("G-XXXXXXXXXX"). Vacio = GA4 apagado (solo analitica propia).
-  var GA4_ID = "";
+  var GA4_ID = "G-6RDBKMVB2J";
   // GA4 solo corre en produccion: el piloto no ensucia las cifras. Funciona solo a
   // partir del corte del 1 de enero, cuando acambaro.com.mx apunte a la VM.
   var GA4_DOMINIOS = ["acambaro.com.mx", "www.acambaro.com.mx"];

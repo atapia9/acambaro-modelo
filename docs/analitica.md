@@ -49,6 +49,9 @@ scripts/estadisticas-eventos.sh 30     # clics, conversiones y campañas
 
 ## Activar Google Analytics 4 (una sola vez)
 
+**Estado (1-dic-2026):** activo con `G-6RDBKMVB2J` (la etiqueta GA4 del contenedor de Tag Manager `GTM-MBGVB82N`;
+el sitio carga GA4 directo, sin Tag Manager, para no abrir más la CSP). Empieza a medir en el corte.
+
 1. En [analytics.google.com](https://analytics.google.com): crear la propiedad **acambaro.com.mx**, zona horaria México,
    moneda MXN, y un flujo de datos web con la URL `https://acambaro.com.mx`.
 2. En la propiedad: **Administrar → Recopilación y conservación de datos**: conservación **14 meses** (el aviso de privacidad
