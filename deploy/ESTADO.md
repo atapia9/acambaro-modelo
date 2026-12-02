@@ -79,7 +79,14 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   VERIFICAR). `.gitignore` ignora ahora `*.env` (salvo `*.env.ejemplo`), `*.sqlite`, `*.db` y `denue-extraccion*.json`.
   Probado en local con Python 3.8 y SQLite 3.31: el esquema se aplica, carga los 7 registros, asigna categoría por el
   prefijo más largo y rechaza los 10 casos inválidos probados.
-- **Qué falta:** fases 3 a 8 del §j del plan; la siguiente es la 3 (`denue_sync.py` y sus pruebas).
+- **Fase 3 hecha (2-dic-2026):** `deploy/directorio/denue_sync.py` (sincronización: respaldo, `Cuantificar`,
+  `BuscarAreaAct` por lotes con pausa y 3 reintentos, validación que detiene sin tocar fichas y avisa, aplicación en una
+  transacción, modo `--simulacro`, candado contra corridas simultáneas) y `deploy/directorio/comun.py` (conexión,
+  registro que sustituye el token por `***`, regla de persona moral, categoría por SCIAN, correo por Resend). 27
+  pruebas con una API falsa local: `python3 -m unittest discover -s deploy/directorio/pruebas`. Todas pasan con
+  Python 3.8 / SQLite 3.31. Las rutas y campos de la API siguen POR VERIFICAR (aislados en `ruta_*` y
+  `CAMPOS_ESPERADOS`).
+- **Qué falta:** fases 4 a 8 del §j del plan; la siguiente es la 4 (`publicar.py`: reglas, enmascarado y JSON públicos).
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
   datos personales. Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.

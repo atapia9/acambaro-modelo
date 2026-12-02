@@ -470,3 +470,7 @@ con `python3 -m http.server` y el navegador integrado.
 10. Revisión legal del aviso (§i) y de publicar sin consentimiento (D1), aunque sea con datos enmascarados: el nombre
     comercial, la actividad y la colonia se siguen publicando sin autorización.
 11. Si el DENUE trae por registro una fecha de alta o de actualización del establecimiento, para mostrarla en la ficha (§g).
+12. Que el campo `Ubicacion` de cada registro tenga la forma «localidad, municipio, entidad»: la validación de la fase 3
+    usa el segundo elemento para confirmar que el registro es de Acámbaro (`DENUE_MUNICIPIO_NOMBRE`).
+13. Que `Cuantificar` responda una lista de objetos con un campo `Total` (fase 3, `contar_esperado`).
+14. El freno de caída (`DENUE_CAIDA_MAX`, 10 %): con miles de fichas es razonable; si Acámbaro tiene pocas, revisar el umbral.
