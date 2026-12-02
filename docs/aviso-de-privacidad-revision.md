@@ -72,10 +72,13 @@ autoriza.
 
 ## 4 bis. Revisión del 2 de diciembre de 2026: el DENUE como semilla del directorio (rama `PROD`)
 
-**Estado: PROPUESTA DE TEXTO**, no publicada. `aviso-de-privacidad.html` no se ha tocado. Armando decidió (D1 de
-`docs/plan-denue-prod.md`) publicar fichas tomadas del DENUE **sin autorización previa del negocio** y modificar el aviso
-para decirlo. El texto propuesto está en `docs/plan-denue-prod.md` §i; se aplica en la fase 8, que debe publicarse
-junto con la primera ficha del DENUE. **La revisión legal sigue pendiente** y conviene hacerla antes de fusionar `PROD`
+**Estado: APLICADO EN LA RAMA `PROD`** (fase 8, 2 de diciembre de 2026), no publicado: `aviso-de-privacidad.html`
+de `main` no cambia hasta fusionar. Armando decidió (D1 de `docs/plan-denue-prod.md`) publicar fichas tomadas del DENUE
+**sin autorización previa del negocio** y modificar el aviso para decirlo. El texto sigue el de `docs/plan-denue-prod.md`
+§i, con tres precisiones tomadas del código: la categoría y el código postal también se publican completos; un negocio
+que falta en dos ediciones seguidas del DENUE deja de mostrarse; y de las solicitudes de «¿Es tu negocio?» solo se
+conserva la constancia de la aprobación o de la baja. Debe publicarse junto con la primera ficha del DENUE
+(`deploy/directorio/INSTALAR.md`, paso 9). **La revisión legal sigue pendiente** y conviene hacerla antes de fusionar `PROD`
 con `main`.
 
 **Qué cambia en el tratamiento:**

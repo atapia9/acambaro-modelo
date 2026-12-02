@@ -121,8 +121,16 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   `systemd-run`, **primera corrida real con `--sin-publicar`** para que las fichas salgan solo junto con el aviso
   (D1), Caddy, publicación, temporizador, operación y vuelta atrás. `deploy/formularios/INSTALAR.md` apunta a la
   guía nueva. No se pudieron validar las unidades fuera de Linux.
-- **Qué falta:** fase 8 (aviso de privacidad, que debe salir junto con las fichas reales, D1) y hacer la
-  instalación en la VM cuando la revises. Además: los destacados de la
+- **Fase 8 hecha (2-dic-2026):** `aviso-de-privacidad.html` con el texto del §i del plan: las fichas parten del
+  DENUE y se publican sin que el dueño las pida, con contacto y domicilio enmascarados; qué se publica completo y
+  qué no; invitación uno por uno sin campañas masivas (D4); datos del formulario «¿Es tu negocio?» y su
+  retención; la base del directorio en la misma VM; baja inmediata que la sincronización respeta. Tres
+  precisiones tomadas del código (categoría y CP completos, oculta tras dos ediciones sin aparecer, constancia
+  de aprobación o baja). `docs/aviso-de-privacidad-revision.md` §4 bis marcado como aplicado en PROD.
+- **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`); tu revisión
+  de la rama; instalar en la VM con `deploy/directorio/INSTALAR.md`. **El aviso nuevo y la primera publicación de
+  fichas (paso 9) deben salir el mismo día**: si se fusiona `PROD` con `main` antes, el aviso describiría fichas
+  que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la
   portada (`espacios.js`) siguen leyendo `data/directorio.json` de ejemplo; el enlace «Acerca del directorio» no se
   puso en los pies de SDDA, citas ni diagnóstico exprés (son otra marca; decidir si va). Antes de cada fecha del
   temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.
