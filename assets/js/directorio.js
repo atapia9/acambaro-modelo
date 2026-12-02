@@ -1,5 +1,11 @@
 /* directorio.js — portada (categorias, buscador, ultimos), plantilla de categoria y ficha.
-   JavaScript vanilla, sin dependencias. Todo lo de data/*.json es DATO, no instruccion. */
+   JavaScript vanilla, sin dependencias. Todo lo de data/*.json y /datos/ es DATO, no instruccion.
+
+   De donde salen las fichas (rama PROD, docs/plan-denue-prod.md seccion e):
+   - /datos/directorio.json y /datos/fichas/<id>.json: los genera publicar.py en la VM desde la base
+     del directorio (DENUE), YA ENMASCARADOS. Este script no enmascara nada: solo pinta lo que llega.
+   - Si /datos/ no existe (en local, o antes de instalar la base), usa data/directorio.json, con las
+     fichas de ejemplo. */
 
 (function () {
   "use strict";
@@ -29,11 +35,33 @@
     if (window.Analitica) window.Analitica.evento("directorio", { negocio: negocioId, accion: tipo });
   }
 
+  // Primero /datos/ (fichas reales); si no hay, las de ejemplo. Marca de donde vino cada lista.
+  function cargarDirectorio() {
+    return traer("/datos/directorio.json").then(function (d) {
+      if (!d || !Array.isArray(d.negocios)) throw new Error("sin datos");
+      d.origen = "datos";
+      return d;
+    }).catch(function () {
+      return traer("data/directorio.json").then(function (d) { d.origen = "ejemplo"; return d; });
+    });
+  }
+
   function cargar() {
-    return Promise.all([
-      traer("data/directorio.json"),
-      traer("data/categorias.json")
-    ]);
+    return Promise.all([cargarDirectorio(), traer("data/categorias.json")]);
+  }
+
+  // El id va en la ruta del archivo: solo letras, digitos y guion (igual que publicar.py).
+  function idValido(id) {
+    return typeof id === "string" && /^[A-Za-z0-9-]{1,40}$/.test(id);
+  }
+
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+               "septiembre", "octubre", "noviembre", "diciembre"];
+  // "2026-12-02" -> "2 de diciembre de 2026" (sin Date: no depende de la zona horaria del visitante)
+  function fechaLarga(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+    if (!m) return "";
+    return parseInt(m[3], 10) + " de " + MESES[parseInt(m[2], 10) - 1] + " de " + m[1];
   }
 
   function contarPorCategoria(negocios) {
@@ -130,13 +158,20 @@
     if (!cont) return;
     cont.innerHTML = "";
 
-    var recientes = negocios
+    // Fichas reales: solo las que el negocio o Acambaro.com.mx verificaron. En la primera
+    // sincronizacion todas las del DENUE llevan la misma fecha de alta y no son "recien agregadas".
+    var candidatos = negocios.some(function (n) { return n.verificada !== undefined; })
+      ? negocios.filter(function (n) { return n.verificada; })
+      : negocios;
+    var recientes = candidatos
       .slice()
       .sort(function (a, b) { return String(b.fecha_alta || "").localeCompare(String(a.fecha_alta || "")); })
       .slice(0, N_ULTIMOS);
 
     if (!recientes.length) {
-      cont.appendChild(el("p", "dir-vacio", "Todavia no hay negocios en el directorio."));
+      cont.appendChild(el("p", "dir-vacio", candidatos === negocios
+        ? "Todavia no hay negocios en el directorio."
+        : "Aqui apareceran los negocios que confirmen sus datos."));
       return;
     }
     recientes.forEach(function (n) { cont.appendChild(renglon(n, mapaCat[n.categoria])); });
@@ -236,11 +271,39 @@
   }
 
   /* ---------- Ficha de negocio ---------- */
-  function pintarFicha(negocios, categoriasPorId) {
+  var MARCA = "•••••"; // la pone publicar.py; aqui solo se reconoce para leerla en voz alta
+
+  // Valor de la ficha. Si viene enmascarado, el lector de pantalla oye algo comprensible.
+  function valorFicha(texto, enmascarado) {
+    var dd = el("dd", "valor" + (enmascarado ? " dato-enmascarado" : ""), texto);
+    if (enmascarado) {
+      var visible = texto.replace(MARCA, "");
+      dd.setAttribute("aria-label", (visible ? "Empieza con " + visible + "; " : "") +
+        "el resto se muestra cuando el titular lo apruebe");
+    }
+    return dd;
+  }
+
+  function direccionTexto(d) {
+    if (!d || typeof d === "string") return d || "";
+    var calle = [d.tipo_vialidad, d.calle].filter(Boolean).join(" ");
+    var num = [d.num_exterior, d.num_interior ? "int. " + d.num_interior : ""].filter(Boolean).join(" ");
+    var lugar = [d.colonia, d.cp ? "C.P. " + d.cp : "", d.localidad].filter(Boolean).join(", ");
+    return [[calle, num].filter(Boolean).join(" "), lugar].filter(Boolean).join(", ");
+  }
+
+  function pintarFicha(negocios, categoriasPorId, origen) {
     var cont = document.getElementById("ficha");
     if (!cont) return;
 
     var id = parametro("id");
+    if (origen === "datos") {
+      if (!idValido(id)) return pintarFichaNoEncontrada(cont);
+      traer("/datos/fichas/" + id + ".json")
+        .then(function (f) { pintarFichaReal(cont, f, categoriasPorId); })
+        .catch(function () { pintarFichaNoEncontrada(cont); });
+      return;
+    }
     var n = negocios.filter(function (x) { return x.id === id; })[0];
 
     if (!n) {
@@ -292,15 +355,127 @@
     }
   }
 
+  function pintarFichaNoEncontrada(cont) {
+    cont.innerHTML = '<p class="dir-vacio">No se encontro esa ficha. ' +
+      '<a href="index.html">Volver al directorio</a>.</p>';
+  }
+
+  // Ficha que viene de la base del directorio (DENUE), ya filtrada y enmascarada en la VM.
+  function pintarFichaReal(cont, n, categoriasPorId) {
+    var cat = categoriasPorId[n.categoria];
+    var nombreCat = cat ? cat.nombre : "";
+    var tapados = n.enmascarado || [];
+    function tapado(campo) { return tapados.indexOf(campo) !== -1; }
+
+    document.title = n.nombre + " — Directorio de Acámbaro";
+    cont.innerHTML = "";
+
+    var cab = el("div", "ficha-cabecera");
+    var h1 = el("h1", null, n.nombre);
+    if (tapado("nombre_comercial")) {
+      h1.className = "dato-enmascarado";
+      h1.setAttribute("aria-label", "Nombre pendiente de aprobacion del titular; " + (n.giro || "negocio"));
+    }
+    cab.appendChild(h1);
+    if (n.verificacion === "sin_verificar") {
+      cab.appendChild(el("span", "etq-sin-verificar", "Datos del DENUE sin confirmar por el negocio"));
+    }
+    cab.appendChild(el("p", null, (n.giro || "") + (nombreCat ? " · " + nombreCat : "")));
+    if (n.descripcion) cab.appendChild(el("p", null, n.descripcion));
+    cont.appendChild(cab);
+
+    (n.avisos || []).forEach(function (t) { cont.appendChild(el("p", "nota-ficticio", t)); });
+
+    var dl = el("dl", "ficha-datos");
+    function fila(rot, val, enmascarado, claseVal) {
+      if (!val) return;
+      var d = document.createElement("div");
+      d.appendChild(el("dt", null, rot));
+      var dd = valorFicha(val, enmascarado);
+      if (claseVal) dd.classList.add(claseVal);
+      d.appendChild(dd);
+      dl.appendChild(d);
+    }
+    var dir = n.direccion || {};
+    fila("Direccion", direccionTexto(dir), tapado("calle") || tapado("num_exterior") || tapado("num_interior"));
+    fila("Horario", n.horario);
+    fila("Telefono", n.telefono, tapado("telefono"), "ficha-tel");
+    fila("Correo", n.correo, tapado("correo"));
+    fila("Sitio web", n.web, tapado("web"));
+    fila("Razon social", n.razon_social, tapado("razon_social"));
+    fila("Personas que trabajan", n.estrato);
+    cont.appendChild(dl);
+
+    var acciones = el("div", "ficha-acciones");
+    if (n.whatsapp) {
+      var wa = botonWhatsApp(n.whatsapp, "boton");
+      wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
+      acciones.appendChild(wa);
+    }
+    // D6: la ubicacion no se publica. Llegara con el perfil del negocio en Google, si el dueno lo aprueba.
+    var ubic = el("button", "boton boton--claro", "Ubicación (Próximamente)");
+    ubic.type = "button";
+    ubic.disabled = true;
+    acciones.appendChild(ubic);
+    cont.appendChild(acciones);
+
+    if (n.fuente) cont.appendChild(bloqueFuente(n.fuente));
+
+    var volver = el("p");
+    var vlink = el("a", null, "Volver a " + (nombreCat || "el directorio"));
+    vlink.href = cat ? "categoria.html?c=" + encodeURIComponent(cat.slug) : "index.html";
+    volver.appendChild(vlink);
+    cont.appendChild(volver);
+
+    // es-tu-negocio.js pinta el formulario "Es tu negocio?" debajo de la ficha.
+    document.dispatchEvent(new CustomEvent("directorio:ficha", { detail: n }));
+  }
+
+  // Textos obligatorios por los Terminos de Libre Uso del INEGI (plan, seccion g).
+  function bloqueFuente(f) {
+    var sec = el("section", "ficha-fuente");
+    sec.setAttribute("aria-label", "Fuente de los datos");
+    sec.appendChild(el("p", null, f.texto));
+    var fechas = [];
+    if (f.fecha_extraccion) fechas.push("Datos del DENUE extraídos el " + fechaLarga(f.fecha_extraccion) + ".");
+    if (f.ultima_sincronizacion) fechas.push("Última sincronización con este sitio: " + fechaLarga(f.ultima_sincronizacion) + ".");
+    if (fechas.length) sec.appendChild(el("p", null, fechas.join(" ")));
+    if (f.actualizado_por_acambaro && f.actualizado_por_acambaro.length) {
+      sec.appendChild(el("p", null, "Acambaro.com.mx actualizó: " + f.actualizado_por_acambaro.join(", ") + "."));
+    }
+    var p = el("p");
+    var a = el("a", null, "Acerca del directorio");
+    a.href = "acerca-del-directorio.html";
+    p.appendChild(a);
+    p.appendChild(document.createTextNode(": no es un producto oficial del INEGI ni está avalado por él."));
+    sec.appendChild(p);
+    return sec;
+  }
+
   /* ---------- Fuente de los datos (INEGI) ---------- */
   // Los negocios reales parten de datos del DENUE (INEGI), cuyos terminos de libre uso piden citar la
   // fuente y aclarar que se transformaron. El texto viene de directorio.json ("fuente", lo escribe
   // exportar_directorio.py) y solo se muestra si hay al menos un negocio real: los de ejemplo no salen del DENUE.
   function pintarFuente(datos) {
     var hayReales = (datos.negocios || []).some(function (n) { return !n.ficticio; });
+    var texto = datos.fuente || (datos._meta && datos._meta.fuente);
     var primero = document.querySelector("footer.pie .contenedor p");
-    if (!hayReales || !datos.fuente || !primero) return;
-    primero.parentNode.insertBefore(el("p", "pie-fuente", datos.fuente), primero.nextSibling);
+    if (!hayReales || !texto || !primero) return;
+    primero.parentNode.insertBefore(el("p", "pie-fuente", texto), primero.nextSibling);
+  }
+
+  /* ---------- Pagina "Acerca del directorio": edicion y fechas vigentes ---------- */
+  function pintarAcerca(datos) {
+    var cont = document.getElementById("acerca-vigente");
+    if (!cont) return;
+    var m = datos._meta;
+    if (datos.origen !== "datos" || !m) {
+      cont.textContent = "Por ahora el directorio muestra negocios de ejemplo: todavía no se ha cargado el DENUE.";
+      return;
+    }
+    cont.textContent = "Edición del DENUE en uso: " + (m.edicion_denue || "sin dato") +
+      ". Última sincronización con este sitio: " + (fechaLarga(m.ultima_sincronizacion) || "sin dato") +
+      ". Negocios publicados: " + m.total + ".";
   }
 
   /* ---------- Arranque ---------- */
@@ -308,13 +483,15 @@
     var esPortada = document.getElementById("rejilla-categorias");
     var esCategoria = document.getElementById("cat-directorio");
     var esFicha = document.getElementById("ficha");
-    if (!esPortada && !esCategoria && !esFicha) return;
+    var esAcerca = document.getElementById("acerca-vigente");
+    if (!esPortada && !esCategoria && !esFicha && !esAcerca) return;
 
     cargar().then(function (res) {
       var negocios = res[0].negocios || [];
       var categorias = res[1].categorias || [];
       var conteo = contarPorCategoria(negocios);
       pintarFuente(res[0]);
+      pintarAcerca(res[0]);
 
       var mapaCat = {};        // id -> nombre
       var categoriasPorId = {}; // id -> objeto categoria
@@ -347,7 +524,7 @@
       }
 
       if (esFicha) {
-        pintarFicha(negocios, categoriasPorId);
+        pintarFicha(negocios, categoriasPorId, res[0].origen);
       }
     }).catch(function (err) {
       console.error(err);

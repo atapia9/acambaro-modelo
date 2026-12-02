@@ -102,13 +102,27 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   en la VM). `sitio.caddy` suma `/api/ficha` y sirve `/datos/*` desde `/var/lib/directorio-publico/actual`
   (`caddy validate` POR VERIFICAR). 67 pruebas en total (18 nuevas del receptor, incluida una de que el diagnóstico
   sigue funcionando).
-- **Qué falta:** fases 6 a 8 del §j del plan; la siguiente es la 6 (sitio: ficha, «¿Es tu negocio?», «Ubicación
-  (Próximamente)», «Acerca del directorio»).
+- **Fase 6 hecha (2-dic-2026):** el sitio lee `/datos/directorio.json` y, si no existe (piloto actual), vuelve a
+  `data/directorio.json` de ejemplo. La ficha (`negocio.html`) pide `/datos/fichas/<id>.json` y muestra la etiqueta
+  «Datos del DENUE sin confirmar por el negocio», los avisos, los datos enmascarados (gris, con texto para lector de
+  pantalla), el botón desactivado «Ubicación (Próximamente)» y al final la fuente: edición del DENUE, fecha de
+  extracción, última sincronización, qué actualizó Acambaro.com.mx y que no es producto oficial del INEGI.
+  `assets/js/es-tu-negocio.js` agrega el formulario «¿Es tu negocio?» (aprobar por dato, reclamar, corregir, baja) que
+  manda a `/api/ficha`; tras una baja aplicada quita la ficha y el formulario. «Últimos negocios agregados» solo
+  muestra fichas verificadas. Página nueva `acerca-del-directorio.html` (en el sitemap, `llms.txt` y
+  `scripts/seo-cabeceras.py`), enlazada desde el pie de las páginas del directorio y desde cada ficha. CSS v16,
+  `util.js` v5, `directorio.js` v8. Probado en el navegador con un servidor local, la API falsa y el receptor real
+  (aprobación y baja con datos ficticios, sin errores en consola). 67 pruebas OK.
+- **Qué falta:** fase 7 (`denue-sync.service`/`.timer` e `INSTALAR.md` con la migración del usuario `formularios`)
+  y fase 8 (aviso de privacidad, que debe salir junto con las fichas reales, D1). Además: los destacados de la
+  portada (`espacios.js`) siguen leyendo `data/directorio.json` de ejemplo; el enlace «Acerca del directorio» no se
+  puso en los pies de SDDA, citas ni diagnóstico exprés (son otra marca; decidir si va).
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
   datos personales. Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
 - **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
-  de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes, versiones en la VM y
+  de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes (y su dirección,
+  enlazada en `acerca-del-directorio.html`), versiones en la VM y
   revisión legal. Lista completa al final del plan.
 
 ## Si algo cambia, cambiar también

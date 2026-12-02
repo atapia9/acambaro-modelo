@@ -16,6 +16,7 @@ Datos clave:
 - [Servicios y precios de SDDA](https://acambaro.com.mx/sdda/servicios.html): Diagnóstico Exprés (gratis), Mapa de Oportunidades ($6,900), Taller ($16,900), Sprint ($29,900) y Acompañamiento ($14,900 al mes).
 - [Agendar el Diagnóstico Exprés de SDDA](https://acambaro.com.mx/sdda/diagnostico.html)
 - [Anunciar un negocio](https://acambaro.com.mx/anunciar.html): alta en el directorio y espacios de anunciante.
+- [Acerca del directorio](https://acambaro.com.mx/acerca-del-directorio.html): de dónde vienen los datos (DENUE del INEGI), por qué algunos están enmascarados y cómo el titular aprueba, corrige o da de baja su ficha.
 
 ## Opcional
 

@@ -46,7 +46,8 @@
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.ok && j.ok) {
           if (window.Analitica) window.Analitica.evento("formulario_enviado", { destino: nombre });
-          return { ok: true };
+          // estado y mensaje: los usa /api/ficha ("baja_aplicada" o "pendiente"); los demas no los mandan.
+          return { ok: true, estado: j.estado, mensaje: j.mensaje };
         }
         if (r.status === 429) return { ok: false, error: "Ya recibimos varios envios desde aqui. Intente de nuevo en unos minutos." };
         return { ok: false, error: j.error || "No se pudo enviar." };

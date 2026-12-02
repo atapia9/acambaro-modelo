@@ -47,6 +47,9 @@ PAGINAS = {
         ld=[migas(("Inicio", "/"), ("Anunciar mi negocio", "/anunciar.html"))]),
     "aviso-de-privacidad.html": dict(ruta="/aviso-de-privacidad.html", titulo="Aviso de privacidad — acambaro.com.mx",
         desc="Qué datos recaba acambaro.com.mx, para qué los usa, cuánto tiempo los guarda y cómo ejercer tus derechos ARCO."),
+    "acerca-del-directorio.html": dict(ruta="/acerca-del-directorio.html", titulo="Acerca del directorio — acambaro.com.mx",
+        desc="De dónde vienen los datos del directorio de Acámbaro, por qué algunos están enmascarados y cómo el dueño de un negocio aprueba, corrige o da de baja su ficha.",
+        ld=[migas(("Inicio", "/"), ("Acerca del directorio", "/acerca-del-directorio.html"))]),
     # Plantillas que se llenan con JavaScript y hoy solo muestran fichas de ejemplo: fuera del indice
     # hasta que haya fichas reales (ver docs/seo.md).
     "categoria.html": dict(ruta="/categoria.html", titulo="Categoría — Directorio de negocios de Acámbaro",
