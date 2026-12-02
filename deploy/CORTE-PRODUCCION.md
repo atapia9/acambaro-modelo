@@ -116,6 +116,8 @@ También prueba que el correo sigue llegando: envía un mensaje a tu dirección 
 
 - Cambia la verificación del workflow (`.github/workflows/deploy-piloto.yml`) para que pruebe `https://acambaro.com.mx`.
 - En Google Search Console, sube un `sitemap.xml` del sitio nuevo cuando exista.
+- Revisa la analítica con la lista «Después del corte» de `docs/analitica.md` (eventos propios y GA4). Jetpack Stats
+  deja de contar en este momento.
 - Cuando el contenido de WordPress se haya migrado o descartado, cambia el bloque `handle @falta` por un 404 y decide
   qué hacer con el sitio de WordPress.com.
 

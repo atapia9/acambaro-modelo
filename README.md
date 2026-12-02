@@ -151,18 +151,19 @@ cambia es la superficie de la pagina y el texto que va sobre ella (`--blanco`,
 `--tinta`, los grises y `--azul-texto`). Ver el comentario al inicio de
 `assets/css/estilo.css`.
 
-### Gadget de clima — la unica llamada a un dominio ajeno de todo el sitio
+### Gadget de clima — una de las dos llamadas a dominios ajenos
 
 Arriba de cada pagina, en la esquina superior, se ve el clima de Acámbaro
 (`assets/js/clima.js`), con datos reales de [Open-Meteo](https://open-meteo.com):
 gratuito, sin llave ni registro. Se actualiza solo cada 30 minutos.
 
-Esto **rompe a proposito** la regla de "todo local" que sigue el resto del sitio —
-es la unica excepcion, y esta declarada en tres lugares para que no se pierda:
+Esto **rompe a proposito** la regla de "todo local" que sigue el resto del sitio.
+La otra excepcion es Google Analytics 4, que solo se carga en produccion y si la
+persona acepta (`docs/analitica.md`). Ambas estan declaradas en tres lugares:
 
 1. Aqui, en el README.
-2. En la CSP (`connect-src`) de cada `.html`, que solo permite `'self'` y
-   `https://api.open-meteo.com`.
+2. En la CSP de cada `.html` y de `deploy/caddy/sitio.caddy`, que solo permite
+   `'self'`, `https://api.open-meteo.com` y los dominios de GA4.
 3. En `aviso-de-privacidad.html`, seccion "Con quien se comparten".
 
 No se manda ningun dato de quien visita el sitio: las coordenadas de Acámbaro
@@ -206,6 +207,7 @@ disponible" y no rompe nada mas de la pagina.
 /docs/crm-diagnostico-integracion.md    estado y contrato para conectar el diagnostico a un CRM
 /docs/decision-dueno-de-la-ficha.md     decision: WordPress es el dueno de la ficha publicada y del formulario de alta
 /docs/aviso-de-privacidad-revision.md   que cambio en el aviso y que debe revisar una persona (borrador)
+/docs/analitica.md                      analitica: visitas, eventos propios, GA4 y que revisar tras el corte
 /DECISION-P1.md             plan de diseno + decision raiz vs. subdominio (resuelta)
 /A-WORDPRESS.md             puente a WordPress + Kadence
 /README.md
@@ -217,9 +219,10 @@ disponible" y no rompe nada mas de la pagina.
 ## Registro de clics
 
 Cada tarjeta de espacio lleva `data-espacio` y `data-negocio` en el HTML. Al dar
-clic, hoy solo se escribe en la consola del navegador (`console.log`) la
-posicion, el negocio y la fecha. En produccion eso ira a una tabla propia; ver
-`A-WORDPRESS.md`.
+clic, `assets/js/analitica.js` manda al receptor del sitio (`/api/evento`) la
+posicion, el negocio y el tipo de clic, sin datos de la persona. Lo mismo con las
+fichas del directorio, WhatsApp, redes, el Diagnostico expres y las campanas UTM.
+Resumen: `scripts/estadisticas-eventos.sh`. Todo en `docs/analitica.md`.
 
 ---
 

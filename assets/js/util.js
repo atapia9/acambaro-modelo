@@ -44,7 +44,10 @@
       cache: "no-store"
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.ok && j.ok) return { ok: true };
+        if (r.ok && j.ok) {
+          if (window.Analitica) window.Analitica.evento("formulario_enviado", { destino: nombre });
+          return { ok: true };
+        }
         if (r.status === 429) return { ok: false, error: "Ya recibimos varios envios desde aqui. Intente de nuevo en unos minutos." };
         return { ok: false, error: j.error || "No se pudo enviar." };
       });

@@ -814,3 +814,24 @@ section { padding-block: 1.75rem; }
 }
 .acceso-pi:hover,
 .acceso-pi:focus-visible { opacity: 0.7; }
+
+/* ----- 17. Aviso de medicion (GA4, assets/js/analitica.js) ----- */
+.aviso-cookies {
+  position: fixed;
+  inset-inline: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 60;
+  max-width: 34rem;
+  margin-inline: auto;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 2px solid var(--azul-texto);
+  border-radius: var(--radio);
+  padding: 0.9rem 1rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  font-size: 0.95rem;
+}
+.aviso-cookies p { margin: 0; }
+.aviso-cookies a { color: var(--azul-texto); text-decoration: underline; }
+.aviso-cookies__botones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.aviso-cookies__botones .boton { cursor: pointer; font: inherit; font-weight: 700; }

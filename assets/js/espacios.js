@@ -18,16 +18,14 @@
   }
 
   /* ---------- Registro de clic ----------
-     HOY solo escribe en consola. En produccion esto va a una tabla propia
-     (ver A-WORDPRESS.md, seccion 1 y 10). Lo unico que SDDA podra prometer
-     con honestidad son clics al WhatsApp del anunciante. */
+     Va a la analitica propia (assets/js/analitica.js -> /api/evento, ver
+     docs/analitica.md): posicion del espacio, negocio y tipo de clic, sin datos
+     de la persona. Lo unico que SDDA podra prometer con honestidad son clics al
+     WhatsApp del anunciante. */
   function registrarClic(posicion, negocioId, tipo) {
-    console.log("[clic-espacio]", {
-      posicion: posicion,
-      negocio: negocioId,
-      tipo: tipo,
-      fecha: new Date().toISOString()
-    });
+    if (window.Analitica) {
+      window.Analitica.evento("espacio", { negocio: negocioId, accion: tipo, destino: "posicion-" + posicion });
+    }
   }
 
   /* ---------- Tarjeta de un espacio activo ---------- */

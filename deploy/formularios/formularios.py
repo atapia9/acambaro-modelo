@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Receptor de los formularios de acambaro.com.mx (diagnostico y levantamiento).
+"""Receptor de los formularios de acambaro.com.mx (diagnostico y levantamiento) y de los
+eventos de analitica propia (clics y conversiones, assets/js/analitica.js).
 
 Corre en la VM detras de Caddy (que le pasa /api/*), solo en 127.0.0.1. Sin dependencias:
 solo la biblioteca estandar de Python 3.
@@ -12,6 +13,8 @@ Si el correo falla, el envio ya quedo guardado: no se pierde ningun prospecto.
 Rutas:
   POST /api/diagnostico    contrato: docs/crm-diagnostico-integracion.md, seccion 4
   POST /api/levantamiento  contrato: assets/js/levantamiento.js (registro del representante)
+  POST /api/evento         evento de analitica (sin datos personales; ver docs/analitica.md).
+                           Se guarda en <DATA_DIR>/eventos.jsonl sin IP ni navegador y sin correo.
   GET  /api/salud          comprobacion simple
 
 Variables de entorno (en /etc/formularios.env, nunca en el repositorio):
@@ -23,10 +26,13 @@ Variables de entorno (en /etc/formularios.env, nunca en el repositorio):
   FORM_ORIGINS     origenes desde los que se aceptan envios, separados por coma
                    (por omision los tres dominios del sitio)
   RETENCION_DIAS   dias que se conservan los envios guardados (por omision 365; 0 = sin borrar)
+  EVENTOS_RETENCION_DIAS  dias que se conservan los eventos de analitica (por omision 91, igual que el
+                   registro de visitas de Caddy; 0 = sin borrar)
 """
 
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -46,12 +52,24 @@ FORM_ORIGINS = {o.strip().rstrip("/") for o in os.environ.get(
     "https://acambaro.com.mx,https://www.acambaro.com.mx,https://piloto.acambaro.com.mx",
 ).split(",") if o.strip()}
 RETENCION_DIAS = int(os.environ.get("RETENCION_DIAS", "365"))
+EVENTOS_RETENCION_DIAS = int(os.environ.get("EVENTOS_RETENCION_DIAS", "91"))
 
 MAX_CUERPO = 16 * 1024          # bytes por envio
 LIMITE_IP = (5, 10 * 60)        # 5 envios por IP cada 10 minutos, por formulario
 LIMITE_DIA = 200                # tope total de envios por dia (freno ante abuso)
 TRAMPA = "sitio_web"            # campo oculto: las personas lo dejan vacio, los bots no
 TIEMPO_ESPERA = 15              # segundos maximos por conexion (clientes lentos no acaparan hilos)
+
+# Eventos de analitica: van aparte de los formularios para que nunca gasten su tope diario.
+MAX_EVENTO = 2 * 1024           # bytes por evento
+LIMITE_IP_EVENTO = (60, 10 * 60)  # 60 eventos por IP cada 10 minutos
+LIMITE_DIA_EVENTO = 20000       # tope total de eventos por dia (sin aviso: se descartan en silencio)
+TIPO_EVENTO = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+# Campos aceptados: nombre -> largo maximo. Lo demas se descarta. Ninguno identifica a la persona.
+CAMPOS_EVENTO = {
+    "tipo": 40, "pagina": 200, "destino": 200, "negocio": 60, "accion": 30,
+    "utm_source": 100, "utm_medium": 100, "utm_campaign": 100, "utm_content": 100, "utm_term": 100,
+}
 
 # Campos aceptados por formulario: nombre -> (tipo, largo maximo, obligatorio)
 FORMULARIOS = {
@@ -95,6 +113,8 @@ FORMULARIOS = {
 _candado = threading.Lock()
 _por_ip = defaultdict(deque)
 _por_dia = {"dia": None, "n": 0, "avisado": False}
+_eventos_por_ip = defaultdict(deque)
+_eventos_por_dia = {"dia": None, "n": 0}
 
 
 def ahora():
@@ -130,6 +150,46 @@ def permitido(ip, formulario):
             for k in [k for k, v in _por_ip.items() if not v or t - v[-1] > ventana]:
                 del _por_ip[k]
         return True
+
+
+def permitido_evento(ip):
+    """Limite por IP y tope diario de eventos, independientes de los formularios."""
+    t = time.time()
+    hoy = time.strftime("%Y-%m-%d", time.gmtime(t))
+    n, ventana = LIMITE_IP_EVENTO
+    with _candado:
+        if _eventos_por_dia["dia"] != hoy:
+            _eventos_por_dia.update(dia=hoy, n=0)
+        if _eventos_por_dia["n"] >= LIMITE_DIA_EVENTO:
+            return False
+        cola = _eventos_por_ip[ip]
+        while cola and t - cola[0] > ventana:
+            cola.popleft()
+        if len(cola) >= n:
+            return False
+        cola.append(t)
+        _eventos_por_dia["n"] += 1
+        if len(_eventos_por_ip) > 5000:
+            for k in [k for k, v in _eventos_por_ip.items() if not v or t - v[-1] > ventana]:
+                del _eventos_por_ip[k]
+        return True
+
+
+def validar_evento(datos):
+    """Devuelve (evento_limpio, None) o (None, mensaje_de_error)."""
+    if not isinstance(datos, dict):
+        return None, "Formato invalido."
+    limpio = {}
+    for nombre, largo in CAMPOS_EVENTO.items():
+        valor = datos.get(nombre)
+        if not isinstance(valor, str):
+            continue
+        valor = " ".join(valor.split())[:largo]
+        if valor:
+            limpio[nombre] = valor
+    if not TIPO_EVENTO.match(limpio.get("tipo", "")):
+        return None, "Tipo de evento invalido."
+    return limpio, None
 
 
 def validar(formulario, datos):
@@ -224,11 +284,13 @@ def avisar_tope():
 
 
 def purgar():
-    """Borra los envios guardados con mas de RETENCION_DIAS dias (aviso de privacidad)."""
-    if RETENCION_DIAS <= 0:
-        return
-    limite = datetime.now(timezone.utc).timestamp() - RETENCION_DIAS * 86400
-    for formulario in FORMULARIOS:
+    """Borra los envios con mas de RETENCION_DIAS dias y los eventos con mas de
+    EVENTOS_RETENCION_DIAS dias (aviso de privacidad)."""
+    archivos = [(f, RETENCION_DIAS) for f in FORMULARIOS] + [("eventos", EVENTOS_RETENCION_DIAS)]
+    for formulario, dias in archivos:
+        if dias <= 0:
+            continue
+        limite = datetime.now(timezone.utc).timestamp() - dias * 86400
         ruta = os.path.join(DATA_DIR, formulario + ".jsonl")
         if not os.path.exists(ruta):
             continue
@@ -249,7 +311,7 @@ def purgar():
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     f.writelines(quedan)
                 os.replace(tmp, ruta)
-                log("retencion: borrados", len(lineas) - len(quedan), "envios viejos de", formulario)
+                log("retencion: borrados", len(lineas) - len(quedan), "registros viejos de", formulario)
 
 
 def purgar_cada_dia():
@@ -289,7 +351,8 @@ class Receptor(BaseHTTPRequestHandler):
 
     def do_POST(self):
         formulario = self.path.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1]
-        if not self.path.startswith("/api/") or formulario not in FORMULARIOS:
+        es_evento = formulario == "evento"
+        if not self.path.startswith("/api/") or (formulario not in FORMULARIOS and not es_evento):
             return self.responder(404, {"ok": False, "error": "No existe."})
         # Solo el propio sitio puede enviar: el navegador siempre manda Origin en un POST con fetch.
         origen = (self.headers.get("Origin") or "").rstrip("/")
@@ -304,12 +367,15 @@ class Receptor(BaseHTTPRequestHandler):
             largo = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             largo = -1
-        if largo <= 0 or largo > MAX_CUERPO:
+        if largo <= 0 or largo > (MAX_EVENTO if es_evento else MAX_CUERPO):
             return self.responder(413, {"ok": False, "error": "Envio demasiado grande."})
         try:
             datos = json.loads(self.rfile.read(largo).decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
             return self.responder(400, {"ok": False, "error": "Formato invalido."})
+
+        if es_evento:
+            return self.recibir_evento(datos)
 
         # Campo trampa lleno: se responde como si todo saliera bien y no se guarda nada.
         if isinstance(datos, dict) and str(datos.get(TRAMPA) or "").strip():
@@ -331,6 +397,20 @@ class Receptor(BaseHTTPRequestHandler):
             return self.responder(500, {"ok": False, "error": "No se pudo guardar. Intente mas tarde."})
         log("guardado:", formulario)
         enviar_correo(formulario, registro)
+        self.responder(200, {"ok": True})
+
+    def recibir_evento(self, datos):
+        evento, error = validar_evento(datos)
+        if error:
+            return self.responder(422, {"ok": False, "error": error})
+        if not permitido_evento(self.ip()):
+            # Sin log por evento: un rafagazo de bots no debe llenar el journal.
+            return self.responder(429, {"ok": False, "error": "Demasiados eventos."})
+        try:
+            guardar("eventos", {"recibido": ahora(), **evento})
+        except OSError as e:
+            log("guardar evento: fallo", repr(e))
+            return self.responder(500, {"ok": False})
         self.responder(200, {"ok": True})
 
 

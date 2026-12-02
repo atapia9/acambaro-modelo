@@ -25,7 +25,8 @@
   }
 
   function registrarClic(negocioId, tipo) {
-    console.log("[clic-directorio]", { negocio: negocioId, tipo: tipo, fecha: new Date().toISOString() });
+    // Clics por negocio para el reporte al anunciante (analitica propia, ver docs/analitica.md).
+    if (window.Analitica) window.Analitica.evento("directorio", { negocio: negocioId, accion: tipo });
   }
 
   function cargar() {

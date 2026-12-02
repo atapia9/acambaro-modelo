@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -28,8 +28,9 @@
   <meta name="theme-color" content="#123f5c">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <!-- SEO: fin -->
-  <link rel="stylesheet" href="assets/css/estilo.css?v=13">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=14">
   <script src="assets/js/tema.js?v=1" defer></script>
+  <script src="assets/js/analitica.js?v=1" defer></script>
   <script src="assets/js/clima.js?v=2" defer></script>
 </head>
 <body class="sitio-portal">
@@ -64,7 +65,7 @@
 
     <section id="aviso-cuerpo">
       <h1>Aviso de privacidad</h1>
-      <p class="nota-ficticio">Borrador, actualizado el 29 de noviembre de 2026 y elaborado con asistencia de Claude (Anthropic). El texto legal definitivo lo revisa una persona antes de publicar.</p>
+      <p class="nota-ficticio">Borrador, actualizado el 1 de diciembre de 2026 y elaborado con asistencia de Claude (Anthropic). El texto legal definitivo lo revisa una persona antes de publicar.</p>
 
       <h2>Quien es responsable</h2>
       <p>Servicios Digitales de Acámbaro (SDDA), con domicilio en Acámbaro, Guanajuato, Mexico, es responsable del tratamiento de los datos personales que se recaben en este sitio.</p>
@@ -75,7 +76,7 @@
         <li>De quien pide el diagnóstico Exprés de SDDA: nombre, nombre del negocio, telefono, cuantas personas trabajan en el negocio y lo que le preocupa del negocio.</li>
         <li>De quien autoriza que su negocio aparezca en el directorio: nombre y cargo, el medio por el que dio la autorizacion (en persona, WhatsApp, correo o formulario) y la fecha. Estos datos no se publican.</li>
         <li>Del negocio, para su ficha: nombre, a que se dedica, categoria, descripcion, direccion, telefono, WhatsApp y horario. Estos datos si se publican en el directorio. Si el negocio es de una persona fisica, pueden identificarla.</li>
-        <li>De quien navega el sitio: no se pide registro. El registro de clics guarda la posicion del anuncio y la fecha, sin identificar a la persona. Ademas, el servidor anota cada pagina que se pide para saber cuantas visitas tiene el sitio: la pagina, la fecha y hora, el sitio desde el que se llego, el tipo de navegador y la direccion IP recortada (sin sus ultimos digitos), de modo que no identifica a la persona.</li>
+        <li>De quien navega el sitio: no se pide registro. El sitio registra algunos clics (por ejemplo, en WhatsApp, en las redes sociales o en el boton del diagnóstico Exprés), el envio de un formulario y la campaña desde la que se llego (como un video de YouTube): guarda que se hizo, en que pagina, en que negocio del directorio y la fecha, sin la direccion IP ni el navegador, de modo que no identifica a la persona. Ademas, el servidor anota cada pagina que se pide para saber cuantas visitas tiene el sitio: la pagina, la fecha y hora, el sitio desde el que se llego, el tipo de navegador y la direccion IP recortada (sin sus ultimos digitos), de modo que no identifica a la persona.</li>
       </ul>
 
       <h2>De donde vienen los datos</h2>
@@ -96,7 +97,7 @@
       <p>Se publica solo la ficha que el representante del negocio autorizo. No se publican el nombre y el cargo de quien autorizo, la fecha ni el medio de la autorizacion, ni las notas internas. El directorio es publico: cualquier persona puede ver la ficha, y buscadores u otros sitios pueden copiarla. Al retirar una ficha deja de mostrarse en este sitio, pero no es posible borrar las copias que ya hayan hecho terceros.</p>
 
       <h2>Con quien se comparten</h2>
-      <p>No se venden ni se comparten datos personales con terceros para fines de mercadotecnia. La ficha es publica por decision del negocio. Este sitio carga sus fuentes, estilos y logica desde su propio dominio.</p>
+      <p>No se venden ni se comparten datos personales con terceros para fines de mercadotecnia. La ficha es publica por decision del negocio. Este sitio carga sus fuentes, estilos y logica desde su propio dominio, salvo las dos excepciones que se describen abajo (clima y, solo si la aceptas, Google Analytics).</p>
       <p><strong>Donde se guardan los formularios:</strong> lo que se envia por los formularios del sitio
         (diagnóstico Exprés y alta de negocio) se guarda en el servidor del propio sitio, contratado a
         Google Cloud en Estados Unidos. Para avisar a SDDA de cada solicitud se manda un correo mediante
@@ -104,13 +105,21 @@
         los datos por cuenta de SDDA; no los usan para fines propios.</p>
       <p><strong>Cuanto tiempo se guardan:</strong> las solicitudes recibidas por los formularios se borran
         automaticamente del servidor a los 12 meses de recibirse, salvo que antes se pida borrarlas.</p>
-      <p><strong>Registro de visitas:</strong> se usa solo para contar visitas y detectar fallas o abusos, no se
-        comparte y se borra automaticamente a los 3 meses.</p>
+      <p><strong>Registro de visitas y de clics:</strong> se usa solo para contar visitas, saber que partes del sitio
+        sirven, reportar al anunciante los clics de su ficha y detectar fallas o abusos. No se comparte y se borra
+        automaticamente a los 3 meses. No usa cookies.</p>
+      <p id="medicion"><strong>Google Analytics (opcional):</strong> en acambaro.com.mx se te pregunta si aceptas que tu
+        visita se mida con Google Analytics 4, de Google LLC. Solo si aceptas se carga y guarda cookies de Google
+        (<code>_ga</code>) para contar visitas y paginas de forma agregada; Google recibe tu direccion IP, el
+        navegador y las paginas que visitas, y no guarda la IP completa. Se configuro sin publicidad, sin
+        personalizacion de anuncios y sin Google Signals. Google conserva estos datos 14 meses. Si no aceptas, no
+        se descarga nada de Google. Tu decision se guarda en tu navegador y puedes cambiarla cuando quieras:
+        <button type="button" class="boton boton--claro" data-analitica-preferencias>Cambiar mis preferencias de medición</button></p>
       <p><strong>Una excepcion declarada:</strong> el dato del clima que se ve arriba de cada pagina se pide a
         <a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Open-Meteo</a>, un servicio publico y
         gratuito. Esa peticion no manda ningun dato de quien visita el sitio: solo pide el clima de las
-        coordenadas fijas de Acámbaro, no la ubicacion del visitante. Es la unica conexion a un dominio ajeno
-        en todo el sitio.</p>
+        coordenadas fijas de Acámbaro, no la ubicacion del visitante. Junto con Google Analytics, si lo
+        aceptas, es la unica conexion a un dominio ajeno en todo el sitio.</p>
 
       <h2>Como ejercer tus derechos</h2>
       <p>Para acceder, rectificar, cancelar u oponerte al uso de tus datos (derechos ARCO), escribe al correo de contacto de SDDA. La respuesta se da en un plazo maximo de 20 dias habiles.</p>

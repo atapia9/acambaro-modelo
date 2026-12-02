@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -52,8 +52,9 @@
 }
   </script>
   <!-- SEO: fin -->
-  <link rel="stylesheet" href="assets/css/estilo.css?v=13">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=14">
   <script src="assets/js/tema.js?v=1" defer></script>
+  <script src="assets/js/analitica.js?v=1" defer></script>
   <script src="assets/js/clima.js?v=2" defer></script>
 </head>
 <body class="sitio-portal">
@@ -260,8 +261,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/util.js?v=3"></script>
-  <script src="assets/js/espacios.js?v=3"></script>
+  <script src="assets/js/util.js?v=4"></script>
+  <script src="assets/js/espacios.js?v=4"></script>
   <script src="assets/js/levantamiento.js?v=4"></script>
 </body>
 </html>

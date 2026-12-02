@@ -40,7 +40,9 @@
 		Strict-Transport-Security "max-age=31536000"
 		# Misma politica que el <meta> de cada pagina, mas lo que un <meta> no puede
 		# declarar. Los formularios usan fetch al mismo dominio: connect-src 'self'.
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		# Dominios de Google: solo para GA4, que analitica.js carga UNICAMENTE en
+		# acambaro.com.mx y si la persona acepta (docs/analitica.md).
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 		X-Frame-Options "DENY"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
@@ -55,10 +57,11 @@
 		@oculto path /.* */.* *.md *.sh *.py *.env *.bak *.yml *.jsonl
 		respond @oculto 404
 
-		# 2) Formularios: el receptor corre en la misma VM (deploy/formularios/formularios.py).
-		#    Solo POST a las dos rutas que existen; /api/salud solo GET. Lo demas de /api: 404.
+		# 2) Formularios y eventos de analitica propia: el receptor corre en la misma VM
+		#    (deploy/formularios/formularios.py). Solo POST a las rutas que existen;
+		#    /api/salud solo GET. Lo demas de /api: 404. Ver docs/analitica.md.
 		@formulario {
-			path /api/diagnostico /api/levantamiento
+			path /api/diagnostico /api/levantamiento /api/evento
 			method POST
 		}
 		@salud {
