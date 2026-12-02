@@ -50,7 +50,7 @@ EN_PALABRAS = {
 }
 
 COLUMNAS_LEIDAS = (
-    "clee", "origen", "nombre_comercial", "razon_social", "actividad", "estrato", "tipo_vialidad", "calle",
+    "clee", "origen", "denue_id", "nombre_comercial", "razon_social", "actividad", "estrato", "tipo_vialidad", "calle",
     "num_exterior", "num_interior", "colonia", "cp", "localidad", "telefono", "correo", "web", "edicion_denue",
     "fecha_extraccion", "estado_denue", "ausencias", "categoria", "giro", "descripcion", "horario", "whatsapp",
     "persona_fisica_probable", "campos_aprobados", "estado_verificacion", "campos_modificados",
@@ -130,6 +130,19 @@ def _fecha(iso):
     return (iso or "")[:10] or None
 
 
+# Estados en que SDDA ya comprobó al titular: solo ahí la ficha ofrece el asistente de Google
+# (repo ficha-google-acambaro), que muestra el registro COMPLETO del DENUE a quien lo abre.
+ESTADOS_CON_FICHA_GOOGLE = ("reclamado_por_dueno", "verificado_por_acambaro")
+
+
+def denue_id_para_google(f):
+    """Identificador del DENUE que usa el botón «Solicitar mi ficha en Google Maps».
+    None mientras la ficha no esté reclamada o verificada: así nadie más abre el registro completo."""
+    if f["origen"] != "denue" or f["estado_verificacion"] not in ESTADOS_CON_FICHA_GOOGLE:
+        return None
+    return f["denue_id"] or None
+
+
 def ficha_publica(f, ultima_sync):
     """La ficha completa tal como la ve el sitio. Lista blanca: nada mas sale."""
     v, enmascarados = valores_publicos(f)
@@ -176,6 +189,7 @@ def ficha_publica(f, ultima_sync):
             "localidad": f["localidad"],
         },
         "ubicacion": None,  # D6: no se publica; el sitio muestra "Ubicacion (Proximamente)"
+        "denue_id": denue_id_para_google(f),  # solo fichas reclamadas o verificadas
         "enmascarado": enmascarados,
         "verificacion": f["estado_verificacion"],
         "posible_cierre": f["estado_denue"] == "posible_cierre",

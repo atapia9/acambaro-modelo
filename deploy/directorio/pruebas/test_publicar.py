@@ -159,6 +159,26 @@ class Publicacion(unittest.TestCase):
         for clave in ('"lat"', '"lon"', '"Latitud"', '"Longitud"'):
             self.assertNotIn(clave, texto)
 
+    # --- Boton de ficha en Google -----------------------------------------------------------------
+
+    def test_sin_verificar_no_lleva_denue_id(self):
+        self.generar()
+        for clee in ("EJ%016d" % i for i in range(1, 8)):
+            self.assertIsNone(self.ficha(clee)["denue_id"], clee)
+        self.assertNotIn('"denue_id": 9', self.todo_lo_publicado())
+
+    def test_reclamada_o_verificada_lleva_denue_id(self):
+        self.sql("UPDATE fichas SET estado_verificacion = 'reclamado_por_dueno' WHERE clee = 'EJ0000000000000001'")
+        self.sql("UPDATE fichas SET estado_verificacion = 'verificado_por_acambaro' WHERE clee = 'EJ0000000000000003'")
+        self.generar()
+        for clee in ("EJ0000000000000001", "EJ0000000000000003"):
+            esperado = self.con.execute("SELECT denue_id FROM fichas WHERE clee = ?", (clee,)).fetchone()[0]
+            self.assertIsNotNone(esperado)
+            self.assertEqual(self.ficha(clee)["denue_id"], esperado)
+        self.assertIsNone(self.ficha("EJ0000000000000002")["denue_id"])
+        # El resumen del directorio no lo lleva: solo la ficha.
+        self.assertTrue(all("denue_id" not in n for n in self.resumen()["negocios"]))
+
     # --- Aprobacion ----------------------------------------------------------------------------
 
     def test_dato_aprobado_sale_completo(self):

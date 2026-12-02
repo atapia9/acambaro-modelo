@@ -10,6 +10,10 @@
 (function () {
   "use strict";
 
+  // Asistente "Su ficha en Google Maps" de SDDA (repo ficha-google-acambaro, Cloud Run).
+  // Cambiar por https://ficha.acambaro.com.mx cuando se mapee el dominio.
+  var FICHA_GOOGLE = "https://ficha-google-928611164506.us-central1.run.app";
+
   var TOPE_CATEGORIA = 12; // segundo nivel de inventario: hasta 12 destacados por categoria
   var N_ULTIMOS = 5;       // cuantos negocios recientes se muestran en la portada
 
@@ -401,6 +405,16 @@
       var wa = botonWhatsApp(n.whatsapp, "boton");
       wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
       acciones.appendChild(wa);
+    }
+    // D6: el perfil en Google. publicar.py solo manda denue_id en fichas reclamadas o verificadas,
+    // porque el asistente muestra el registro completo del DENUE a quien lo abre.
+    if (/^\d{1,12}$/.test(String(n.denue_id || ""))) {
+      var gm = el("a", "boton", "Solicitar mi ficha en Google Maps");
+      gm.href = FICHA_GOOGLE + "/solicitar?denue=" + encodeURIComponent(n.denue_id);
+      gm.target = "_blank";
+      gm.rel = "noopener";
+      gm.addEventListener("click", function () { registrarClic(n.id, "ficha-google"); });
+      acciones.appendChild(gm);
     }
     // D6: la ubicacion no se publica. Llegara con el perfil del negocio en Google, si el dueno lo aprueba.
     var ubic = el("button", "boton boton--claro", "Ubicación (Próximamente)");
