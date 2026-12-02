@@ -131,8 +131,8 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   de la rama; instalar en la VM con `deploy/directorio/INSTALAR.md`. **El aviso nuevo y la primera publicación de
   fichas (paso 9) deben salir el mismo día**: si se fusiona `PROD` con `main` antes, el aviso describiría fichas
   que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la
-  portada (`espacios.js`) siguen leyendo `data/directorio.json` de ejemplo; el enlace «Acerca del directorio» no se
-  puso en los pies de SDDA, citas ni diagnóstico exprés (son otra marca; decidir si va). Antes de cada fecha del
+  portada (`espacios.js`) siguen leyendo `data/directorio.json` de ejemplo; el enlace «Acerca del directorio» ya está
+  también en los pies de SDDA y citas (2-dic-2026); falta solo en diagnóstico exprés, que tiene su propio aviso. Antes de cada fecha del
   temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
   datos personales. Quedan como propuestas, sin respuesta
