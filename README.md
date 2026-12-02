@@ -81,11 +81,39 @@ reacomoda sola:
 Para probar la tira deslizable: pon en `"libre"` varios espacios hasta dejar
 menos de 6 activos.
 
+### Que negocio ocupa cada espacio: `negocio_id` y `clee`
+
+Cada espacio activo dice que negocio lo ocupa con dos claves:
+
+```json
+{ "posicion": 1, "estado": "activo", "negocio_id": "ej-001", "clee": "EJ0000000000000001", "vigencia_fin": "2026-12-31" }
+```
+
+- `negocio_id`: el `id` del negocio en `data/directorio.json` (los de ejemplo, `ej-...`).
+  Se usa mientras el sitio no tenga `/datos/directorio.json`, como hoy en el piloto.
+- `clee`: la Clave Estadistica Empresarial del negocio en el DENUE del INEGI. Se usa
+  cuando el sitio lee `/datos/directorio.json`, que genera la VM a partir del DENUE
+  (rama `PROD`, ver `docs/plan-denue-prod.md`).
+
+El sitio elige la clave segun de donde salieron los negocios (`Util.traerDirectorio`
+en `assets/js/util.js`). Con `/datos` hay dos reglas mas:
+
+- Solo se destaca una ficha **confirmada por su dueno** y que no este marcada como
+  posible cierre. Una ficha del DENUE sin confirmar no aparece como anunciante.
+- Un espacio activo **sin `clee`**, o cuyo CLEE no esta publicado, cuenta como libre.
+  En `data/espacios.json` la posicion 11 no lleva `clee` a proposito para que se vea
+  esa regla.
+
+Los CLEE de `data/espacios.json` son **ficticios** (prefijo `EJ`, los mismos de
+`deploy/directorio/ejemplo-denue.json`). Al contratar un anunciante real se pone su
+CLEE en `clee`. El repositorio es publico: no subas datos de contacto del DENUE; el
+CLEE solo identifica al negocio.
+
 ### Otros datos que se pueden tocar sin programar
 
 | Archivo | Que controla |
 |---|---|
-| `data/espacios.json` | Espacios de la portada y `total_portada`. |
+| `data/espacios.json` | Espacios de la portada, `total_portada` y que negocio ocupa cada uno (`negocio_id` para el ejemplo, `clee` para `/datos`). |
 | `data/directorio.json` | Las fichas del directorio (los 8 negocios de ejemplo). Campo `categoria` = `id` de una categoria; `fecha_alta` alimenta "Ultimos negocios agregados". |
 | `data/categorias.json` | Las categorias: `id`, `nombre`, `slug`, `descripcion_corta`, `icono` (SVG local o `null`), `orden`, `activa`. El `slug` es lo que va en `categoria.html?c=slug`. Una categoria sin fichas (o con `"activa": false`) no se muestra. |
 | `data/tarifas.json` | Los precios de `anunciar.html`. `"estado": "supuesto"` = se pinta como precio de prueba; `"precio": null` = se muestra "por definir". |
@@ -187,7 +215,7 @@ disponible" y no rompe nada mas de la pagina.
 /diagnostico-expres/index.html            Diagnostico expres gratuito (enlace al formulario externo)
 /diagnostico-expres/aviso-privacidad.html aviso de privacidad propio del Diagnostico expres
 /assets/css/estilo.css      hoja unica, variables en :root
-/assets/js/util.js          helpers compartidos (crear elementos, fetch fresco, boton de WhatsApp)
+/assets/js/util.js          helpers compartidos (crear elementos, fetch fresco, directorio de /datos o de ejemplo, boton de WhatsApp)
 /assets/js/espacios.js      banda de destacados + tabla de tarifas
 /assets/js/directorio.js    rejilla de categorias, buscador, ultimos, categoria y ficha
 /assets/js/levantamiento.js formulario de alta, sugerencia SCIAN local (sin MCP aun)
