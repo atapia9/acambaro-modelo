@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Genera los JSON publicos del directorio desde la base, ya filtrados y ENMASCARADOS. Rama PROD.
+
+Plan: docs/plan-denue-prod.md, secciones e, f y g. Solo biblioteca estandar de Python (3.8 o mas nueva).
+
+Este es el UNICO lugar que decide que sale de la VM. Todo se arma por lista blanca: un campo que no
+se agrega aqui a proposito no se publica. Nunca salen: coordenadas, representante, autorizacion,
+token, denue_crudo, notas, ni el valor completo de un dato sensible que el titular no aprobo.
+
+Salida, dentro de DIRECTORIO_PUBLICO (servida por Caddy en /datos/):
+  actual -> v-<nanosegundos>/     enlace simbolico; se cambia de golpe al terminar
+  v-<marca>/directorio.json       resumen ligero para portada, categorias y buscador
+  v-<marca>/fichas/<clee>.json    una ficha por negocio publicado
+Se conservan las 2 versiones mas recientes.
+
+Uso:  publicar.py            (DIRECTORIO_DB y DIRECTORIO_PUBLICO del entorno)
+      import publicar; publicar.generar(con)   (desde denue_sync.py o el receptor)
+"""
+
+import fcntl
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import comun  # noqa: E402
+from comun import log  # noqa: E402
+
+MARCA = "•••••"            # largo fijo a proposito: no revela el largo del dato
+VISIBLES = 3                 # caracteres que quedan a la vista (sin contar espacios)
+AUSENCIAS_PARA_OCULTAR = 2   # extracciones seguidas sin aparecer en el DENUE
+VERSIONES_A_CONSERVAR = 2
+
+# Campos sensibles: se enmascaran salvo que esten en campos_aprobados.
+SENSIBLES = ("nombre_comercial", "razon_social", "calle", "num_exterior", "num_interior",
+             "telefono", "correo", "web")
+
+# Como se nombran en la leyenda "Acambaro.com.mx actualizo: ..."
+EN_PALABRAS = {
+    "nombre_comercial": "nombre", "razon_social": "razón social", "scian_clase": "clasificación SCIAN",
+    "actividad": "actividad", "estrato": "número de personas que trabajan", "tipo_vialidad": "tipo de vialidad",
+    "calle": "calle", "num_exterior": "número exterior", "num_interior": "número interior",
+    "colonia": "colonia", "cp": "código postal", "localidad": "localidad", "lat": "ubicación",
+    "lon": "ubicación", "telefono": "teléfono", "correo": "correo", "web": "sitio web",
+    "tipo_unidad": "tipo de establecimiento", "denue_id": "identificador del DENUE",
+}
+
+TEXTO_FUENTE = ("Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), "
+                "edición %s.")
+TEXTO_ENMASCARADO = "Algunos datos están enmascarados hasta que el titular del negocio apruebe su publicación."
+TEXTO_POSIBLE_CIERRE = "Puede haber cerrado: no apareció en la última actualización del DENUE."
+
+
+# --- Reglas -------------------------------------------------------------------------------------
+
+def enmascarar(valor):
+    """Primeros tres caracteres (sin contar espacios) y una marca de largo fijo.
+    Tres caracteres o menos: solo la marca. Vacio: None."""
+    if valor is None:
+        return None
+    texto = unicodedata.normalize("NFC", str(valor)).strip()
+    if not texto:
+        return None
+    if len(re.sub(r"\s", "", texto)) <= VISIBLES:
+        return MARCA
+    visibles, contados = [], 0
+    for c in texto:
+        if contados == VISIBLES:
+            break
+        visibles.append(c)
+        if not c.isspace():
+            contados += 1
+    return "".join(visibles).rstrip() + MARCA
+
+
+def _lista(texto):
+    try:
+        v = json.loads(texto or "[]")
+        return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
+    except ValueError:
+        return []
+
+
+def nombre_parece_de_persona(f):
+    """D5: el DENUE usa como nombre del negocio el de su dueno (persona fisica)."""
+    if not f["persona_fisica_probable"] or not f["razon_social"]:
+        return False
+    return comun.normalizar(f["nombre_comercial"]) == comun.normalizar(f["razon_social"])
+
+
+def se_publica(f):
+    if f["baja_solicitada"]:
+        return False
+    if f["estado_denue"] == "posible_cierre" and f["ausencias"] >= AUSENCIAS_PARA_OCULTAR:
+        return False
+    return True
+
+
+def valores_publicos(f):
+    """Devuelve ({campo: valor a publicar}, [campos enmascarados]) para los campos sensibles."""
+    aprobados = set(_lista(f["campos_aprobados"]))
+    salida, enmascarados = {}, []
+    for campo in SENSIBLES:
+        valor = f[campo]
+        if campo == "razon_social" and valor and f["persona_fisica_probable"] and campo not in aprobados:
+            salida[campo] = None          # persona fisica: oculta del todo, ni tres caracteres
+            continue
+        sensible = campo != "nombre_comercial" or nombre_parece_de_persona(f)
+        if valor and sensible and campo not in aprobados:
+            salida[campo] = enmascarar(valor)
+            enmascarados.append(campo)
+        else:
+            salida[campo] = valor
+    return salida, enmascarados
+
+
+def _fecha(iso):
+    return (iso or "")[:10] or None
+
+
+def ficha_publica(f, ultima_sync):
+    """La ficha completa tal como la ve el sitio. Lista blanca: nada mas sale."""
+    v, enmascarados = valores_publicos(f)
+    modificados = []
+    for campo in _lista(f["campos_modificados"]):
+        palabra = EN_PALABRAS.get(campo)
+        if palabra and palabra not in modificados:
+            modificados.append(palabra)
+    fuente = None
+    if f["origen"] == "denue":
+        fuente = {
+            "texto": TEXTO_FUENTE % (f["edicion_denue"] or "sin dato"),
+            "edicion": f["edicion_denue"],
+            "fecha_extraccion": _fecha(f["fecha_extraccion"]),
+            "ultima_sincronizacion": _fecha(ultima_sync),
+            "actualizado_por_acambaro": modificados,
+        }
+    avisos = []
+    if enmascarados:
+        avisos.append(TEXTO_ENMASCARADO)
+    if f["estado_denue"] == "posible_cierre":
+        avisos.append(TEXTO_POSIBLE_CIERRE)
+    return {
+        "id": f["clee"],
+        "nombre": v["nombre_comercial"],
+        "categoria": f["categoria"],
+        "giro": f["giro"] or f["actividad"],
+        "actividad": f["actividad"],
+        "estrato": f["estrato"],
+        "descripcion": f["descripcion"],
+        "horario": f["horario"],
+        "whatsapp": f["whatsapp"],
+        "telefono": v["telefono"],
+        "correo": v["correo"],
+        "web": v["web"],
+        "razon_social": v["razon_social"],
+        "direccion": {
+            "tipo_vialidad": f["tipo_vialidad"],
+            "calle": v["calle"],
+            "num_exterior": v["num_exterior"],
+            "num_interior": v["num_interior"],
+            "colonia": f["colonia"],
+            "cp": f["cp"],
+            "localidad": f["localidad"],
+        },
+        "ubicacion": None,  # D6: no se publica; el sitio muestra "Ubicacion (Proximamente)"
+        "enmascarado": enmascarados,
+        "verificacion": f["estado_verificacion"],
+        "posible_cierre": f["estado_denue"] == "posible_cierre",
+        "fuente": fuente,
+        "avisos": avisos,
+        "fecha_alta": _fecha(f["creada"]),
+    }
+
+
+def resumen_publico(p):
+    """Renglon ligero del directorio.json, sacado de la ficha publica (ya enmascarada)."""
+    return {
+        "id": p["id"], "nombre": p["nombre"], "categoria": p["categoria"], "giro": p["giro"],
+        "colonia": p["direccion"]["colonia"], "fecha_alta": p["fecha_alta"],
+        "verificada": p["verificacion"] != "sin_verificar", "posible_cierre": p["posible_cierre"],
+    }
+
+
+# --- Escritura ----------------------------------------------------------------------------------
+
+def _escribir(ruta, datos):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+    os.chmod(ruta, 0o644)
+
+
+def _nombre_seguro(clee):
+    """El CLEE se usa como nombre de archivo: solo letras, digitos y guion."""
+    if not re.fullmatch(r"[A-Za-z0-9-]{1,40}", clee or ""):
+        raise ValueError("CLEE con caracteres no permitidos para un nombre de archivo")
+    return clee
+
+
+def generar(con, destino=None):
+    """Regenera la carpeta publica. Devuelve cuantas fichas publico."""
+    destino = destino or os.environ.get("DIRECTORIO_PUBLICO", "/var/lib/directorio-publico")
+    os.makedirs(destino, mode=0o755, exist_ok=True)
+    os.chmod(destino, 0o755)
+    with open(os.path.join(destino, ".candado"), "w") as candado:
+        fcntl.flock(candado, fcntl.LOCK_EX)
+        # Lectura consistente: todo sale de la misma foto de la base.
+        con.execute("BEGIN")
+        try:
+            fichas = con.execute("SELECT * FROM fichas ORDER BY clee").fetchall()
+            fila = con.execute("SELECT fin, edicion_denue FROM sync_log WHERE estado = 'ok' "
+                               "ORDER BY id DESC LIMIT 1").fetchone()
+        finally:
+            con.execute("COMMIT")
+        ultima_sync = fila["fin"] if fila else None
+
+        # Marca en nanosegundos, de largo fijo: dos publicaciones seguidas (p. ej., dos bajas en el mismo
+        # segundo) no chocan, y el orden alfabetico de las carpetas es el cronologico.
+        marca = time.time_ns()
+        while os.path.exists(os.path.join(destino, "v-%020d" % marca)):
+            marca += 1
+        version = os.path.join(destino, "v-%020d" % marca)
+        os.makedirs(os.path.join(version, "fichas"), mode=0o755)
+        os.chmod(version, 0o755)
+        os.chmod(os.path.join(version, "fichas"), 0o755)
+        negocios = []
+        try:
+            for f in fichas:
+                if not se_publica(f):
+                    continue
+                p = ficha_publica(f, ultima_sync)
+                _escribir(os.path.join(version, "fichas", _nombre_seguro(f["clee"]) + ".json"), p)
+                negocios.append(resumen_publico(p))
+            _escribir(os.path.join(version, "directorio.json"), {
+                "_meta": {
+                    "generado": comun.ahora(),
+                    "edicion_denue": fila["edicion_denue"] if fila else None,
+                    "ultima_sincronizacion": _fecha(ultima_sync),
+                    "total": len(negocios),
+                    "fuente": "INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE). "
+                              "Este directorio no es un producto oficial del INEGI ni está avalado por él.",
+                },
+                "negocios": negocios,
+            })
+        except Exception:
+            shutil.rmtree(version, ignore_errors=True)
+            raise
+
+        # Cambio de golpe: se crea un enlace nuevo y se renombra encima del anterior.
+        enlace = os.path.join(destino, "actual")
+        temporal = enlace + ".nuevo"
+        if os.path.lexists(temporal):
+            os.remove(temporal)
+        os.symlink(os.path.basename(version), temporal)
+        os.replace(temporal, enlace)
+
+        versiones = sorted(d for d in os.listdir(destino) if d.startswith("v-"))
+        for viejo in versiones[:-VERSIONES_A_CONSERVAR]:
+            shutil.rmtree(os.path.join(destino, viejo), ignore_errors=True)
+    log("publicacion:", len(negocios), "fichas en", version)
+    return len(negocios)
+
+
+def main():
+    db = os.environ.get("DIRECTORIO_DB", "/var/lib/formularios/directorio.sqlite")
+    if not os.path.exists(db):
+        log("publicacion: no existe la base", db)
+        return 1
+    generar(comun.conectar(db))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -17,6 +17,7 @@ Variables de entorno: deploy/directorio/denue.env.ejemplo. Ademas:
   DENUE_MUNICIPIO_NOMBRE  nombre del municipio en el campo Ubicacion (por omision Acambaro)
   DENUE_REINTENTOS_S      esperas entre reintentos, en segundos (por omision 5,20,60)
   DIRECTORIO_SCIAN        ruta de scian-categorias.json
+  DIRECTORIO_PUBLICO      carpeta de los JSON publicos (publicar.py)
 
 El token va dentro de la URL, asi que la URL completa NUNCA se registra: los errores se informan con
 la operacion, el lote y el codigo HTTP, y todo texto de salida pasa por comun.limpiar().
@@ -102,6 +103,7 @@ def leer_config(env=None):
         "caida_max": decimal("DENUE_CAIDA_MAX", 10),
         "db": env.get("DIRECTORIO_DB", "/var/lib/formularios/directorio.sqlite"),
         "scian": env.get("DIRECTORIO_SCIAN", comun.SCIAN_POR_OMISION),
+        "publico": env.get("DIRECTORIO_PUBLICO", "/var/lib/directorio-publico"),
         "url_base": env.get("DENUE_URL_BASE", URL_INEGI).rstrip("/"),
         "reintentos": [float(x) for x in (env.get("DENUE_REINTENTOS_S", "") or "5,20,60").split(",")],
     }
@@ -368,14 +370,10 @@ def ultima_buena(con):
                        "ORDER BY id DESC LIMIT 1").fetchone()
 
 
-def publicar_si_existe(con):
-    """Regenera los JSON publicos con publicar.py (fase 4). Si aun no existe, solo lo dice."""
-    try:
-        import publicar  # noqa: F401
-    except ImportError:
-        log("publicacion: publicar.py aun no existe (fase 4); no se regeneraron los JSON")
-        return
-    publicar.generar(con)
+def publicar_json(con, cfg):
+    """Regenera los JSON publicos (publicar.py) desde la base ya sincronizada."""
+    import publicar
+    publicar.generar(con, cfg["publico"])
 
 
 def resumen(estado, cfg, esperado, recibido, conteo, mensaje=None):
@@ -456,8 +454,6 @@ def correr(simulacro=False, forzar_edicion=False, publicar=True, env=None):
             if destino is not con:
                 destino.close()
         estado = "simulacro" if simulacro else "ok"
-        if not simulacro and publicar:
-            publicar_si_existe(con)
     except Detenida as e:
         _cerrar(con, sync_id, "detenido", esperado, recibido, None, str(e))
         log("detenida:", e)
@@ -478,9 +474,20 @@ def correr(simulacro=False, forzar_edicion=False, publicar=True, env=None):
 
     _cerrar(con, sync_id, estado, esperado, recibido, conteo, None)
     texto = resumen(estado, cfg, esperado, recibido, conteo)
+    codigo = SALIDA_BIEN
+    if not simulacro and publicar:
+        # Las fichas ya quedaron sincronizadas: si falla la publicacion, el sitio sigue con los JSON
+        # anteriores y se avisa para correr publicar.py a mano.
+        try:
+            publicar_json(con, cfg)
+        except Exception as e:
+            log("error: publicacion fallo:", type(e).__name__, e)
+            texto += "\n\nLa base quedo sincronizada, pero NO se regeneraron los JSON publicos (%s). " \
+                     "Corre publicar.py a mano." % type(e).__name__
+            codigo = SALIDA_ERROR
     log(texto.replace("\n", " | "))
     comun.enviar_correo("[directorio] Sincronizacion del DENUE: %s" % estado, texto)
-    return SALIDA_BIEN
+    return codigo
 
 
 def _cerrar(con, sync_id, estado, esperado, recibido, conteo, mensaje):

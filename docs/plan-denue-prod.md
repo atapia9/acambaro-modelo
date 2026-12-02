@@ -474,3 +474,8 @@ con `python3 -m http.server` y el navegador integrado.
     usa el segundo elemento para confirmar que el registro es de Acámbaro (`DENUE_MUNICIPIO_NOMBRE`).
 13. Que `Cuantificar` responda una lista de objetos con un campo `Total` (fase 3, `contar_esperado`).
 14. El freno de caída (`DENUE_CAIDA_MAX`, 10 %): con miles de fichas es razonable; si Acámbaro tiene pocas, revisar el umbral.
+
+**Notas de la fase 4 (2-dic-2026).** `publicar.py` escribe cada publicación en una carpeta nueva y cambia de golpe el
+enlace `actual`: Caddy debe servir `/datos/*` desde `/var/lib/directorio-publico/actual` (fase 5). En la primera
+sincronización todas las fichas del DENUE reciben la misma `fecha_alta`, así que la sección «Últimos negocios agregados»
+de la portada debe usar otra regla para ellas (por ejemplo, solo fichas verificadas o reclamadas); se resuelve en la fase 6.

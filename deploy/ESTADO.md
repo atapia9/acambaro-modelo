@@ -86,7 +86,14 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   pruebas con una API falsa local: `python3 -m unittest discover -s deploy/directorio/pruebas`. Todas pasan con
   Python 3.8 / SQLite 3.31. Las rutas y campos de la API siguen POR VERIFICAR (aislados en `ruta_*` y
   `CAMPOS_ESPERADOS`).
-- **Qué falta:** fases 4 a 8 del §j del plan; la siguiente es la 4 (`publicar.py`: reglas, enmascarado y JSON públicos).
+- **Fase 4 hecha (2-dic-2026):** `deploy/directorio/publicar.py` genera `directorio.json` (resumen) y
+  `fichas/<clee>.json` por lista blanca, con el enmascarado aplicado en la VM (tres primeros caracteres sin contar
+  espacios y `•••••` de largo fijo), sin coordenadas, sin razón social de persona física, con nombre enmascarado si
+  parece de persona (D5), cita del INEGI, edición, fecha de extracción, última sincronización y campos que actualizó
+  Acambaro.com.mx. Oculta bajas y fichas con 2 ausencias seguidas del DENUE. Escribe cada versión aparte y cambia el
+  enlace `actual` de golpe. La sincronización lo llama al terminar; si falla, la base queda sincronizada y avisa.
+  49 pruebas en total (22 nuevas), entre ellas una que recorre todos los JSON buscando datos sensibles completos.
+- **Qué falta:** fases 5 a 8 del §j del plan; la siguiente es la 5 (receptor: «¿Es tu negocio?», `/api/ficha`, Caddy).
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
   datos personales. Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
