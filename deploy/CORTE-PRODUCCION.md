@@ -48,12 +48,15 @@ Ya se validó y se probó en la VM con una copia temporal:
   `deploy/formularios/INSTALAR.md` (paso 3). Si ya hiciste esa instalación, el corte solo cambia el `Caddyfile`.
 - `www.acambaro.com.mx` redirige con 301 a `acambaro.com.mx`.
 - `piloto.acambaro.com.mx` sigue funcionando igual.
+- `sdda.acambaro.com.mx` (atajo de tarjetas y QR) pasa de 302 al piloto a **301 a `acambaro.com.mx/sdda/`**. No requiere
+  pasos extra: ver `deploy/SUBDOMINIO-SDDA.md` §6.
 - `/aviso-de-privacidad/` va con 301 a `/aviso-de-privacidad.html`, y `/diagnostico/` a `/sdda/diagnostico.html`.
 - Cualquier ruta que no exista en el sitio nuevo (entradas del blog, `/contacto/`, `/feed/`, `/wp-content/...`) va con
   **302** a `https://jatapia99-tvcaz.wordpress.com` con la misma ruta. Es temporal: cuando el contenido se migre o se
   descarte, ese bloque se cambia por un 404.
 
-Caddy emite solo los certificados de `acambaro.com.mx` y `www`, en cuanto el DNS apunta a la VM.
+Caddy emite solo los certificados de `acambaro.com.mx` y `www`, en cuanto el DNS apunta a la VM (el de `sdda` ya lo
+tiene si se instaló el atajo antes del corte).
 
 ---
 
@@ -105,10 +108,10 @@ dig +short acambaro.com.mx @1.1.1.1
 Debe responder solo `35.209.123.194`.
 
 ```bash
-for u in https://acambaro.com.mx/ https://www.acambaro.com.mx/ https://acambaro.com.mx/sdda/ https://acambaro.com.mx/contacto/ https://piloto.acambaro.com.mx/; do printf "%-40s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$u"; done
+for u in https://acambaro.com.mx/ https://www.acambaro.com.mx/ https://acambaro.com.mx/sdda/ https://acambaro.com.mx/contacto/ https://piloto.acambaro.com.mx/ https://sdda.acambaro.com.mx/; do printf "%-40s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$u"; done
 ```
 
-Esperado: `200`, `301 → acambaro.com.mx`, `200`, `302 → wordpress.com`, `200`.
+Esperado: `200`, `301 → acambaro.com.mx`, `200`, `302 → wordpress.com`, `200`, `301 → acambaro.com.mx/sdda/`.
 
 También prueba que el correo sigue llegando: envía un mensaje a tu dirección `@acambaro.com.mx` desde otra cuenta.
 

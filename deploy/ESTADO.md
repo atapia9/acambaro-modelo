@@ -35,8 +35,10 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
    Tarea en Notion: «Configurar la propiedad GA4 (G-6RDBKMVB2J)».
 2. **Antes del corte:** cambiar las 8 fichas ficticias de `data/directorio.json` por fichas reales y actualizar
    `docs/decision-dueno-de-la-ficha.md` (hoy dice que WordPress es dueño de la ficha y de los formularios).
-3. **Corte a producción** con `deploy/CORTE-PRODUCCION.md`.
-4. **Después del corte (1-ene-2027):** lista «Después del corte» de `docs/analitica.md`: aceptar el aviso en
+3. **Atajo `sdda.acambaro.com.mx`** (opcional, se puede hacer ya): registro A `sdda` en WordPress.com e instalar
+   `deploy/caddy/Caddyfile.piloto` en la VM, con `deploy/SUBDOMINIO-SDDA.md`. Redirige a `/sdda/`; P1 no cambia.
+4. **Corte a producción** con `deploy/CORTE-PRODUCCION.md`.
+5. **Después del corte (1-ene-2027):** lista «Después del corte» de `docs/analitica.md`: aceptar el aviso en
    `acambaro.com.mx` y ver la visita en GA4 → Tiempo real, revisar `scripts/estadisticas-eventos.sh 1`, enviar el
    sitemap a Search Console y guardar el histórico de Jetpack Stats si se quiere la línea base. Tarea en Notion:
    «Revisar GA4 y analítica tras el corte»; hay un recordatorio de Claude programado para ese día a las 10:00.
