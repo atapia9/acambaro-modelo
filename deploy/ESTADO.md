@@ -113,17 +113,28 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   `scripts/seo-cabeceras.py`), enlazada desde el pie de las páginas del directorio y desde cada ficha. CSS v16,
   `util.js` v5, `directorio.js` v8. Probado en el navegador con un servidor local, la API falsa y el receptor real
   (aprobación y baja con datos ficticios, sin errores en consola). 67 pruebas OK.
-- **Qué falta:** fase 7 (`denue-sync.service`/`.timer` e `INSTALAR.md` con la migración del usuario `formularios`)
-  y fase 8 (aviso de privacidad, que debe salir junto con las fichas reales, D1). Además: los destacados de la
+- **Fase 7 hecha (2-dic-2026):** `deploy/directorio/denue-sync.service` (oneshot, usuario `formularios`, mismo
+  endurecimiento que el receptor, `MemoryMax=256M`, tope de 2 h; carga `/etc/denue.env` y `/etc/formularios.env`
+  para Resend) y `denue-sync.timer` (`*-05,11-20 04:00:00 America/Mexico_City`, `Persistent`, hasta 1 h al azar).
+  `deploy/directorio/INSTALAR.md`: respaldo, usuario fijo y migración de `/var/lib/private/formularios`, carpeta
+  pública 2750 `formularios:caddy` (antes de arrancar el receptor), simulacro y primera corrida con
+  `systemd-run`, **primera corrida real con `--sin-publicar`** para que las fichas salgan solo junto con el aviso
+  (D1), Caddy, publicación, temporizador, operación y vuelta atrás. `deploy/formularios/INSTALAR.md` apunta a la
+  guía nueva. No se pudieron validar las unidades fuera de Linux.
+- **Qué falta:** fase 8 (aviso de privacidad, que debe salir junto con las fichas reales, D1) y hacer la
+  instalación en la VM cuando la revises. Además: los destacados de la
   portada (`espacios.js`) siguen leyendo `data/directorio.json` de ejemplo; el enlace «Acerca del directorio» no se
-  puso en los pies de SDDA, citas ni diagnóstico exprés (son otra marca; decidir si va).
+  puso en los pies de SDDA, citas ni diagnóstico exprés (son otra marca; decidir si va). Antes de cada fecha del
+  temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
   datos personales. Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
 - **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
   de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes (y su dirección,
   enlazada en `acerca-del-directorio.html`), versiones en la VM y
-  revisión legal. Lista completa al final del plan.
+  revisión legal; en la VM: `systemd-analyze verify` de las unidades, versión de systemd (zona horaria en
+  `OnCalendar`), migración automática de `DynamicUser`, consumo de memoria de la sincronización y
+  `caddy validate`. Lista completa al final del plan.
 
 ## Si algo cambia, cambiar también
 

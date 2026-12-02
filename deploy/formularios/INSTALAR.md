@@ -4,6 +4,10 @@
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
 
+> **Rama PROD:** el receptor pasa a correr con el usuario fijo `formularios` (ya no `DynamicUser`) y suma
+> `POST /api/ficha`. Para instalar esa versión sigue `deploy/directorio/INSTALAR.md`, que incluye la migración
+> de `/var/lib/formularios`. Esta guía describe la instalación original del piloto.
+
 ## Qué es
 
 `formularios.py` recibe los dos formularios del sitio en el mismo dominio:
