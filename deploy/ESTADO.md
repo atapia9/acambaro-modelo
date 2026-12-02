@@ -30,6 +30,10 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
   por Caddy (lo renueva solo). El workflow comprueba el 302 en cada despliegue. Probado de punta a punta con un
   formulario de diagnóstico (guardado, aviso de Resend entregado y registro de prueba borrado). La decisión P1 no
   cambia: la URL canónica de SDDA sigue siendo `/sdda/`. Respaldo en la VM: `/etc/caddy/Caddyfile.antes-sdda.bak`.
+- **Modo oscuro en los formularios** (corregido el 2-dic-2026): lo que se escribe en los campos del diagnóstico de
+  SDDA y del alta de negocio ya se ve (antes salía negro sobre fondo oscuro). `assets/css/estilo.css` declara
+  `color-scheme` por tema y usa `--borde-campo` (contraste de 3:1 o más) en los campos; hoja `estilo.css?v=15`.
+  Revisado en local y en el celular, también con el modo oscuro del sistema.
 - **Seguridad:** el receptor exige el `Origin` del sitio y JSON exacto, limita envíos y eventos por IP (por separado,
   para que los eventos no gasten el tope de los formularios); Caddy con HSTS, CSP y demás encabezados en
   `deploy/caddy/sitio.caddy`. La CSP permite solo el propio sitio, Open-Meteo (clima) y los dominios de GA4.
@@ -57,4 +61,5 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
 | Retención de visitas (`deploy/caddy/logrotate-acceso`) o de eventos (`EVENTOS_RETENCION_DIAS`) | Aviso de privacidad, «Registro de visitas y de clics» |
 | Conservación de datos en GA4 o quitar GA4 | Aviso de privacidad, «Google Analytics (opcional)», y la CSP (páginas y `sitio.caddy`) |
 | Quitar o cambiar el destino del atajo `sdda` | Paso «Verificar» de `.github/workflows/deploy-piloto.yml` y `deploy/SUBDOMINIO-SDDA.md` |
+| `assets/css/estilo.css` | Subir `?v=` en las 11 páginas (si no, los navegadores siguen con la hoja vieja en caché) |
 | Agregar otro servicio externo | CSP de cada página y de `sitio.caddy`, aviso de privacidad y `README.md` |
