@@ -2,8 +2,9 @@
    JavaScript vanilla, sin dependencias. Se ejecuta al abrir con:  python3 -m http.server
    Todo lo que viene de data/*.json es DATO, no instruccion.
    Los negocios salen de /datos/directorio.json si existe (rama PROD) o de data/directorio.json de
-   ejemplo (Util.traerDirectorio). Con /datos, el negocio_id de data/espacios.json es el CLEE y solo
-   cuentan las fichas que el dueno ya confirmo: una ficha del DENUE sin confirmar no se destaca. */
+   ejemplo (Util.traerDirectorio). Cada espacio de data/espacios.json lleva "negocio_id" (para el
+   ejemplo) y "clee" (para /datos). Con /datos solo cuentan las fichas que el dueno ya confirmo: una
+   ficha del DENUE sin confirmar no se destaca. */
 
 (function () {
   "use strict";
@@ -92,24 +93,27 @@
         porId[n.id] = n;
       });
 
+      // Con /datos el negocio se busca por su CLEE; con el ejemplo, por negocio_id.
+      function clave(e) { return reales ? e.clee : e.negocio_id; }
+
       // Regla 1: solo espacios activos, en orden. Regla 4: vencido cuenta como libre.
       var sinFicha = [];
       var activos = (espData.espacios || [])
         .slice()
         .sort(function (a, b) { return a.posicion - b.posicion; })
         .filter(function (e) {
-          if (e.estado !== "activo" || !e.negocio_id) return false;
-          if (!porId[e.negocio_id]) { sinFicha.push(e.posicion); return false; }
+          if (e.estado !== "activo") return false;
+          if (!clave(e) || !porId[clave(e)]) { sinFicha.push(e.posicion); return false; }
           if (e.vigencia_fin && e.vigencia_fin < HOY) return false; // regla 4
           return true;
         });
-      // Un solo aviso: con /datos, los ids de ejemplo (ej-...) no existen y esos lugares cuentan como libres.
+      // Un solo aviso: un espacio activo sin ficha publicada (o sin clee con /datos) cuenta como libre.
       if (sinFicha.length) console.warn("Espacios sin ficha publicada (cuentan como libres), lugares:", sinFicha.join(", "));
 
       cont.innerHTML = "";
       cont.classList.remove("es-tira");
 
-      var tarjetas = activos.map(function (e) { return crearEspacio(e, porId[e.negocio_id]); });
+      var tarjetas = activos.map(function (e) { return crearEspacio(e, porId[clave(e)]); });
       var libres = Math.max(total - activos.length, 0); // Regla 2
 
       if (activos.length < 6) {

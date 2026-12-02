@@ -133,8 +133,9 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la portada
   (`espacios.js`) ya leen `/datos` (2-dic-2026, con `Util.traerDirectorio`, compartida con `directorio.js`): con
   datos del DENUE solo se destaca una ficha confirmada por su dueño y sin posible cierre, y `directorio.json` lleva
-  el WhatsApp para la tarjeta. **Al pasar a `/datos`, los `negocio_id` de `data/espacios.json` deben ser CLEE**; los
-  de ejemplo (`ej-...`) cuentan como lugares libres. el enlace «Acerca del directorio» ya está
+  el WhatsApp para la tarjeta. Cada espacio de `data/espacios.json` lleva `negocio_id` (para el
+  ejemplo) y `clee` (para `/datos`); hoy los CLEE son ficticios (`EJ...`). **Al contratar un anunciante real se
+  pone su CLEE**; un espacio sin `clee` cuenta como libre con `/datos`. el enlace «Acerca del directorio» ya está
   en los pies de todas las páginas, incluidos SDDA, citas y diagnóstico exprés (2-dic-2026). Antes de cada fecha del
   temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
