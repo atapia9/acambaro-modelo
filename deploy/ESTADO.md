@@ -130,8 +130,11 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
 - **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`); tu revisión
   de la rama; instalar en la VM con `deploy/directorio/INSTALAR.md`. **El aviso nuevo y la primera publicación de
   fichas (paso 9) deben salir el mismo día**: si se fusiona `PROD` con `main` antes, el aviso describiría fichas
-  que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la
-  portada (`espacios.js`) siguen leyendo `data/directorio.json` de ejemplo; el enlace «Acerca del directorio» ya está
+  que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la portada
+  (`espacios.js`) ya leen `/datos` (2-dic-2026, con `Util.traerDirectorio`, compartida con `directorio.js`): con
+  datos del DENUE solo se destaca una ficha confirmada por su dueño y sin posible cierre, y `directorio.json` lleva
+  el WhatsApp para la tarjeta. **Al pasar a `/datos`, los `negocio_id` de `data/espacios.json` deben ser CLEE**; los
+  de ejemplo (`ej-...`) cuentan como lugares libres. el enlace «Acerca del directorio» ya está
   en los pies de todas las páginas, incluidos SDDA, citas y diagnóstico exprés (2-dic-2026). Antes de cada fecha del
   temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene

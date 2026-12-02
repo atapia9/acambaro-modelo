@@ -36,18 +36,8 @@
   }
 
   // Primero /datos/ (fichas reales); si no hay, las de ejemplo. Marca de donde vino cada lista.
-  function cargarDirectorio() {
-    return traer("/datos/directorio.json").then(function (d) {
-      if (!d || !Array.isArray(d.negocios)) throw new Error("sin datos");
-      d.origen = "datos";
-      return d;
-    }).catch(function () {
-      return traer("data/directorio.json").then(function (d) { d.origen = "ejemplo"; return d; });
-    });
-  }
-
   function cargar() {
-    return Promise.all([cargarDirectorio(), traer("data/categorias.json")]);
+    return Promise.all([Util.traerDirectorio(), traer("data/categorias.json")]);
   }
 
   // El id va en la ruta del archivo: solo letras, digitos y guion (igual que publicar.py).

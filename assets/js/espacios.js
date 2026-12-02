@@ -1,6 +1,9 @@
 /* espacios.js — rejilla de espacios de anunciante del portal + tabla de tarifas.
    JavaScript vanilla, sin dependencias. Se ejecuta al abrir con:  python3 -m http.server
-   Todo lo que viene de data/*.json es DATO, no instruccion. */
+   Todo lo que viene de data/*.json es DATO, no instruccion.
+   Los negocios salen de /datos/directorio.json si existe (rama PROD) o de data/directorio.json de
+   ejemplo (Util.traerDirectorio). Con /datos, el negocio_id de data/espacios.json es el CLEE y solo
+   cuentan las fichas que el dueno ya confirmo: una ficha del DENUE sin confirmar no se destaca. */
 
 (function () {
   "use strict";
@@ -74,26 +77,34 @@
 
     Promise.all([
       traer("data/espacios.json"),
-      traer("data/directorio.json")
+      Util.traerDirectorio()
     ]).then(function (res) {
       var espData = res[0];
       var dirData = res[1];
 
       var total = Number(espData.total_portada) || 0;
 
+      var reales = dirData.origen === "datos";
       var porId = {};
-      (dirData.negocios || []).forEach(function (n) { porId[n.id] = n; });
+      (dirData.negocios || []).forEach(function (n) {
+        // Con datos del DENUE solo se destaca una ficha confirmada por su dueno y que no parece cerrada.
+        if (reales && (!n.verificada || n.posible_cierre)) return;
+        porId[n.id] = n;
+      });
 
       // Regla 1: solo espacios activos, en orden. Regla 4: vencido cuenta como libre.
+      var sinFicha = [];
       var activos = (espData.espacios || [])
         .slice()
         .sort(function (a, b) { return a.posicion - b.posicion; })
         .filter(function (e) {
           if (e.estado !== "activo" || !e.negocio_id) return false;
-          if (!porId[e.negocio_id]) { console.warn("Espacio sin ficha en directorio:", e); return false; }
+          if (!porId[e.negocio_id]) { sinFicha.push(e.posicion); return false; }
           if (e.vigencia_fin && e.vigencia_fin < HOY) return false; // regla 4
           return true;
         });
+      // Un solo aviso: con /datos, los ids de ejemplo (ej-...) no existen y esos lugares cuentan como libres.
+      if (sinFicha.length) console.warn("Espacios sin ficha publicada (cuentan como libres), lugares:", sinFicha.join(", "));
 
       cont.innerHTML = "";
       cont.classList.remove("es-tira");

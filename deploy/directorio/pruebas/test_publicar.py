@@ -178,6 +178,16 @@ class Publicacion(unittest.TestCase):
         self.assertEqual(f["enmascarado"], [])
         self.assertNotIn(publicar.TEXTO_ENMASCARADO, f["avisos"])
 
+    def test_resumen_lleva_whatsapp_y_verificacion_para_los_destacados(self):
+        self.sql("UPDATE fichas SET whatsapp = '524170000001', estado_verificacion = 'verificado_por_acambaro' "
+                 "WHERE clee = 'EJ0000000000000001'")
+        self.generar()
+        por_id = {n["id"]: n for n in self.resumen()["negocios"]}
+        self.assertEqual(por_id["EJ0000000000000001"]["whatsapp"], "524170000001")
+        self.assertTrue(por_id["EJ0000000000000001"]["verificada"])
+        self.assertIsNone(por_id["EJ0000000000000003"]["whatsapp"])
+        self.assertFalse(por_id["EJ0000000000000003"]["verificada"])
+
     # --- Baja, cierre, fuente -------------------------------------------------------------------
 
     def test_baja_no_se_publica(self):

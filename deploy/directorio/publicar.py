@@ -191,6 +191,8 @@ def resumen_publico(p):
         "id": p["id"], "nombre": p["nombre"], "categoria": p["categoria"], "giro": p["giro"],
         "colonia": p["direccion"]["colonia"], "fecha_alta": p["fecha_alta"],
         "verificada": p["verificacion"] != "sin_verificar", "posible_cierre": p["posible_cierre"],
+        # Lo usan los destacados de la portada (espacios.js). Solo lo da el dueno; la ficha ya lo publica.
+        "whatsapp": p["whatsapp"],
     }
 
 

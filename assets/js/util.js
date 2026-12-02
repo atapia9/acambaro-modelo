@@ -19,6 +19,18 @@
     return fetch(ruta, { cache: "no-store" }).then(function (r) { return r.json(); });
   }
 
+  // Directorio: primero /datos/directorio.json (lo genera la VM desde el DENUE, rama PROD); si no
+  // existe, el de ejemplo de data/. "origen" dice cual se uso: "datos" o "ejemplo".
+  function traerDirectorio() {
+    return traer("/datos/directorio.json").then(function (d) {
+      if (!d || !Array.isArray(d.negocios)) throw new Error("sin datos");
+      d.origen = "datos";
+      return d;
+    }).catch(function () {
+      return traer("data/directorio.json").then(function (d) { d.origen = "ejemplo"; return d; });
+    });
+  }
+
   // Enlace de WhatsApp identico en la banda de destacados, los espacios de
   // categoria y la ficha de negocio; solo cambia la clase que trae el estilo.
   function botonWhatsApp(numero, clase) {
@@ -57,5 +69,6 @@
     });
   }
 
-  window.Util = { el: el, traer: traer, botonWhatsApp: botonWhatsApp, enviarFormulario: enviarFormulario };
+  window.Util = { el: el, traer: traer, traerDirectorio: traerDirectorio, botonWhatsApp: botonWhatsApp,
+                  enviarFormulario: enviarFormulario };
 })();
