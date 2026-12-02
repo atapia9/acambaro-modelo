@@ -72,8 +72,16 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   ficha; la decisión de WordPress queda en «Historial»), nota al inicio de `A-WORDPRESS.md` y sección «4 bis» en
   `docs/aviso-de-privacidad-revision.md` con los cambios al tratamiento y los puntos abiertos 11 a 14 para la revisión
   legal. `aviso-de-privacidad.html` no se tocó (fase 8). El esquema suma la columna `giro`.
-- **Qué falta:** fases 2 a 8 del §j del plan; la siguiente es la 2 (esquema, `.env` de ejemplo, datos ficticios y
-  tabla SCIAN → categoría). Quedan como propuestas, sin respuesta
+- **Fase 2 hecha (2-dic-2026):** `deploy/directorio/esquema.sql` (tablas `fichas`, `solicitudes`, `sync_log`,
+  `revisiones`, `scian_categoria`, con restricciones que rechazan estados, SCIAN, JSON, token y WhatsApp inválidos),
+  `deploy/directorio/denue.env.ejemplo`, `deploy/directorio/ejemplo-denue.json` (7 registros ficticios que cubren los
+  casos de las fases 3 y 4, más 2 inválidos) y `data/scian-categorias.json` (propuesta, 23 reglas; los códigos están POR
+  VERIFICAR). `.gitignore` ignora ahora `*.env` (salvo `*.env.ejemplo`), `*.sqlite`, `*.db` y `denue-extraccion*.json`.
+  Probado en local con Python 3.8 y SQLite 3.31: el esquema se aplica, carga los 7 registros, asigna categoría por el
+  prefijo más largo y rechaza los 10 casos inválidos probados.
+- **Qué falta:** fases 3 a 8 del §j del plan; la siguiente es la 3 (`denue_sync.py` y sus pruebas).
+- **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
+  datos personales. Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
 - **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
   de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes, versiones en la VM y

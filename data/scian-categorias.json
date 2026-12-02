@@ -1,0 +1,30 @@
+{
+  "_comentario": "PROPUESTA para que Armando la corrija. Sugiere la categoria del sitio (id de data/categorias.json) a partir de la clase SCIAN que trae cada negocio del DENUE. Gana el prefijo MAS LARGO que coincida. Un negocio sin coincidencia queda sin categoria: aparece en el buscador y en su ficha, pero no en la rejilla de categorias. La categoria sugerida se puede cambiar a mano en cada ficha. Los codigos son de memoria y estan POR VERIFICAR contra el catalogo SCIAN de INEGI, y tambien que version usa el DENUE vigente (2018 o 2023). Los marcados con \"verificar\": true son los menos seguros. Plan: docs/plan-denue-prod.md, seccion c.",
+  "fuente": "INEGI, Sistema de Clasificacion Industrial de America del Norte (SCIAN Mexico). Version POR VERIFICAR.",
+  "reglas": [
+    { "prefijo": "3118",   "categoria": "comida-y-abarrotes",        "nota": "Panaderia y tortillas" },
+    { "prefijo": "4611",   "categoria": "comida-y-abarrotes",        "nota": "Abarrotes, carnes, frutas y verduras, lacteos, dulces" },
+    { "prefijo": "4612",   "categoria": "comida-y-abarrotes",        "nota": "Bebidas, hielo y tabaco" },
+    { "prefijo": "461213", "categoria": "para-la-casa-y-servicios",  "nota": "Bebidas no alcoholicas y hielo: incluye agua purificada", "verificar": true },
+    { "prefijo": "312112", "categoria": "para-la-casa-y-servicios",  "nota": "Purificacion y embotellado de agua", "verificar": true },
+    { "prefijo": "7225",   "categoria": "donde-comer",               "nota": "Restaurantes, taquerias, loncherias, fondas" },
+    { "prefijo": "8111",   "categoria": "talleres-y-refacciones",    "nota": "Reparacion y mantenimiento de automoviles" },
+    { "prefijo": "4682",   "categoria": "talleres-y-refacciones",    "nota": "Partes, refacciones y llantas" },
+    { "prefijo": "8121",   "categoria": "esteticas-y-barberias",     "nota": "Salones y clinicas de belleza, peluquerias" },
+    { "prefijo": "4671",   "categoria": "ferreterias-y-material",    "nota": "Ferreterias, tlapalerias, pintura, vidrios" },
+    { "prefijo": "2382",   "categoria": "para-la-casa-y-servicios",  "nota": "Instalaciones electricas y de plomeria" },
+    { "prefijo": "5617",   "categoria": "para-la-casa-y-servicios",  "nota": "Servicios de limpieza" },
+    { "prefijo": "4641",   "categoria": "salud-y-farmacias",         "nota": "Farmacias y articulos para la salud" },
+    { "prefijo": "6211",   "categoria": "salud-y-farmacias",         "nota": "Consultorios medicos" },
+    { "prefijo": "6212",   "categoria": "salud-y-farmacias",         "nota": "Consultorios dentales" },
+    { "prefijo": "6215",   "categoria": "salud-y-farmacias",         "nota": "Laboratorios medicos y de diagnostico" },
+    { "prefijo": "54194",  "categoria": "mascotas-y-veterinarias",   "nota": "Servicios veterinarios", "verificar": true },
+    { "prefijo": "4632",   "categoria": "ropa-y-calzado",            "nota": "Ropa, bisuteria y accesorios de vestir" },
+    { "prefijo": "4633",   "categoria": "ropa-y-calzado",            "nota": "Calzado" },
+    { "prefijo": "81143",  "categoria": "ropa-y-calzado",            "nota": "Reparacion de calzado", "verificar": true },
+    { "prefijo": "53228",  "categoria": "fiestas-y-eventos",         "nota": "Alquiler de mesas, sillas, vajilla y similares", "verificar": true },
+    { "prefijo": "531114", "categoria": "fiestas-y-eventos",         "nota": "Alquiler de salones para fiestas", "verificar": true },
+    { "prefijo": "722320", "categoria": "fiestas-y-eventos",         "nota": "Banquetes", "verificar": true }
+  ],
+  "sin_categoria_conocidas": "Faltan, entre otros: reparacion de bicicletas, arreglos de costura, venta de mascotas, gas L.P., pasteleria por encargo. No supe sus codigos con seguridad; agregalos al verificar el catalogo."
+}
