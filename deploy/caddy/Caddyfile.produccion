@@ -16,6 +16,23 @@ www.acambaro.com.mx {
 	redir https://acambaro.com.mx{uri} 301
 }
 
+# Atajo de SDDA para tarjetas, QR y anuncios (modelo B, deploy/SUBDOMINIO-SDDA.md).
+# Desde el corte ya es 301 a la URL canonica, acambaro.com.mx/sdda/ (DECISION-P1).
+# Cache-Control acota a un dia lo que el navegador guarda el 301: si algun dia se
+# elige el subdominio como URL principal (y /sdda/ redirige al subdominio), nadie
+# queda atrapado en un bucle por una redireccion vieja guardada en su navegador.
+sdda.acambaro.com.mx {
+	header Strict-Transport-Security "max-age=31536000"
+	header Cache-Control "max-age=86400"
+	header -Server
+	route {
+		# Quien ya escribe /sdda/... no debe acabar en /sdda/sdda/...
+		@yaSdda path /sdda /sdda/*
+		redir @yaSdda https://acambaro.com.mx{uri} 301
+		redir https://acambaro.com.mx/sdda{uri} 301
+	}
+}
+
 # El piloto sigue disponible para pruebas (sin indexar; el sitio real SI se indexa).
 piloto.acambaro.com.mx {
 	import sitio
