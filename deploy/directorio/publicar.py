@@ -49,6 +49,14 @@ EN_PALABRAS = {
     "tipo_unidad": "tipo de establecimiento", "denue_id": "identificador del DENUE",
 }
 
+COLUMNAS_LEIDAS = (
+    "clee", "origen", "nombre_comercial", "razon_social", "actividad", "estrato", "tipo_vialidad", "calle",
+    "num_exterior", "num_interior", "colonia", "cp", "localidad", "telefono", "correo", "web", "edicion_denue",
+    "fecha_extraccion", "estado_denue", "ausencias", "categoria", "giro", "descripcion", "horario", "whatsapp",
+    "persona_fisica_probable", "campos_aprobados", "estado_verificacion", "campos_modificados",
+    "baja_solicitada", "creada",
+)
+
 TEXTO_FUENTE = ("Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), "
                 "edición %s.")
 TEXTO_ENMASCARADO = "Algunos datos están enmascarados hasta que el titular del negocio apruebe su publicación."
@@ -204,14 +212,18 @@ def _nombre_seguro(clee):
 def generar(con, destino=None):
     """Regenera la carpeta publica. Devuelve cuantas fichas publico."""
     destino = destino or os.environ.get("DIRECTORIO_PUBLICO", "/var/lib/directorio-publico")
-    os.makedirs(destino, mode=0o755, exist_ok=True)
-    os.chmod(destino, 0o755)
+    if not os.path.isdir(destino):
+        # En la VM la crea la instalacion (dueno formularios, grupo caddy); aqui solo para pruebas.
+        os.makedirs(destino)
+        os.chmod(destino, 0o755)
     with open(os.path.join(destino, ".candado"), "w") as candado:
         fcntl.flock(candado, fcntl.LOCK_EX)
         # Lectura consistente: todo sale de la misma foto de la base.
         con.execute("BEGIN")
         try:
-            fichas = con.execute("SELECT * FROM fichas ORDER BY clee").fetchall()
+            # Solo las columnas que usan las reglas: sin denue_crudo, representante ni token (y menos memoria:
+            # el receptor la llama tras cada baja y tiene MemoryMax=64M).
+            fichas = con.execute("SELECT %s FROM fichas ORDER BY clee" % ", ".join(COLUMNAS_LEIDAS)).fetchall()
             fila = con.execute("SELECT fin, edicion_denue FROM sync_log WHERE estado = 'ok' "
                                "ORDER BY id DESC LIMIT 1").fetchone()
         finally:

@@ -479,3 +479,14 @@ con `python3 -m http.server` y el navegador integrado.
 enlace `actual`: Caddy debe servir `/datos/*` desde `/var/lib/directorio-publico/actual` (fase 5). En la primera
 sincronización todas las fichas del DENUE reciben la misma `fecha_alta`, así que la sección «Últimos negocios agregados»
 de la portada debe usar otra regla para ellas (por ejemplo, solo fichas verificadas o reclamadas); se resuelve en la fase 6.
+
+**Notas de la fase 5 (2-dic-2026).**
+- El receptor deja `DynamicUser=yes` y pasa a un usuario de sistema fijo, `formularios`. Con un usuario temporal, la
+  sincronización no podía escribir la misma base y Caddy no podía leer los JSON (quedan bajo `/var/lib/private`, 0700).
+  Resuelve el POR VERIFICAR 9 por diseño, pero la **migración de los datos actuales** del receptor
+  (`/var/lib/private/formularios` → `/var/lib/formularios`) hay que comprobarla en la VM; va en `INSTALAR.md` (fase 7).
+- Los correos de aviso de `/api/ficha` llevan el CLEE, el nombre público de la ficha, el tipo y los **nombres** de los
+  campos; los datos de quien pide van enmascarados. Para llamarle hay que consultar la base en la VM (tabla
+  `solicitudes`). Es más incómodo que los avisos del diagnóstico, que sí llevan los datos completos.
+- Contraseña: 5 fallos por ficha en 24 h; después la baja queda pendiente aunque la contraseña sea correcta.
+- `caddy validate` no se pudo correr en local (no hay Caddy): POR VERIFICAR en la VM.

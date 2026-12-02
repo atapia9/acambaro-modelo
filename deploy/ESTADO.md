@@ -93,7 +93,17 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   Acambaro.com.mx. Oculta bajas y fichas con 2 ausencias seguidas del DENUE. Escribe cada versión aparte y cambia el
   enlace `actual` de golpe. La sincronización lo llama al terminar; si falla, la base queda sincronizada y avisa.
   49 pruebas en total (22 nuevas), entre ellas una que recorre todos los JSON buscando datos sensibles completos.
-- **Qué falta:** fases 5 a 8 del §j del plan; la siguiente es la 5 (receptor: «¿Es tu negocio?», `/api/ficha`, Caddy).
+- **Fase 5 hecha (2-dic-2026):** el receptor (`deploy/formularios/formularios.py`) suma `POST /api/ficha` con las
+  mismas protecciones (Origin, JSON exacto, campo trampa, 5 envíos por IP cada 10 min y tope diario compartido):
+  aprobar, reclamar y corregir quedan pendientes; la baja oculta la ficha y regenera los JSON al momento, salvo que la
+  ficha tenga contraseña y no coincida (5 fallos por ficha al día). La contraseña nunca se guarda. Los avisos por
+  correo no llevan datos completos. Las solicitudes se borran a los 12 meses. La ruta solo existe si `DIRECTORIO_DB`
+  está definida. `formularios.service` pasa de `DynamicUser` a un usuario fijo `formularios` (migración POR VERIFICAR
+  en la VM). `sitio.caddy` suma `/api/ficha` y sirve `/datos/*` desde `/var/lib/directorio-publico/actual`
+  (`caddy validate` POR VERIFICAR). 67 pruebas en total (18 nuevas del receptor, incluida una de que el diagnóstico
+  sigue funcionando).
+- **Qué falta:** fases 6 a 8 del §j del plan; la siguiente es la 6 (sitio: ficha, «¿Es tu negocio?», «Ubicación
+  (Próximamente)», «Acerca del directorio»).
 - **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
   datos personales. Quedan como propuestas, sin respuesta
   explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
