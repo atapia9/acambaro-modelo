@@ -59,9 +59,13 @@ Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`. **No se fusiona con `main`, n
 hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`, pero su `workflow_dispatch` (y
 `scripts/deploy-piloto.sh`) publicarían esta rama en el piloto si se lanzan desde ella.
 
-- **Qué hay:** el plan, `docs/plan-denue-prod.md` (fase 0). Sin código.
-- **Qué falta:** la aprobación del plan y las decisiones D1 a D4 de su §0 (publicar fichas del DENUE sin autorización,
-  quién es dueño de la ficha, teléfono del DENUE, qué cuenta como «campaña»). Después, las fases 1 a 8 de su §j.
+- **Qué hay:** el plan, `docs/plan-denue-prod.md` (fase 0, revisión 1). Sin código. La revisión 1 (indicación de
+  Armando) muestra el nombre comercial completo y enmascara los datos sensibles (teléfono, correo, web, calle y número,
+  razón social) dejando sus tres primeros caracteres, hasta que el titular apruebe su publicación o los corrija. El
+  enmascarado se hace en la VM al generar los JSON públicos; la base guarda los datos completos.
+- **Qué falta:** la aprobación del plan y las decisiones de su §0: D1 (publicar fichas del DENUE sin autorización), D2
+  (dueño de la ficha), D4 (qué cuenta como «campaña»), D5 (nombre comercial que es el nombre de una persona) y D6
+  (coordenadas y razón social de persona física). D3 quedó resuelta por el enmascarado. Después, las fases 1 a 8 de su §j.
 - **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
   de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes, versiones en la VM y
   revisión legal. Lista completa al final del plan.

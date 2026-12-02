@@ -1,7 +1,12 @@
 # Plan: el DENUE como semilla del directorio (rama `PROD`)
 
 **Fecha:** 2 de diciembre de 2026.
-**Estado: PROPUESTA, en espera de aprobación de Armando.** No se ha escrito código. Nada de esto toca `main` ni la VM.
+**Estado: PROPUESTA, revisión 1, en espera de aprobación de Armando.** No se ha escrito código. Nada de esto toca `main` ni la VM.
+**Revisión 1 (2-dic-2026), por indicación de Armando:** el sitio muestra el nombre comercial completo y **enmascara**
+todo dato que pueda poner en riesgo la privacidad o que requiera la aprobación del titular, dejando visibles solo los
+primeros tres caracteres, hasta que el titular apruebe su publicación (formulario de aprobación) o lo actualice o
+corrija. Se mantienen la cita de la fuente, la fecha de actualización del origen y la de la sincronización con el sitio.
+Cambian §0, §c, §e, §f, §g, §h, §i, §j y la lista de POR VERIFICAR.
 **Rama:** `PROD`, creada desde `6f55bfa` («Estado: correccion del modo oscuro en los formularios»).
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
@@ -20,8 +25,17 @@ queden enterrados en las secciones:
 |---|---|---|---|
 | D1 | Publicar fichas del DENUE **sin autorización** del negocio (estado `sin_verificar`) | Aviso de privacidad, «De dónde vienen los datos»: *«Nada de esto se publica sin la autorización de su representante»*. `decision-dueno-de-la-ficha.md` §6: el teléfono *«no se copia del DENUE»* | Publicar, pero solo con lo que el INEGI ya hace público y con las reglas de §f. **No antes** de cambiar el aviso (§i) y de que la revisión legal lo vea |
 | D2 | Quién es dueño de la ficha publicada | `decision-dueno-de-la-ficha.md` §2: WordPress | La base de la VM (ver §a) |
-| D3 | Teléfono del DENUE en fichas `sin_verificar` | El mismo §6 | Mostrarlo solo si el negocio **no** parece persona física (§f) |
+| D3 | Teléfono del DENUE en fichas `sin_verificar` | El mismo §6 | **Resuelta por Armando (rev. 1):** se enmascara como los demás datos sensibles hasta que el titular lo apruebe (§f) |
 | D4 | «Nunca usar teléfonos ni correos del DENUE para campañas» | Aviso, «Para qué se usan»: *«Invitar a los negocios del DENUE a aparecer en el directorio»* | Definir «campaña» como envío masivo o automatizado. La invitación uno a uno, hecha por una persona, ¿sigue permitida? Necesito tu respuesta |
+| D5 | Nombre comercial completo cuando el DENUE trae como «nombre» el de una persona (el dueño) | Regla de la versión anterior de este plan: mostrar «<actividad> en <colonia>» | Mostrar el nombre completo, como pediste, **salvo** en ese caso: ahí es un nombre de persona, no de comercio. Propongo enmascararlo con la misma regla de tres caracteres. Confírmalo |
+| D6 | Coordenadas y razón social de persona física: la regla de tres caracteres no las protege | — | Coordenadas: no se publican hasta la aprobación (tres caracteres de una coordenada ubican el municipio, pero el resto se deduce del domicilio). Razón social de persona física: oculta del todo, la regla anterior era más estricta (§f) |
+
+**Cómo interpreto «se aplica a las bases de datos que servirán a esta rama».** La base de la VM guarda los datos
+**completos**: hacen falta para comparar con cada edición del DENUE y para comprobar la identidad de quien reclama la
+ficha (por ejemplo, llamando al teléfono registrado). El enmascarado se aplica **a todo lo que sale de la VM**: los JSON
+públicos, cualquier respuesta del receptor y los correos de aviso. Así, el dato completo no llega nunca al navegador, ni
+siquiera escondido. Si lo que querías es que la base también guarde solo el dato enmascarado, dímelo: se puede, pero
+perdemos la comparación con el DENUE y la verificación por teléfono.
 
 Y un aviso operativo: `.github/workflows/deploy-piloto.yml` se dispara **solo** con `push` a `main` (comprobado), pero
 también tiene `workflow_dispatch`, y desde la pestaña Actions se puede lanzar sobre cualquier rama. Si alguien lo lanza
@@ -117,7 +131,8 @@ Separa las columnas en tres grupos. La sincronización **solo escribe** el grupo
 | `ausencias` | INTEGER DEFAULT 0 | 1 | Extracciones seguidas sin aparecer |
 | `categoria` | TEXT | 2 agregado | `id` de `data/categorias.json`, sugerido desde el SCIAN (tabla `scian_categoria`) y editable |
 | `descripcion`, `horario`, `whatsapp` | TEXT | 2 | Solo los da el dueño o SDDA |
-| `correo_confirmado` | INTEGER 0/1 | 2 | El correo solo se publica con 1 (§f) |
+| `campos_aprobados` | TEXT (JSON, lista) | 2 | Campos sensibles que el titular aprobó publicar completos (§f). Vacío = todo enmascarado. Sustituye al `correo_confirmado` de la versión anterior |
+| `aprobacion_fecha`, `aprobacion_solicitud` | TEXT / INTEGER → solicitudes | 2 | Cuándo y con qué solicitud se aprobó; constancia para el titular |
 | `persona_fisica_probable` | INTEGER 0/1 | 2 | Calculado al sincronizar; SDDA lo puede corregir |
 | `estado_verificacion` | TEXT CHECK in (`sin_verificar`,`verificado_por_acambaro`,`reclamado_por_dueno`) | 3 control | |
 | `campos_modificados` | TEXT (JSON, lista) | 3 | Columnas del grupo 1 que SDDA o el dueño cambiaron. Alimenta la leyenda de §g |
@@ -137,7 +152,7 @@ Las diferencias que la sincronización encontró en campos editados, para que un
 
 ### `solicitudes`
 
-`id`, `clee` → fichas, `tipo` (`reclamar`, `corregir`, `baja`), `nombre`, `cargo`, `telefono`, `correo`,
+`id`, `clee` → fichas, `tipo` (`aprobar`, `reclamar`, `corregir`, `baja`), `nombre`, `cargo`, `telefono`, `correo`,
 `detalle` (JSON: campos y valores propuestos, mensaje), `autoriza` (0/1), `estado` (`pendiente`, `aplicada`,
 `rechazada`), `recibida`, `resuelta`, `nota_interna`. Se borran a los 12 meses, como los demás formularios
 (`RETENCION_DIAS`). La baja se aplica al recibirla (§h); las otras, al revisarlas.
@@ -146,6 +161,11 @@ Las diferencias que la sincronización encontró en campos editados, para que un
 
 `id`, `inicio`, `fin`, `edicion_denue`, `esperado` (Cuantificar), `recibido`, `altas`, `actualizadas`, `a_revision`,
 `posibles_cierres`, `omitidas_por_baja`, `estado` (`ok`, `detenido`, `error`, `simulacro`), `mensaje`. **Nunca** la URL.
+El `fin` de la última corrida `ok` es la «última sincronización con este sitio» que muestra cada ficha (§g).
+
+**Aprobación y sincronización.** Si el DENUE cambia un campo que el titular aprobó (y que nadie editó), el valor nuevo
+**no** hereda la aprobación: va a `revisiones` y en el sitio sigue el valor aprobado hasta que SDDA decida. Un dato que
+el titular no vio no se publica completo.
 
 ### `scian_categoria`
 
@@ -228,7 +248,9 @@ corren; **POR VERIFICAR** en la VM, y si no funciona, un usuario de sistema fijo
   `/var/www/piloto`: `scripts/deploy-piloto.sh` borra en el servidor todo archivo que no venga en el paquete, así que un
   JSON generado ahí desaparecería en el siguiente despliegue.
 - **Qué:** `datos/directorio.json` (resumen ligero para portada, categorías y buscador: `id`, nombre visible, categoría,
-  giro, colonia, `fecha_alta`) y `datos/fichas/<clee>.json` (la ficha completa ya filtrada por §f). Con miles de fichas
+  giro, colonia, `fecha_alta`) y `datos/fichas/<clee>.json` (la ficha ya filtrada y **enmascarada** por §f: los campos
+  sin aprobar llegan como texto ya enmascarado, con una marca `"enmascarado": [...]` que dice cuáles son). El buscador
+  solo busca en lo visible (nombre, giro, categoría, colonia); nunca en un dato enmascarado. Con miles de fichas
   (**POR VERIFICAR** cuántas tiene Acámbaro en el DENUE), cargar todo en cada página sería pesado en celular.
 - **Cuándo se regeneran:** al terminar una sincronización, al aplicar una baja, al aprobar una corrección. Se escriben en
   una carpeta temporal y se cambian de golpe con `rename`, así nunca se sirve un archivo a medias.
@@ -243,19 +265,49 @@ corren; **POR VERIFICAR** en la VM, y si no funciona, un usuario de sistema fijo
 
 ## f) Reglas de publicación
 
-Las aplica **un solo lugar** (`publicar.py`), al generar los JSON. Lo que no pasa las reglas nunca sale de la VM.
+Las aplica **un solo lugar** (`publicar.py`), al generar los JSON. El enmascarado se hace **en la VM, antes de escribir
+el JSON**: nunca en el navegador, porque un dato escondido con JavaScript sigue llegando completo a quien abra el código
+de la página. Lo que no pasa las reglas nunca sale de la VM.
+
+### Regla de enmascarado (rev. 1)
+
+- Se dejan visibles los **primeros tres caracteres** del valor tal como está guardado (contando letras, no bytes; los
+  espacios no cuentan) y el resto se sustituye por una marca de **largo fijo**, `•••••`. El largo fijo es a propósito: si
+  la marca tuviera tantos puntos como letras, revelaría el largo del dato.
+- Si el valor tiene tres caracteres o menos (por ejemplo, el número exterior «12»), se enmascara completo.
+- Junto al dato se muestra: «Dato pendiente de aprobación del titular. ¿Es tu negocio? Apruébalo o corrígelo.» con
+  enlace al formulario de §h.
+- Un campo deja de enmascararse cuando entra en `campos_aprobados`: porque el titular aprobó publicarlo, o porque lo
+  actualizó o corrigió él mismo (el valor que da el titular cuenta como aprobado). En ambos casos, después de que SDDA
+  compruebe su identidad (§h).
+
+Ejemplos (inventados): teléfono `417•••••`; correo `ven•••••`; calle `Hid•••••`; número exterior `•••••`.
+
+### Qué se muestra completo, qué se enmascara
+
+| Dato | Sin aprobación del titular | Con aprobación |
+|---|---|---|
+| Nombre comercial | **Completo** (rev. 1) — salvo D5: si es el nombre de una persona, enmascarado | Completo |
+| Actividad, giro, categoría, estrato | Completos (describen el negocio, no a una persona) | Completos |
+| Colonia, localidad, CP | Completos: hacen falta para buscar y distinguir negocios con el mismo nombre. **Decídelo tú**: si los quieres enmascarados también, el buscador pierde el filtro por colonia | Completos |
+| Calle y número (exterior e interior) | Enmascarados | Completos |
+| Teléfono | Enmascarado | Completo, con la etiqueta «Teléfono confirmado por el negocio» |
+| Correo | Enmascarado | Completo |
+| Sitio web | Enmascarado | Completo |
+| WhatsApp, descripción, horario | No existen hasta que el titular los da; al darlos quedan aprobados | Completos |
+| Razón social, persona moral (régimen societario: `S.A.`, `S. de R.L.`, `S.C.`, `A.C.`, `S.A.P.I.`, `S.P.R.`, `S.A.S.`…) | Enmascarada | Completa |
+| Razón social, persona física probable | **Oculta del todo** (ni tres caracteres): son nombre y apellidos de una persona (D6) | Solo si el titular lo pide expresamente |
+| Coordenadas y enlace a mapas | **No se publican** (D6) | Se publican; sin mapa incrustado, la CSP no lo permite |
+
+### Otras reglas (sin cambio)
 
 | Dato | Regla |
 |---|---|
 | Ficha con `baja_solicitada = 1` | No se publica |
 | Ficha en `posible_cierre` | Se publica con la nota «Puede haber cerrado: no apareció en la última actualización del DENUE». Tras 2 ausencias seguidas se oculta (propuesta, decídelo tú) |
-| Razón social | Solo si parece persona moral: coincide con un régimen societario (`S.A.`, `S. de R.L.`, `S.C.`, `A.C.`, `S.A.P.I.`, `S.P.R.`, `S.A.S.`… con y sin puntos y en cualquier orden de `de C.V.`). En cualquier otro caso se oculta. La lista de regímenes la reviso contigo |
-| `persona_fisica_probable` | 1 si la razón social está vacía o no coincide con un régimen. SDDA lo puede corregir |
-| Nombre visible | El nombre comercial. Si es igual a la razón social de una persona física (en el DENUE pasa: el «nombre» es el del dueño), se muestra «<actividad> en <colonia>» hasta que el dueño reclame la ficha |
-| Teléfono del DENUE | Decisión D3. Propuesta: se publica si **no** es persona física probable, o si el dueño lo confirma. Con la etiqueta «Teléfono registrado en el DENUE» |
-| Correo | **Solo** con `correo_confirmado = 1` |
-| WhatsApp | Solo si el dueño lo da. Nunca se deduce del teléfono del DENUE |
-| Coordenadas | Se publican (lo hace el INEGI). Sin mapa externo: la CSP no lo permite; enlace a mapas al hacer clic, como ya se hace con otros enlaces externos (**POR VERIFICAR** el patrón actual) |
+| `persona_fisica_probable` | 1 si la razón social está vacía o no coincide con un régimen. SDDA lo puede corregir. La lista de regímenes la reviso contigo |
+| WhatsApp | Nunca se deduce del teléfono del DENUE |
+| Correos de aviso al equipo | Llevan el CLEE y el nombre comercial, no los datos completos: para verlos se consulta la base en la VM |
 | Uso para campañas | Teléfono y correo del DENUE **nunca** se exportan para envíos. La exportación privada a `acambaro-db` los excluye. Decisión D4 para la invitación uno a uno |
 | Buscadores | Propuesta: `sitemap.xml` incluye solo fichas verificadas o reclamadas, para no publicar miles de páginas delgadas |
 
@@ -267,6 +319,15 @@ Las aplica **un solo lugar** (`publicar.py`), al generar los JSON. Lo que no pas
 
 > Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición `<edicion_denue>`.
 
+Debajo, siempre, las fechas (rev. 1):
+
+> Datos del DENUE extraídos el `<fecha_extraccion>`. Última sincronización con este sitio: `<fin de la última corrida ok de sync_log>`.
+
+Si el DENUE informa por registro una fecha de alta o de actualización del establecimiento (**POR VERIFICAR**), se agrega
+«Fecha de actualización en el DENUE: `<fecha>`». Si la ficha tiene datos enmascarados:
+
+> Algunos datos están enmascarados hasta que el titular del negocio apruebe su publicación.
+
 Si `campos_modificados` no está vacío, debajo:
 
 > Acambaro.com.mx actualizó: `<lista en palabras>` (por ejemplo «teléfono, horario, domicilio»).
@@ -275,7 +336,9 @@ Las altas propias (sin DENUE) no llevan la leyenda del INEGI.
 
 **Página nueva `acerca-del-directorio.html`**, enlazada desde el pie de todas las páginas y desde cada ficha:
 
-- De dónde vienen los datos (DENUE, edición, fecha de extracción) y cada cuánto se actualizan.
+- De dónde vienen los datos (DENUE, edición, fecha de extracción, fecha de la última sincronización) y cada cuánto se
+  actualizan.
+- Por qué hay datos enmascarados y cómo el titular aprueba su publicación.
 - Que **no es un producto oficial del INEGI ni está avalado por el INEGI**.
 - Qué cambia Acambaro.com.mx (y que esos cambios son responsabilidad de Acambaro.com.mx, no del INEGI).
 - Cómo reclamar, corregir o dar de baja una ficha.
@@ -288,14 +351,17 @@ consulta). Los textos de arriba son los que tú indicaste.
 
 ## h) Botón «¿Es tu negocio?» en `negocio.html`
 
-**Front:** un botón bajo la ficha abre una sección en la misma página (sin ventanas emergentes) con tres opciones:
-**Reclamar**, **Corregir**, **Pedir baja**. Script propio `assets/js/es-tu-negocio.js`, con el mismo patrón que
+**Front:** un botón bajo la ficha abre una sección en la misma página (sin ventanas emergentes) con cuatro opciones:
+**Aprobar la publicación de mis datos** (rev. 1), **Reclamar**, **Corregir**, **Pedir baja**. El formulario **no
+muestra** los datos completos para que el titular los apruebe (eso los revelaría a cualquiera): muestra la versión
+enmascarada y el titular escribe o confirma el valor que quiere publicar. Script propio `assets/js/es-tu-negocio.js`, con el mismo patrón que
 `levantamiento.js`: `fetch` al mismo dominio, campo trampa `sitio_web`, mensajes de éxito y error.
 
 | Opción | Pide | Qué pasa al recibirla |
 |---|---|---|
+| Aprobar publicación | Nombre, cargo, teléfono de contacto, una casilla por dato enmascarado («publicar mi teléfono», «publicar mi correo»…) y la casilla «Soy el titular o tengo su autorización y apruebo publicar estos datos» | `pendiente`. **No se desenmascara al recibirla**: si bastara con enviar el formulario, cualquiera podría revelar los datos de otro negocio. SDDA comprueba la identidad (llamando al teléfono registrado en el DENUE, que solo ve SDDA), agrega los campos a `campos_aprobados`, anota la fecha y regenera. Si el titular cambia un valor, cuenta como corrección |
 | Reclamar | Nombre, cargo, teléfono, correo (opcional), casilla «Soy el dueño o tengo su autorización» | Queda `pendiente`. SDDA comprueba la identidad (p. ej. llamando al teléfono de la ficha), pasa la ficha a `reclamado_por_dueno` y emite el token (§9 de la decisión) |
-| Corregir | Lo mismo + los campos a cambiar | `pendiente`. Al aprobarla se escriben los campos, se agregan a `campos_modificados` y se regenera |
+| Corregir | Lo mismo + los campos a cambiar | `pendiente`. Al aprobarla se escriben los campos, se agregan a `campos_modificados` **y a `campos_aprobados`** (el titular los dio) y se regenera |
 | Pedir baja | Nombre, teléfono, motivo (opcional) | **Se oculta de inmediato**: `baja_solicitada = 1`, se regeneran los JSON y se avisa. Si la ficha tiene token, la baja lo pide |
 
 **Receptor:** nueva ruta `POST /api/ficha` en `formularios.py` con las mismas protecciones: `Origin`, JSON exacto, campos
@@ -317,15 +383,19 @@ Sustituir en `aviso-de-privacidad.html`:
 > Las fichas del directorio parten del Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI, que es
 > público y publica el nombre, la actividad, el domicilio, la ubicación y, cuando el negocio los registró, el teléfono, el
 > correo y el sitio web. Acambaro.com.mx copia esos datos dos veces al año y publica una ficha por negocio **aunque su
-> dueño no la haya pedido**, con las reglas de la sección siguiente. El dueño puede reclamarla, corregirla o pedir que se
-> retire en cualquier momento con el botón «¿Es tu negocio?» de la ficha. Los datos que da el dueño o su representante
+> dueño no la haya pedido**, con los datos de contacto y el domicilio enmascarados, según la sección siguiente. El dueño
+> puede aprobar la publicación de sus datos, reclamar la ficha, corregirla o pedir que se retire en cualquier momento con
+> el botón «¿Es tu negocio?» de la ficha. Los datos que da el dueño o su representante
 > se agregan a la ficha solo con su autorización.
 
-**«Qué se publica y qué no»** (agregar al inicio):
+**«Qué se publica y qué no»** (agregar al inicio; rev. 1):
 
-> De las fichas que vienen del DENUE no se publican la razón social cuando parece el nombre de una persona, ni el correo
-> electrónico salvo que el dueño lo confirme. El teléfono [según D3]. Cada ficha indica que su fuente es el DENUE y qué
-> datos cambió Acambaro.com.mx.
+> De las fichas que vienen del DENUE se publican completos el nombre comercial, la actividad y la colonia. El teléfono,
+> el correo, el sitio web, la calle y el número, y la razón social se muestran enmascarados (solo sus primeros tres
+> caracteres) hasta que el titular del negocio apruebe su publicación o los corrija. La ubicación en el mapa no se
+> publica hasta entonces. Si la razón social parece el nombre de una persona, no se publica. Cada ficha indica que su
+> fuente es el DENUE, la edición, la fecha en que se tomaron los datos y la de la última actualización en este sitio, y
+> qué datos cambió Acambaro.com.mx.
 
 **«Para qué se usan»** (sustituir la viñeta de invitación, según D4):
 
@@ -358,7 +428,7 @@ Cada fase termina con `deploy/ESTADO.md` actualizado (sección «Rama PROD») y 
 | 1 | Decisión revisada y propuesta del aviso | `docs/decision-dueno-de-la-ficha.md`, `A-WORDPRESS.md` (nota), `docs/aviso-de-privacidad-revision.md` |
 | 2 | Esquema, configuración y datos de ejemplo | `.gitignore`, `deploy/directorio/esquema.sql`, `deploy/directorio/denue.env.ejemplo`, `deploy/directorio/ejemplo-denue.json` (registros inventados, `"ficticio": true`, teléfonos en ceros), `data/scian-categorias.json` |
 | 3 | Sincronización | `deploy/directorio/denue_sync.py`, `deploy/directorio/pruebas/` (`unittest` con un servidor falso de la API: conteo que no cuadra, campo faltante, baja respetada, campo editado → revisión, ausente → posible cierre, el token no aparece en ningún registro) |
-| 4 | Reglas de publicación y JSON públicos | `deploy/directorio/publicar.py`, pruebas (persona física, correo sin confirmar, baja) |
+| 4 | Reglas de publicación, enmascarado y JSON públicos | `deploy/directorio/publicar.py`, pruebas: persona física, baja, valores de 3 caracteres o menos, acentos, largo fijo de la marca, y una prueba que recorre **todos** los JSON generados y falla si aparece completo cualquier valor sensible no aprobado de la base |
 | 5 | Receptor: «¿Es tu negocio?» | `deploy/formularios/formularios.py`, `deploy/formularios/formularios.service` (`ReadWritePaths`), `deploy/caddy/sitio.caddy` (`/api/ficha`, `/datos/*`) |
 | 6 | Sitio | `negocio.html` (fuente, leyenda, botón), `assets/js/es-tu-negocio.js`, `assets/js/directorio.js` (lee `/datos/` con respaldo), `acerca-del-directorio.html`, pie de las páginas, `assets/css/estilo.css` (`?v=16` en las 11 páginas), `sitemap.xml`, `llms.txt` |
 | 7 | Servicio y guía de instalación | `deploy/directorio/denue-sync.service`, `deploy/directorio/denue-sync.timer`, `deploy/directorio/INSTALAR.md` |
@@ -382,4 +452,6 @@ con `python3 -m http.server` y el navegador integrado.
 8. Texto vigente de los Términos de Libre Uso del INEGI.
 9. En la VM: versiones de Python y SQLite, espacio en disco, y si dos unidades con `DynamicUser` y el mismo `User=` comparten
    la base.
-10. Revisión legal del aviso (§i) y de publicar sin consentimiento (D1).
+10. Revisión legal del aviso (§i) y de publicar sin consentimiento (D1), aunque sea con datos enmascarados: el nombre
+    comercial, la actividad y la colonia se siguen publicando sin autorización.
+11. Si el DENUE trae por registro una fecha de alta o de actualización del establecimiento, para mostrarla en la ficha (§g).
