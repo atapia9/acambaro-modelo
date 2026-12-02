@@ -13,3 +13,19 @@ piloto.acambaro.com.mx {
 	# Sitio de pruebas: que los buscadores no lo indexen.
 	header X-Robots-Tag "noindex, nofollow"
 }
+
+# Atajo de SDDA para tarjetas, QR y anuncios (modelo B, deploy/SUBDOMINIO-SDDA.md).
+# No sirve contenido: solo redirige, conservando la ruta y la consulta (?utm_...).
+# Antes del corte va al piloto porque acambaro.com.mx/sdda/ todavia es WordPress (404).
+# 302 y no 301: el destino cambia el dia del corte y un 301 se queda guardado en los
+# navegadores. Requiere el registro A "sdda" -> 35.209.123.194 en el DNS.
+sdda.acambaro.com.mx {
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+	route {
+		# Quien ya escribe /sdda/... no debe acabar en /sdda/sdda/...
+		@yaSdda path /sdda /sdda/*
+		redir @yaSdda https://piloto.acambaro.com.mx{uri} 302
+		redir https://piloto.acambaro.com.mx/sdda{uri} 302
+	}
+}
