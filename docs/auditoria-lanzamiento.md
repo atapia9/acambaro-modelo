@@ -2,7 +2,7 @@
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
 
-Fuente: «Auditoría de Lanzamiento acambaro.com.mx» (2-dic-2026). Rama de trabajo: `auditoria-lanzamiento` (desde `main`).
+Fuente: «Auditoría de Lanzamiento acambaro.com.mx» (2-dic-2026). Rama de trabajo: `auditoria-lanzamiento`, fusionada a `main` y publicada en el piloto el 2-dic-2026.
 Comprobación automática: `scripts/qa-lanzamiento.sh [url]`.
 
 ## Hallazgos que no coinciden con lo comprobado el 2-dic-2026
@@ -24,7 +24,7 @@ Comprobación automática: `scripts/qa-lanzamiento.sh [url]`.
 
 ## Calendario
 
-Estado: ✅ hecho en la rama (sin publicar) · ⬜ pendiente. «Tú»: requiere a Armando o una persona.
+Estado: ✅ hecho y publicado en el piloto · ⬜ pendiente. «Tú»: requiere a Armando o una persona.
 
 ### Fase 1 · 3–9 dic · Desbloqueo, limpieza y cumplimiento
 
@@ -36,14 +36,14 @@ Estado: ✅ hecho en la rama (sin publicar) · ⬜ pendiente. «Tú»: requiere 
 | ✅ | Deslinde del Gobierno Municipal y enlaces legales en los pies | Claude |
 | ⬜ | Revisión legal del aviso (puntos de `docs/aviso-de-privacidad-revision.md`; transferencias, art. 35) | Tú |
 | ⬜ | Decidir D1, D2 y D5 | Tú |
-| ⬜ | Publicar la rama en el piloto (fusionar a `main`) | Tú autorizas |
+| ✅ | Publicado en el piloto (fusionado a `main`) | Claude, autorizado |
 
 ### Fase 2 · 10–16 dic · Redirecciones, encabezados y correo
 
 | Estado | Tarea | Quién |
 | :-: | :--- | :--- |
 | ✅ | Páginas `/contacto/`, `/preguntas-frecuentes/` (sin píxeles) y `404.html`; 301 de `/about/` a `/sdda/` | Claude |
-| ⬜ | Instalar el nuevo `sitio.caddy` en la VM y correr `caddy validate` (sin validar todavía) | Tú / Claude |
+| ✅ | `sitio.caddy` validado e instalado en la VM; `/about/` responde 301 a `/sdda/`. Respaldo: `/etc/caddy/sitio.caddy.antes-auditoria.bak` | Claude, autorizado |
 | ✅ | Encabezados de seguridad (ya activos en la VM) | — |
 | ⬜ | Redirecciones 301 de las 9 entradas, incluida la del emoji (depende de D3) | Claude |
 | ⬜ | Proton: confirmar que existen `contacto@`, `privacidad@` e `informacion@`; **después**, desactivar el catch-all | Tú |
