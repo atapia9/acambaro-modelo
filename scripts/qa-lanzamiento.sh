@@ -36,6 +36,7 @@ for p in $paginas; do
   grep -qiE 'selector de bloques|99\.99|Blog de WordPress' <<<"$html" && falla "$p tiene restos del mural de pixeles"
   grep -q 'No pertenece ni representa al Gobierno Municipal' <<<"$html" || falla "$p sin deslinde municipal"
   grep -q 'aviso-de-privacidad\|aviso-privacidad' <<<"$html" || falla "$p sin enlace al aviso"
+  grep -qE '(informacion|contacto)@acambaro\.com\.mx' <<<"$html" && falla "$p muestra un correo que no existe"
 done
 datos="$(curl -s -m 20 "$BASE/data/directorio.json")"
 grep -qE '"ficticio": *true|"ej-' <<<"$datos" && falla "data/directorio.json publica fichas ficticias" || ok "sin fichas ficticias publicadas"
@@ -48,7 +49,8 @@ echo "== Bateria 4: URLs del WordPress actual"
 # Inventario tomado de https://acambaro.com.mx/sitemap.xml el 2-dic-2026.
 while read -r ruta; do
   read -r c saltos final < <(curl -s -o /dev/null -m 30 -L -w '%{http_code} %{num_redirects} %{url_effective}\n' "$BASE$ruta")
-  if [ "$c" = 200 ] && [ "$saltos" -le 1 ]; then ok "$ruta -> $final ($saltos salto)"; else falla "$ruta -> $c con $saltos saltos ($final)"; fi
+  if [[ "$ruta" == /20* ]]; then printf 'INFO   %s -> %s (entrada de blog, no se migra)\n' "$ruta" "$c"
+  elif [ "$c" = 200 ] && [ "$saltos" -le 1 ]; then ok "$ruta -> $final ($saltos salto)"; else falla "$ruta -> $c con $saltos saltos ($final)"; fi
 done <<'URLS'
 /about/
 /preguntas-frecuentes/

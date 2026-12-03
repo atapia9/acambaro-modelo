@@ -10,7 +10,7 @@ ORG = {
     "@type": "Organization", "@id": BASE + "/#organizacion",
     "name": "Acambaro.com.mx", "alternateName": ["acambaro.com.mx", "Directorio de Acámbaro"],
     "url": BASE + "/", "logo": BASE + "/assets/img/apple-touch-icon.png",
-    "email": "informacion@acambaro.com.mx",
+    "email": "ceo@acambaro.com.mx",
     "address": {"@type": "PostalAddress", "addressLocality": "Acámbaro", "addressRegion": "Guanajuato", "addressCountry": "MX"},
     "areaServed": {"@type": "City", "name": "Acámbaro, Guanajuato"},
     "sameAs": ["https://www.youtube.com/@AcambaroComMX", "https://www.facebook.com/acambaroguanajuatomexico/", "https://www.linkedin.com/company/acambaro-com-mx/", "https://www.instagram.com/acambarocommx/"],

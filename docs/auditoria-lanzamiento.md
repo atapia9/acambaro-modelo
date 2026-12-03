@@ -18,7 +18,7 @@ Comprobación automática: `scripts/qa-lanzamiento.sh [url]`.
 
 - **D1. Razón social.** ¿Existe la S.A.S.? Se usó la persona física, como en los avisos publicados. Si es la S.A.S., cambiar aviso, pie de todas las páginas y aviso del Diagnóstico exprés, con su domicilio.
 - **D2. Domicilio.** Se usó el domicilio fiscal ya publicado en el aviso del Diagnóstico exprés (Ocoyoacac). Confirmar.
-- **D3. Entradas del blog.** Hoy van a WordPress.com. Para cumplir «los enlaces seguirán llevando al contenido correcto» con 301 propios hay que migrarlas (textos e imágenes) a un archivo en el sitio.
+- **D3. Entradas del blog: resuelta (2-dic). No se migran.** Mientras exista la regla de transición de `sitio.caddy`, sus enlaces siguen yendo a WordPress.com; si se quita la regla o se cierra ese sitio, darán 404.
 - **D4. Precios** de `data/tarifas.json`: siguen marcados «precio de prueba». Confirmar o dejar «por definir».
 - **D5. Rama `PROD` (DENUE).** Publica fichas sin autorización previa. La auditoría pide autorización documentada por negocio (§5 y batería 2). Resolver con la revisión legal antes de fusionar; esta rama toca los mismos archivos, así que habrá conflictos al unirlas.
 
@@ -45,8 +45,9 @@ Estado: ✅ hecho y publicado en el piloto · ⬜ pendiente. «Tú»: requiere a
 | ✅ | Páginas `/contacto/`, `/preguntas-frecuentes/` (sin píxeles) y `404.html`; 301 de `/about/` a `/sdda/` | Claude |
 | ✅ | `sitio.caddy` validado e instalado en la VM; `/about/` responde 301 a `/sdda/`. Respaldo: `/etc/caddy/sitio.caddy.antes-auditoria.bak` | Claude, autorizado |
 | ✅ | Encabezados de seguridad (ya activos en la VM) | — |
-| ⬜ | Redirecciones 301 de las 9 entradas, incluida la del emoji (depende de D3) | Claude |
-| ⬜ | Proton: confirmar que existen `contacto@`, `privacidad@` e `informacion@`; **después**, desactivar el catch-all | Tú |
+| — | Redirecciones 301 propias de las 9 entradas: descartadas (D3) | — |
+| ⬜ | Correo: solo existen `ceo@`, `privacidad@` y `armando.tapia@`; `contacto@` e `informacion@` no se crearán y el sitio usa `ceo@` como correo general. Corregir también `/preguntas-frecuentes/` en WordPress, que aún muestra `contacto@` | Claude (sitio) / Tú |
+| ⬜ | Proton: desactivar el catch-all | Tú |
 | ⬜ | DNS: quitar `include:spf.bluetie.com` del SPF (confirmar antes que nada envía por BlueTie); agregar `rua=` al DMARC | Tú |
 | ⬜ | Enviar el aviso a la UAIP (borrador abajo) | Tú |
 | ⬜ | Prueba real de extremo a extremo de diagnóstico y alta, con llegada del correo | Tú / Claude |
@@ -68,7 +69,7 @@ Estado: ✅ hecho y publicado en el piloto · ⬜ pendiente. «Tú»: requiere a
 | :-: | :--- | :--- |
 | ⬜ | 28–29 dic: respaldo completo de WordPress.com (XML, medios, URLs) y TTL a 300 s sin tocar MX, SPF, DKIM, DMARC | Tú |
 | ⬜ | Configurar GA4 (antes del 31-dic) | Tú |
-| ⬜ | **30 dic, Go / No-Go:** QA sin fallas, cero ficticios, aviso revisado y formularios probados, 301 sobre todo el inventario, sin catch-all | Tú |
+| ⬜ | **30 dic, Go / No-Go:** QA sin fallas, cero ficticios, aviso revisado y formularios probados, 301 sobre las páginas del inventario (las entradas no se migran), sin catch-all | Tú |
 
 ### Fase 5 · 31 dic – 15 ene · Corte y seguimiento
 
