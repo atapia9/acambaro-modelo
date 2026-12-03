@@ -34,6 +34,15 @@
 	}
 	encode zstd gzip
 
+	# Pagina propia para lo que no existe (cuando se quite el reenvio a WordPress del paso 5).
+	handle_errors {
+		@noEsta expression {err.status_code} == 404
+		handle @noEsta {
+			rewrite * /404.html
+			file_server
+		}
+	}
+
 	header {
 		# HTTPS obligatorio por 1 año. Sin includeSubDomains: no forzar otros
 		# subdominios de acambaro.com.mx (correo, etc.) que no controla esta VM.
@@ -84,6 +93,8 @@
 		redir /aviso-de-privacidad/ /aviso-de-privacidad.html 301
 		redir /diagnostico          /sdda/diagnostico.html 301
 		redir /diagnostico/         /sdda/diagnostico.html 301
+		redir /about                /sdda/ 301
+		redir /about/               /sdda/ 301
 
 		# 5) Mientras dure la transicion, lo que no exista aqui sigue viviendo en WordPress.com
 		#    (entradas del blog, /contacto/, /feed/, imagenes de /wp-content/). Cuando ya no haga

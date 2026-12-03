@@ -26,6 +26,9 @@ Detalle, criterios y fecha de revision (22 de octubre de 2026) en **`DECISION-P1
 junto con el plan de diseno.
 
 > ## Aviso
+> Desde la auditoria del 2-dic-2026 `data/directorio.json` solo admite negocios reales y autorizados.
+> El conjunto ficticio vive en `docs/ejemplo/` (no se publica). Plan y pendientes: `docs/auditoria-lanzamiento.md`.
+>
 > **Los negocios con `"ficticio": true` son ficticios.** No corresponden a ningun
 > negocio real de Acámbaro; se muestran con la etiqueta **"Negocio de ejemplo"** y
 > sus telefonos son ceros. Un negocio con `"ficticio": false` es real y se publica

@@ -530,7 +530,7 @@ section { padding-block: 1.75rem; }
   color: var(--gris-fuerte);
   font-family: var(--fuente-numero);
 }
-.dir-vacio { color: var(--gris-fuerte); padding: 1rem 0; }
+.dir-vacio { color: var(--gris-fuerte); padding: 1rem 0; grid-column: 1 / -1; }
 
 /* ----- 10. Portal: llamada a anunciar ----- */
 .llamada-anunciar {

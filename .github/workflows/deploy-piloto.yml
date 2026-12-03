@@ -50,7 +50,7 @@ jobs:
 
       - name: Verificar
         run: |
-          for p in / /sdda/ /citas/ /diagnostico-expres/ /diagnostico-expres/aviso-privacidad.html /assets/css/estilo.css /assets/js/analitica.js /robots.txt /sitemap.xml /llms.txt /assets/img/og-acambaro.png; do
+          for p in / /sdda/ /contacto/ /preguntas-frecuentes/ /citas/ /diagnostico-expres/ /diagnostico-expres/aviso-privacidad.html /assets/css/estilo.css /assets/js/analitica.js /robots.txt /sitemap.xml /llms.txt /assets/img/og-acambaro.png; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://piloto.acambaro.com.mx$p")
             echo "$p -> $code"; [ "$code" = 200 ]
           done

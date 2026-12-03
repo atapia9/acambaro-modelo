@@ -19,4 +19,6 @@ Datos clave:
 
 ## Opcional
 
+- [Contacto](https://acambaro.com.mx/contacto/): WhatsApp y correo.
+- [Preguntas frecuentes](https://acambaro.com.mx/preguntas-frecuentes/)
 - [Aviso de privacidad](https://acambaro.com.mx/aviso-de-privacidad.html)

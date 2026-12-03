@@ -46,7 +46,7 @@
     art.appendChild(nombre);
 
     art.appendChild(el("p", "espacio__giro", negocio.giro || ""));
-    art.appendChild(el("span", "espacio__pos", "Lugar " + esp.posicion));
+    art.appendChild(el("span", "espacio__pos", "Espacio de anunciante · lugar " + esp.posicion));
 
     if (negocio.whatsapp) {
       var wa = botonWhatsApp(negocio.whatsapp, "espacio__wa");

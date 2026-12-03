@@ -66,7 +66,11 @@
 
     var visibles = categoriasVisibles(categorias, conteo);
     if (!visibles.length) {
-      cont.appendChild(el("p", "dir-vacio", "Todavia no hay categorias con negocios."));
+      var vacio = el("p", "dir-vacio", "Estamos sumando los primeros negocios de Acámbaro. ");
+      var alta = el("a", null, "Registra el tuyo sin costo.");
+      alta.href = "anunciar.html#levantamiento";
+      vacio.appendChild(alta);
+      cont.appendChild(vacio);
       return;
     }
 
@@ -116,7 +120,11 @@
 
         salida.innerHTML = "";
         if (!hits.length) {
-          salida.appendChild(el("p", "dir-vacio", "Sin resultados para “" + input.value.trim() + "”."));
+          var nada = el("p", "dir-vacio", "Sin resultados para “" + input.value.trim() + "”. ¿Falta un negocio? ");
+          var registrar = el("a", null, "Regístralo sin costo.");
+          registrar.href = "anunciar.html#levantamiento";
+          nada.appendChild(registrar);
+          salida.appendChild(nada);
         } else {
           hits.forEach(function (n) {
             var a = el("a", "buscador-hit", n.nombre);
@@ -200,6 +208,7 @@
   /* ---------- Destacados de una categoria (nivel 2 de inventario) ---------- */
   function tarjetaEspacioCat(negocio, lugar) {
     var art = el("article", "espacio");
+    art.appendChild(el("span", "espacio__pos", "Espacio de anunciante"));
     art.setAttribute("data-espacio", "cat-" + lugar);
     art.setAttribute("data-negocio", negocio.id);
     if (negocio.ficticio) art.appendChild(el("span", "etq-ejemplo", "Negocio de ejemplo"));
