@@ -30,6 +30,15 @@ El resto del texto se edita directamente en el HTML. `data/` se publica: no pone
    el paso «Verificar» del workflow y `scripts/qa-lanzamiento.sh`.
 4. En `assets/js/analitica.js`, reconocer los dominios de sus enlaces.
 
+## Opinat: borrador sin publicar
+
+`sdda/aliados/opinat.html` y `data/opinat.json` existen solo en la rama local `sdda-aliados-opinat`.
+**No subir la rama ni fusionarla sin acuerdo firmado:** el repositorio es público, y `scripts/deploy-piloto.sh`
+publica por patrón todo `sdda/aliados/*.html` y `data/*.json`. Los pendientes se llevan fuera del repositorio.
+
+Al firmar: `estado` a `vigente` en ambos JSON; definir la relación (afiliado o embajador) y los precios SDDA;
+quitar `noindex` y la franja de borrador; agregar a sitemap, `llms.txt`, workflow y `qa-lanzamiento.sh`.
+
 ## Pendiente de verificar
 
 - [ ] Precios SDDA de los tres paquetes: sin definir; la página dice «se lo decimos antes de empezar». Al fijarlos,

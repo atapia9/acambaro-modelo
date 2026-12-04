@@ -1,0 +1,176 @@
+{
+  "actualizado": "2026-12-04",
+  "estado": "borrador",
+  "relacion": "[POR DEFINIR: afiliado o embajador]",
+  "enlace_sitio": "https://www.opinat.com",
+  "soluciones": [
+    {
+      "id": "cx",
+      "nombre": "Experiencia del cliente",
+      "que_es": "Para negocios que venden al público",
+      "funciones": [
+        "Encuesta corta al cliente justo después de la compra, la consulta o el servicio",
+        "Aviso inmediato al encargado cuando un cliente se va molesto",
+        "Responsable asignado para devolverle la llamada",
+        "Tablero por sucursal, por día y por tipo de servicio",
+        "Lectura automática de los comentarios por tema"
+      ],
+      "ejemplo": "Ejemplo: una clínica con tres consultorios ve que en uno se quejan de la espera. Ajusta las citas de ese consultorio y en dos meses lo vuelve a medir."
+    },
+    {
+      "id": "b2b",
+      "nombre": "Clientes empresa",
+      "que_es": "Para quien vende a otras empresas",
+      "funciones": [
+        "Mide la satisfacción de cada cuenta importante",
+        "Señala cuentas en riesgo antes de que cancelen",
+        "Encuestas por correo o llamada a la persona que decide",
+        "Reportes para la junta de dirección",
+        "Conexión con su sistema de clientes (CRM) por API"
+      ],
+      "ejemplo": "Ejemplo: un distribuidor de insumos agrícolas pregunta cada trimestre a sus 40 clientes principales. Uno contesta con un 4 y lo visitan esa misma semana."
+    },
+    {
+      "id": "ex",
+      "nombre": "Experiencia del personal",
+      "que_es": "Para medir el ambiente de trabajo",
+      "funciones": [
+        "Encuestas anónimas al equipo",
+        "La misma pregunta del 0 al 10, aplicada a su empleo",
+        "Resultados por área o por sucursal",
+        "Detecta temas que hacen que la gente se vaya",
+        "Se compara con lo que dicen los clientes"
+      ],
+      "ejemplo": "Ejemplo: una agencia de autos ve que en el taller hay mucha rotación. La encuesta muestra que el problema son los horarios, no el sueldo."
+    },
+    {
+      "id": "servicios",
+      "nombre": "Consultoría y capacitación",
+      "que_es": "Servicios profesionales de Opinat",
+      "funciones": [
+        "Diseño del programa de medición junto con su equipo",
+        "Capacitación en NPS y experiencia del cliente",
+        "Comparación contra otras empresas del sector",
+        "Según Opinat, más de 300 proyectos de consultoría",
+        "Lo cotiza Opinat aparte"
+      ],
+      "ejemplo": "Ejemplo: una cadena regional quiere medir igual en todas sus tiendas. Opinat diseña el método y SDDA lo acompaña en el día a día."
+    }
+  ],
+  "precio_texto": "Precio: lo cotiza Opinat después de una demostración. No tiene plan gratuito publicado.",
+  "canales": [
+    "Correo",
+    "SMS o WhatsApp",
+    "Llamada telefónica",
+    "Código QR",
+    "Enlace en su página web",
+    "Tableta en el local"
+  ],
+  "paquetes": [
+    {
+      "nombre": "Voz del cliente",
+      "para": "Para quien quiere empezar a medir en una o varias sucursales.",
+      "incluye": [
+        "Plática para ver si le conviene Opinat o un formulario sencillo",
+        "Le acompañamos a la demostración con Opinat y revisamos juntos la propuesta",
+        "Redactamos la encuesta en palabras de sus clientes",
+        "Ubicación del QR en mostrador, ticket o sala de espera",
+        "Definimos quién recibe cada aviso de cliente molesto y en cuánto tiempo responde"
+      ],
+      "precio_sdda": "[POR DEFINIR]",
+      "vendor": "Opinat: según su cotización"
+    },
+    {
+      "nombre": "Lectura mensual",
+      "para": "Para quien ya mide y quiere convertir las respuestas en decisiones.",
+      "incluye": [
+        "Una reunión al mes para leer el tablero con usted",
+        "Los tres temas que más se repiten y qué hacer con cada uno",
+        "Seguimiento de los clientes molestos: ¿se les llamó?",
+        "Invitación a dejar reseña en Google a todos los clientes por igual",
+        "Revisión del avance a los 30 días"
+      ],
+      "precio_sdda": "[POR DEFINIR]",
+      "vendor": "Opinat: según su cotización"
+    }
+  ],
+  "conviene": [
+    [
+      "Saber si lo necesita",
+      "Pedir una demo y decidir solo frente a un vendedor.",
+      "Le decimos antes si un formulario sencillo le basta."
+    ],
+    [
+      "Revisar la cotización",
+      "Comparar sin saber qué partes necesita.",
+      "La revisamos con usted, punto por punto."
+    ],
+    [
+      "La encuesta",
+      "Preguntas genéricas que el cliente no entiende.",
+      "Preguntas en palabras de sus clientes, cortas."
+    ],
+    [
+      "Clientes molestos",
+      "Llega el aviso y nadie sabe quién responde.",
+      "Cada aviso tiene responsable y tiempo de respuesta."
+    ],
+    [
+      "Reseñas en Google",
+      "Pedirlas solo a los contentos (Google lo prohíbe).",
+      "Invitación a todos por igual, como marca Google."
+    ],
+    [
+      "Entender los números",
+      "Un tablero que nadie abre.",
+      "Una lectura mensual con las tres acciones que siguen."
+    ],
+    [
+      "Dudas después",
+      "Soporte de Opinat, con horario de España.",
+      "WhatsApp en español y revisión a los 30 días."
+    ]
+  ],
+  "faq": [
+    [
+      "¿Me cuesta más contratar Opinat por medio de SDDA?",
+      "No debería. La comisión, si la hay, la paga Opinat. Lo que sí cobra SDDA es su servicio de acompañamiento, y se lo decimos antes de empezar."
+    ],
+    [
+      "¿A quién le pago Opinat?",
+      "A Opinat, según su cotización y su contrato. SDDA no cobra la licencia de Opinat."
+    ],
+    [
+      "¿En qué moneda cobra Opinat?",
+      "Lo confirma Opinat en la cotización. Es una empresa con sede en España, así que puede cotizar en euros o en dólares. Pregúntelo antes de firmar."
+    ],
+    [
+      "¿Hay plan gratuito?",
+      "Opinat no publica uno. La demostración sí es gratuita. Si su negocio es pequeño, le ayudamos a medir con un formulario sencillo sin costo de licencia."
+    ],
+    [
+      "¿Cuánto tarda en funcionar?",
+      "Depende de cuántas sucursales y canales use. Opinat le da los tiempos en su propuesta."
+    ],
+    [
+      "¿Qué pasa si me arrepiento?",
+      "Lo marca el contrato que firme con Opinat. Revise plazo mínimo y cancelación antes de firmar; se lo revisamos con usted."
+    ],
+    [
+      "¿Ustedes ven los datos de mis clientes?",
+      "Solo lo que usted nos muestre en la reunión de lectura. La cuenta es suya y nunca le pedimos sus contraseñas."
+    ],
+    [
+      "¿Necesito aviso de privacidad?",
+      "Si manda encuestas por correo, WhatsApp o llamada, usa datos de sus clientes. Su aviso de privacidad debe mencionarlo. Le recomendamos revisarlo con su asesor legal; nosotros le decimos qué datos se usan."
+    ],
+    [
+      "¿Sirve si tengo varias sucursales?",
+      "Sí, es donde más conviene. Ve cada sucursal por separado y todas juntas."
+    ],
+    [
+      "Un empleado se fue, ¿cómo le quito el acceso?",
+      "Desde la administración de usuarios de Opinat. Si lo contrata con SDDA, le enseñamos a hacerlo o lo hacemos con usted presente."
+    ]
+  ]
+}

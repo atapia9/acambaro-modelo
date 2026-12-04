@@ -103,6 +103,9 @@ PAGINAS = {
         desc="Correo, contraseñas, archivos y conexión protegidos con Proton, instalados y explicados por SDDA en Acámbaro. Usted paga a Proton; nosotros se lo dejamos funcionando.",
         ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"), ("Proton", "/sdda/aliados/proton.html")),
             preguntas("proton.json")]),
+    # Borrador sin acuerdo firmado: fuera de buscadores, sin Open Graph ni datos estructurados.
+    "sdda/aliados/opinat.html": dict(ruta="/sdda/aliados/opinat.html", titulo=None, desc=None,
+        robots="noindex, nofollow", sin_og=True),
     "citas/index.html": dict(ruta="/citas/", titulo=None, desc=None,
         ld=[SDDA, migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Agendar una cita", "/citas/"))]),
 }

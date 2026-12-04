@@ -7,6 +7,14 @@
       "ruta": "/sdda/aliados/proton.html",
       "descripcion": "Correo, contraseñas, archivos y conexión protegidos con cifrado",
       "estado": "vigente"
+    },
+    {
+      "id": "opinat",
+      "nombre": "Opinat",
+      "ruta": "/sdda/aliados/opinat.html",
+      "descripcion": "Encuestas de satisfacción y avisos de clientes molestos para negocios con varias sucursales",
+      "estado": "borrador",
+      "relacion": "[POR DEFINIR: afiliado o embajador]"
     }
   ]
 }

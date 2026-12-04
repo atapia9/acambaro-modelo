@@ -129,6 +129,12 @@
         }
       };
     }
+    if (u.hostname === "opinat.com" || u.hostname === "www.opinat.com") {
+      return {
+        tipo: "aliado_clic", destino: "opinat/sitio",
+        extra: { accion: "sitio", aliado: "opinat", producto: "sitio" }
+      };
+    }
     var r = red(u.hostname);
     if (r) return { tipo: "red_social", destino: r };
     if (u.hostname !== host) return { tipo: "salida", destino: u.hostname };

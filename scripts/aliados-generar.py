@@ -1,4 +1,4 @@
-"""Escribe en las paginas de sdda/aliados/ las listas que salen de data/aliados.json y data/proton.json.
+"""Escribe en las paginas de sdda/aliados/ las listas que salen de data/aliados.json y data/<id>.json.
 
 El contenido queda en el HTML: se ve sin JavaScript, con mala senal y lo leen los buscadores.
 Solo reemplaza lo que hay entre <!-- ALIADOS: inicio X --> y <!-- ALIADOS: fin X -->.
@@ -90,10 +90,34 @@ def faq(d):
           <p>{e(r)}</p>
         </details>''' for q, r in d["faq"])
 
+def soluciones(d):
+    return "\n".join(f'''        <div class="producto" id="solucion-{e(p["id"])}">
+          <h3>{e(p["nombre"])}</h3>
+          <p class="servicio__meta">{e(p["que_es"])}</p>
+          {lista(p["funciones"])}
+          <p class="producto__ejemplo">{e(p["ejemplo"])}</p>
+          <p>{e(d["precio_texto"])}</p>
+        </div>''' for p in d["soluciones"])
+
+def canales(d):
+    return "        " + lista(d["canales"])
+
+def paquetes_opinat(d):
+    return "\n".join(f'''        <div class="servicio">
+          <h3>{e(p["nombre"])}</h3>
+          <p class="servicio__meta">{e(p["para"])}</p>
+          {lista(p["incluye"])}
+          <p><strong>Servicio SDDA:</strong> {precio(p["precio_sdda"])}</p>
+          <p>{e(p["vendor"])}</p>
+        </div>''' for p in d["paquetes"])
+
 PAGINAS = {
     "sdda/aliados/index.html": [("aliados", aliados, "aliados.json")],
     "sdda/aliados/proton.html": [(n, f, "proton.json") for n, f in (
         ("personales", personales), ("empresa", empresa), ("paquetes", paquetes),
+        ("conviene", conviene), ("faq", faq))],
+    "sdda/aliados/opinat.html": [(n, f, "opinat.json") for n, f in (
+        ("soluciones", soluciones), ("canales", canales), ("paquetes", paquetes_opinat),
         ("conviene", conviene), ("faq", faq))],
 }
 
