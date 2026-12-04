@@ -32,7 +32,8 @@ El resto del texto se edita directamente en el HTML. `data/` se publica: no pone
 
 ## Pendiente de verificar
 
-- [ ] Precios SDDA de los tres paquetes (`[POR DEFINIR]`). Al fijarlos, agregarlos como `Offer` en `scripts/seo-cabeceras.py`.
+- [ ] Precios SDDA de los tres paquetes: sin definir; la página dice «se lo decimos antes de empezar». Al fijarlos,
+      ponerlos en `precio_sdda` de `data/proton.json` y agregarlos como `Offer` en `scripts/seo-cabeceras.py`.
 - [ ] Precios personales y de empresa en proton.me. Pass Plus: la fuente trae US$1.99 y ≈US$2.99 al mes.
 - [ ] Que el descuento del 40 % del enlace de Drive siga vigente.
 - [ ] Unlimited no tiene enlace de afiliado propio: apunta al de Mail (`offer_id=7`).

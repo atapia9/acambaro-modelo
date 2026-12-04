@@ -39,8 +39,8 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
   `deploy/caddy/sitio.caddy`. La CSP permite solo el propio sitio, Open-Meteo (clima) y los dominios de GA4.
 
 - **Sección «Aliados» de SDDA** (3-dic-2026, publicada al fusionar su PR): `/sdda/aliados/` y
-  `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Los precios SDDA de los paquetes siguen `[POR DEFINIR]`:
-  fijarlos antes del corte. Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
+  `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Los precios SDDA de los paquetes siguen sin definir
+  (la página dice «se lo decimos antes de empezar»). Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
 
 ## Pendiente, en este orden
 

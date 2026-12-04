@@ -98,7 +98,7 @@ PAGINAS = {
         desc="Herramientas de otras empresas que SDDA recomienda, instala y le enseña a usar. Usted paga la licencia al fabricante; nosotros lo dejamos funcionando.",
         ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"))]),
     # Sin Product ni precios: los productos de Proton no son de SDDA. Los paquetes de SDDA se
-    # agregan como servicios cuando tengan precio (hoy [POR DEFINIR]).
+    # agregan como servicios cuando tengan precio (hoy sin definir).
     "sdda/aliados/proton.html": dict(ruta="/sdda/aliados/proton.html", titulo="Proton con SDDA | Correo y contraseñas seguros",
         desc="Correo, contraseñas, archivos y conexión protegidos con Proton, instalados y explicados por SDDA en Acámbaro. Usted paga a Proton; nosotros se lo dejamos funcionando.",
         ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"), ("Proton", "/sdda/aliados/proton.html")),
