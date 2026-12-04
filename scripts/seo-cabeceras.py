@@ -37,6 +37,11 @@ def oferta(nombre, precio, desc, extra=None):
                                    "valueAddedTaxIncluded": False, **(extra or {})}
     return o
 
+def preguntas(archivo):
+    faq = json.loads((RAIZ / "data" / archivo).read_text())["faq"]
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
+
 PAGINAS = {
     "index.html": dict(ruta="/", titulo="Directorio de negocios de Acámbaro, Guanajuato — acambaro.com.mx",
         desc="Encuentra negocios y servicios de Acámbaro, Guanajuato, por categoría. Anuncia tu negocio o pide un diagnóstico exprés gratuito de tu presencia en internet.",
@@ -89,6 +94,15 @@ PAGINAS = {
              "description": "Conversación de 30 minutos, por llamada o en persona, para entender el negocio y decir qué conviene revisar primero.",
              "areaServed": ORG["areaServed"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}},
             migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Diagnóstico Exprés", "/sdda/diagnostico.html"))]),
+    "sdda/aliados/index.html": dict(ruta="/sdda/aliados/", titulo="Aliados de SDDA | Herramientas que instalamos",
+        desc="Herramientas de otras empresas que SDDA recomienda, instala y le enseña a usar. Usted paga la licencia al fabricante; nosotros lo dejamos funcionando.",
+        ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"))]),
+    # Sin Product ni precios: los productos de Proton no son de SDDA. Los paquetes de SDDA se
+    # agregan como servicios cuando tengan precio (hoy sin definir).
+    "sdda/aliados/proton.html": dict(ruta="/sdda/aliados/proton.html", titulo="Proton con SDDA | Correo y contraseñas seguros",
+        desc="Correo, contraseñas, archivos y conexión protegidos con Proton, instalados y explicados por SDDA en Acámbaro. Usted paga a Proton; nosotros se lo dejamos funcionando.",
+        ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"), ("Proton", "/sdda/aliados/proton.html")),
+            preguntas("proton.json")]),
     "citas/index.html": dict(ruta="/citas/", titulo=None, desc=None,
         ld=[SDDA, migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Agendar una cita", "/citas/"))]),
 }
@@ -108,7 +122,7 @@ for rel, p in PAGINAS.items():
     m = re.search(r'<meta name="description" content="([^"]*)">', s)
     desc = m.group(1) if m else ""
     url = BASE + p["ruta"]
-    pre = "../" if "/" in rel else ""
+    pre = "../" * rel.count("/")
     out = [INI, f'  <link rel="canonical" href="{url}">']
     robots = p.get("robots")
     if robots and robots.startswith("noindex"):

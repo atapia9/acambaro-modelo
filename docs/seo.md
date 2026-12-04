@@ -11,13 +11,19 @@
 | Open Graph y tarjeta grande | `<head>` + `assets/img/og-acambaro.png` (1200×630) | Vista previa al compartir en Facebook, WhatsApp, LinkedIn y X |
 | Datos estructurados (JSON-LD de schema.org) | `<head>` | Organización, sitio web, SDDA como servicio profesional, catálogo de servicios con precios, migas de pan |
 | `robots.txt` | raíz | Permite todo menos `/api/`; permite de forma explícita a los rastreadores de buscadores e IA; apunta al sitemap |
-| `sitemap.xml` | raíz | Las 7 páginas indexables |
+| `sitemap.xml` | raíz | Las 12 páginas indexables |
 | `llms.txt` | raíz | Resumen del sitio para asistentes de IA (GEO): qué es, dónde, precios, enlaces |
 | `apple-touch-icon.png` y `theme-color` | `<head>` | Ícono al guardar en la pantalla de inicio del celular |
 
 Todo lo del `<head>` lo genera `scripts/seo-cabeceras.py` (entre `<!-- SEO: inicio -->` y `<!-- SEO: fin -->`).
 Para cambiar un título, una descripción o los datos estructurados, edita el script y corre
 `python3 scripts/seo-cabeceras.py .`; se puede correr varias veces.
+
+## Aliados (3-dic-2026)
+
+`/sdda/aliados/` y `/sdda/aliados/proton.html` llevan canónica, Open Graph (imagen general) y migas de pan; la de
+Proton además `FAQPage`, generado desde `data/proton.json`. Los productos de Proton **no** se marcan como `Product`
+(no son de SDDA) y los paquetes SDDA se agregan como servicios solo cuando tengan precio. Ver `docs/aliados.md`.
 
 ## Lo que está apagado a propósito
 

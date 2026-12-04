@@ -1,0 +1,159 @@
+{
+  "actualizado": "2026-12-03",
+  "tipo_cambio_referencia": 19,
+  "personales": [
+    {
+      "id": "mail",
+      "nombre": "Proton Mail",
+      "que_es": "Correo cifrado",
+      "enlace": "https://go.getproton.me/aff_c?offer_id=7&aff_id=17157&url_id=860",
+      "afiliado": true,
+      "funciones": [
+        "Sin anuncios en su bandeja",
+        "Correos con contraseña para clientes que no usan Proton",
+        "Alias para registrarse en páginas sin dar su correo real",
+        "Puede usar el nombre de su negocio como dirección (plan de pago)",
+        "Incluye calendario privado"
+      ],
+      "ejemplo": "Ejemplo: la contadora le pide su constancia fiscal. Se la manda con contraseña y con fecha de vencimiento.",
+      "gratis": "Gratis: 1 dirección de correo.",
+      "precio": "Mail Plus: US$4.99 al mes (aprox. $95 MXN) pagando mes a mes; menos si paga un año."
+    },
+    {
+      "id": "pass",
+      "nombre": "Proton Pass",
+      "que_es": "Gestor de contraseñas",
+      "enlace": "https://go.getproton.me/aff_c?offer_id=38&aff_id=17157",
+      "afiliado": true,
+      "funciones": [
+        "Guarda contraseñas, tarjetas y notas con candado",
+        "Las escribe por usted en páginas y apps",
+        "Códigos de verificación en dos pasos integrados",
+        "Comparte claves con su equipo sin mandarlas por WhatsApp",
+        "Avisa si una contraseña suya apareció en una filtración (plan de pago)"
+      ],
+      "ejemplo": "Ejemplo: su encargada necesita entrar al Facebook del negocio. Le comparte el acceso y se lo quita cuando ya no trabaje con usted.",
+      "gratis": "Gratis: contraseñas ilimitadas en dispositivos ilimitados.",
+      "precio": "Pass Plus: pocos dólares al mes; Proton anuncia alrededor de US$2 a US$3 según el periodo de pago. Confírmelo en su página."
+    },
+    {
+      "id": "drive",
+      "nombre": "Proton Drive",
+      "que_es": "Nube para archivos y fotos",
+      "enlace": "https://go.getproton.me/aff_c?offer_id=43&aff_id=17157&url_id=1219",
+      "afiliado": true,
+      "funciones": [
+        "Respaldo automático de las fotos del celular",
+        "Documentos y hojas de cálculo en línea, también cifrados",
+        "Comparte archivos con contraseña y fecha de vencimiento",
+        "Recupera versiones anteriores de un archivo",
+        "No se usan sus archivos para entrenar inteligencia artificial"
+      ],
+      "ejemplo": "Ejemplo: guarda ahí sus facturas, el acta constitutiva y las fotos de sus productos. Si pierde el celular, todo sigue en su cuenta.",
+      "gratis": "Gratis: hasta 5 GB.",
+      "precio": "Drive Plus: US$47.88 al año (aprox. $910 MXN). Según el programa de Proton, nuestro enlace incluye un descuento que verá antes de pagar."
+    },
+    {
+      "id": "vpn",
+      "nombre": "Proton VPN",
+      "que_es": "Conexión protegida",
+      "enlace": "https://go.getproton.me/aff_c?offer_id=26&aff_id=17157",
+      "afiliado": true,
+      "funciones": [
+        "Protege lo que envía en Wi‑Fi públicos",
+        "Oculta su dirección de internet a las páginas que visita",
+        "Bloquea anuncios y páginas peligrosas (plan de pago)",
+        "Hasta 10 equipos a la vez (plan de pago)",
+        "Política de no guardar registros revisada por auditores externos"
+      ],
+      "ejemplo": "Ejemplo: revisa el banco desde el Wi‑Fi del hotel cuando sale a comprar mercancía. La VPN protege esa conexión.",
+      "gratis": "Gratis: 1 equipo, sin límite de datos y sin anuncios.",
+      "precio": "VPN Plus: US$9.99 al mes (aprox. $190 MXN) pagando mes a mes; bastante menos pagando 1 o 2 años."
+    },
+    {
+      "id": "unlimited",
+      "nombre": "Proton Unlimited",
+      "que_es": "Todo en una sola cuenta",
+      "enlace": "https://go.getproton.me/aff_c?offer_id=7&aff_id=17157",
+      "afiliado": true,
+      "destacado": "El que más conviene si usa varios",
+      "funciones": [
+        "Las versiones de pago de Mail, Pass, Drive, VPN y Calendar",
+        "500 GB de espacio",
+        "Hasta 3 dominios propios",
+        "Un solo cobro, una sola contraseña que recordar",
+        "Para dos personas o una familia existen Duo y Family"
+      ],
+      "ejemplo": "Ejemplo: usted ya paga por separado correo, nube y antivirus. Con un solo plan cubre la mayor parte de eso.",
+      "gratis": "Recomendado si va a usar 2 o más productos.",
+      "precio": "Unlimited: US$12.99 al mes (aprox. $247 MXN) o US$9.99 al mes (aprox. $190 MXN) pagando un año."
+    }
+  ],
+  "empresa": [
+    { "plan": "Mail Essentials", "usd": "US$7.99", "mxn": "$152", "uso": "Correo con el nombre del negocio, calendario con página para agendar citas, nube de 15 GB y hasta 3 dominios." },
+    { "plan": "Business Suite", "usd": "US$14.99", "mxn": "$285", "uso": "Todo junto para el equipo: correo, calendario, nube de 1 TB, contraseñas compartidas, VPN y videollamadas." },
+    { "plan": "Pass Essentials", "usd": "US$4.99", "mxn": "$95", "uso": "Contraseñas del equipo bajo llave y avisos de filtraciones. Mínimo 3 personas." },
+    { "plan": "Drive Professional", "usd": "US$9.99", "mxn": "$190", "uso": "Nube de 1 TB para archivos, documentos y hojas de cálculo del equipo." },
+    { "plan": "VPN Essentials", "usd": "US$8.99", "mxn": "$171", "uso": "Conexión protegida para quien trabaja fuera o en Wi‑Fi públicos. Mínimo 2 personas." }
+  ],
+  "empresa_enlace": "https://proton.me/business/plans",
+  "paquetes": [
+    {
+      "nombre": "Arranque seguro",
+      "para": "Para una persona que quiere empezar con un producto.",
+      "incluye": [
+        "Cita para elegir el producto y el plan (gratis o de pago)",
+        "Instalación en su celular y su computadora",
+        "Pasar sus contraseñas o su correo anterior a Proton",
+        "Guía impresa de una página con lo básico"
+      ],
+      "precio_sdda": "se lo decimos antes de empezar",
+      "proton": "Plan gratis o el que elija"
+    },
+    {
+      "nombre": "Correo con el nombre de su negocio",
+      "para": "Para quien quiere un correo profesional y privado.",
+      "incluye": [
+        "Conectar su dominio (sunegocio.mx) a Proton Mail",
+        "Pasar sus correos y contactos desde Gmail u Outlook",
+        "Firma, alias y filtros listos",
+        "Una hora de capacitación"
+      ],
+      "precio_sdda": "se lo decimos antes de empezar",
+      "proton": "Mail Plus (una persona) o Mail Essentials (por persona, para equipos)"
+    },
+    {
+      "nombre": "Negocio bajo llave",
+      "para": "Para dueños, familias o equipos chicos que quieren todo junto.",
+      "incluye": [
+        "Recomendación entre Unlimited, Duo, Family o un plan para empresa como Business Suite",
+        "Altas y bajas de empleados desde el panel de administración",
+        "Correo, contraseñas compartidas del equipo, nube y VPN configurados",
+        "Capacitación para cada persona",
+        "Revisión a los 30 días para resolver dudas"
+      ],
+      "precio_sdda": "se lo decimos antes de empezar",
+      "proton": "Según el plan y el número de personas"
+    }
+  ],
+  "conviene": [
+    ["Elegir el plan", "Comparar planes en inglés o en dólares y adivinar.", "Le decimos cuál necesita, empezando por el gratuito."],
+    ["Instalarlo", "Seguir tutoriales y configurar cada equipo.", "Lo dejamos funcionando en su celular y su computadora."],
+    ["Pasar lo que ya tiene", "Mover correos, contactos y contraseñas a mano.", "Usamos las herramientas de importación de Proton con usted."],
+    ["Correo con su dominio", "Configurar registros técnicos del dominio (DNS).", "Lo conectamos y comprobamos que llegue y salga bien."],
+    ["Aprender a usarlo", "Por su cuenta, cuando tenga tiempo.", "Capacitación en español, con ejemplos de su negocio."],
+    ["Dudas después", "Centro de ayuda de Proton, casi todo en inglés.", "Nos escribe por WhatsApp y revisamos a los 30 días."],
+    ["Precio de Proton", "El de su página.", "El mismo. Nuestra comisión la paga Proton."]
+  ],
+  "faq": [
+    ["¿Me cuesta más contratar con su enlace?", "No. Paga lo mismo que en la página de Proton. Proton le paga una comisión a SDDA. Lo que sí se cobra aparte es nuestro servicio de instalación y capacitación, y se lo decimos antes de empezar."],
+    ["¿A quién le pago Proton?", "A Proton, directamente en su página, con su tarjeta. SDDA nunca cobra la suscripción ni guarda sus datos de pago."],
+    ["¿Por qué los precios están en dólares?", "Porque Proton los publica así para México. Su banco hace la conversión y puede cobrar una comisión. Los pesos de esta página son aproximados."],
+    ["¿Me sirve el plan gratuito?", "Muchas veces sí, sobre todo en contraseñas y VPN. Si con el gratuito le alcanza, se lo decimos."],
+    ["¿Puedo seguir usando mi Gmail mientras me cambio?", "Sí. Durante la migración puede tener los dos y reenviar los correos nuevos a Proton hasta que se acostumbre."],
+    ["¿Qué pasa si me arrepiento?", "Proton ofrece devolución de 30 días en sus planes de pago, según sus condiciones. Revíselas en su página antes de contratar."],
+    ["¿Ustedes pueden ver mis correos o contraseñas?", "No. Usted crea su cuenta y escribe sus contraseñas. Nunca se las pedimos. Así lo marca nuestra política de manejo de información."],
+    ["¿Sirve para varias personas de mi negocio?", "Sí. Para dos personas está Duo y para familias Family. Si son empleados con el correo del negocio, conviene un plan para empresa (Mail Essentials o Business Suite), que se paga por persona y le permite dar de alta y de baja cuentas. En la cita vemos cuál conviene."],
+    ["Un empleado se fue, ¿cómo le quito el acceso?", "Con un plan para empresa, desde el panel de administración se desactiva su cuenta y se le quitan las contraseñas compartidas. Si lo contrata con SDDA, le enseñamos a hacerlo o lo hacemos con usted."]
+  ]
+}

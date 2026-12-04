@@ -800,6 +800,47 @@ section { padding-block: 1.75rem; }
 .boton--ambar:hover { background: var(--ambar); border-color: var(--ambar); filter: brightness(0.94); }
 .texto-legal ul { padding-left: 1.25rem; margin-top: 0.6em; }
 
+/* ----- 15c. SDDA: aliados (sdda/aliados/) ----- */
+.botones { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.botones .boton, .tarjeta-aliado .boton, .producto .boton { min-height: 2.75rem; text-align: center; }
+.sitio-sdda main a.boton--claro { color: var(--azul-texto); }
+.dos-columnas { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 600px) { .dos-columnas { grid-template-columns: 1fr 1fr; } }
+.bloque { border-top: 3px solid var(--azul-texto); padding-top: 0.6rem; }
+.tarjeta-aliado, .producto {
+  border: 1px solid var(--gris-claro);
+  border-radius: var(--radio);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.producto--destacado { border: 2px solid var(--azul-texto); }
+.marca-prueba--suelta { margin-left: 0; font-size: 0.8rem; }
+.producto ul, .servicio ul { margin-top: 0.6em; padding-left: 1.25rem; }
+.producto__ejemplo { background: var(--gris-fondo); padding: 0.6rem 0.75rem; font-size: 0.95rem; }
+.glosario dt { font-weight: 700; margin-top: 0.9rem; }
+.glosario dd { margin-top: 0.15rem; }
+.tabla-apilable { font-size: 0.9rem; }
+.tabla-apilable tbody th { color: var(--tinta); font-size: 0.9rem; }
+/* En celular cada fila se vuelve una tarjeta con etiquetas: nada se desplaza de lado. */
+@media (max-width: 599px) {
+  .tabla-apilable, .tabla-apilable tbody, .tabla-apilable tr,
+  .tabla-apilable th, .tabla-apilable td { display: block; }
+  .tabla-apilable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tabla-apilable tr { border: 1px solid var(--gris-claro); border-radius: var(--radio); padding: 0.5rem 0.75rem; margin-top: 0.75rem; }
+  .tabla-apilable th, .tabla-apilable td { border: 0; padding: 0.25rem 0; }
+  .tabla-apilable th::before, .tabla-apilable td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gris-fuerte);
+  }
+}
+.pregunta { border-bottom: 1px solid var(--gris-claro); }
+.pregunta summary { cursor: pointer; font-weight: 700; padding: 0.75rem 0; min-height: 2.75rem; }
+.pregunta p { margin: 0 0 0.9rem; }
+.aviso-afiliado { font-size: 0.9rem; color: var(--gris-fuerte); }
+
 /* ----- 16. Movimiento reducido ----- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

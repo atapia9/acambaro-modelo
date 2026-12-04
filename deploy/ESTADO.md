@@ -38,6 +38,10 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
   para que los eventos no gasten el tope de los formularios); Caddy con HSTS, CSP y demás encabezados en
   `deploy/caddy/sitio.caddy`. La CSP permite solo el propio sitio, Open-Meteo (clima) y los dominios de GA4.
 
+- **Sección «Aliados» de SDDA** (3-dic-2026, publicada al fusionar su PR): `/sdda/aliados/` y
+  `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Los precios SDDA de los paquetes siguen sin definir
+  (la página dice «se lo decimos antes de empezar»). Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
+
 ## Pendiente, en este orden
 
 1. **Configurar la propiedad GA4** (antes del 31-dic-2026): conservación 14 meses (lo dice el aviso de privacidad),

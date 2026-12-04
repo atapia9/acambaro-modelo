@@ -118,6 +118,17 @@
     if (u.hostname === "calendar.proton.me" && u.pathname.indexOf("/bookings") === 0) {
       return { tipo: "cita_reserva", destino: "proton-calendar" };
     }
+    if (u.hostname === "go.getproton.me" || u.hostname === "proton.me") {
+      // destino y accion los guarda el receptor tal como esta; aliado y producto llegan a GA4.
+      var producto = a.dataset.producto || "otro";
+      return {
+        tipo: "aliado_clic", destino: "proton/" + producto,
+        extra: {
+          accion: u.hostname === "go.getproton.me" ? "afiliado" : "empresa",
+          aliado: "proton", producto: producto
+        }
+      };
+    }
     var r = red(u.hostname);
     if (r) return { tipo: "red_social", destino: r };
     if (u.hostname !== host) return { tipo: "salida", destino: u.hostname };
@@ -133,7 +144,10 @@
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (!a) return;
     var c = clasificar(a);
-    if (c) evento(c.tipo, { destino: c.destino });
+    if (!c) return;
+    var datos = { destino: c.destino };
+    Object.keys(c.extra || {}).forEach(function (k) { datos[k] = c.extra[k]; });
+    evento(c.tipo, datos);
   }
 
   // ---- Google Analytics 4 con consentimiento --------------------------------------------
@@ -201,7 +215,7 @@
     p.textContent = "¿Nos permites medir tu visita con Google Analytics? Usa cookies de Google para " +
       "saber cuántas personas nos visitan y qué páginas sirven más. No se usa para publicidad. ";
     var enlace = document.createElement("a");
-    enlace.href = (location.pathname.split("/").length > 2 ? "../" : "") + "aviso-de-privacidad.html#medicion";
+    enlace.href = "../".repeat(Math.max(0, location.pathname.split("/").length - 2)) + "aviso-de-privacidad.html#medicion";
     enlace.textContent = "Más información";
     p.appendChild(enlace);
 
