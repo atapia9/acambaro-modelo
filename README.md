@@ -189,6 +189,9 @@ disponible" y no rompe nada mas de la pagina.
 /sdda/diagnostico.html
 /diagnostico-expres/index.html            Diagnostico expres gratuito (enlace al formulario externo)
 /diagnostico-expres/aviso-privacidad.html aviso de privacidad propio del Diagnostico expres
+/sdda/aliados/index.html    SDDA, aliados vigentes (docs/aliados.md)
+/sdda/aliados/proton.html   SDDA, oferta de Proton
+/data/aliados.json, /data/proton.json     listas de aliados (scripts/aliados-generar.py las escribe en el HTML)
 /assets/css/estilo.css      hoja unica, variables en :root
 /assets/js/util.js          helpers compartidos (crear elementos, fetch fresco, boton de WhatsApp)
 /assets/js/espacios.js      banda de destacados + tabla de tarifas

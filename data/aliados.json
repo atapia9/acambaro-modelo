@@ -1,0 +1,12 @@
+{
+  "actualizado": "2026-12-03",
+  "aliados": [
+    {
+      "id": "proton",
+      "nombre": "Proton",
+      "ruta": "/sdda/aliados/proton.html",
+      "descripcion": "Correo, contraseñas, archivos y conexión protegidos con cifrado",
+      "estado": "vigente"
+    }
+  ]
+}

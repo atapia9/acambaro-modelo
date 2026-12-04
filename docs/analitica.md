@@ -26,6 +26,7 @@ funcionando después del corte sin cambios.
 | `formulario_enviado` | Envío correcto a `/api/diagnostico` o `/api/levantamiento` | `destino` = formulario |
 | `whatsapp`, `telefono`, `correo` | Clic en `wa.me`, `tel:`, `mailto:` | — |
 | `red_social` | Clic a YouTube, Facebook, LinkedIn o Instagram | `destino` = red |
+| `aliado_clic` | Clic a un enlace de Proton (`go.getproton.me` o `proton.me`) | `destino` = `proton/<producto>`, `accion` = `afiliado` / `empresa`; GA4 recibe además `aliado` y `producto` |
 | `salida` | Clic a cualquier otro sitio | `destino` = dominio |
 | `directorio` | Clic en una ficha del directorio | `negocio`, `accion` |
 | `espacio` | Clic en un espacio de anunciante | `negocio`, `accion`, `destino` = `posicion-N` |
