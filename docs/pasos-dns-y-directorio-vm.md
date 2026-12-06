@@ -1,0 +1,138 @@
+# Pasos pendientes del piloto: DNS de correo y directorio en la VM
+
+Estado al 6 de diciembre de 2026, después de fusionar el PR 4 (`PROD` en `main`) y correr
+`scripts/qa-lanzamiento.sh` contra `https://piloto.acambaro.com.mx`.
+
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+
+Este documento solo describe pasos. Nada de lo que sigue se ha ejecutado: el DNS y la VM los cambia una persona.
+
+| Qué | Origen | Dónde se hace |
+|---|---|---|
+| A. SPF aún autoriza a `bluetie.com` | `FALLA` de `qa-lanzamiento.sh` | Panel del DNS del dominio |
+| A. DMARC sin `rua` | `FALLA` de `qa-lanzamiento.sh` | Panel del DNS del dominio |
+| B. `/datos/*` responde 302 a WordPress | Comprobación extra posterior al QA | VM de GCP (Caddy y directorio) |
+
+---
+
+## A. DNS: SPF y DMARC
+
+Registros al momento de la revisión (consulta con `dig`):
+
+```
+acambaro.com.mx        TXT  "v=spf1 include:_spf.protonmail.ch include:spf.bluetie.com ~all"
+_dmarc.acambaro.com.mx TXT  "v=DMARC1; p=quarantine"
+```
+
+### Antes de empezar
+
+- Confirma que nada envía correo del dominio por BlueTie (punto ya previsto en `docs/auditoria-lanzamiento.md`).
+  Si algo sigue enviando por ahí, esos correos fallarían el SPF y, con `p=quarantine`, irían a spam.
+- Los envíos de los formularios (Resend) usan sus propios registros (`resend._domainkey`, `send`, `rsend`;
+  ver `deploy/SUBDOMINIO-SDDA.md`). No se tocan.
+
+### Pasos
+
+1. **Respaldo.** Copia los dos valores actuales (los de arriba) a un archivo.
+2. **SPF.** Edita el TXT de `acambaro.com.mx` que empieza con `v=spf1`. Debe quedar un solo registro SPF
+   (dos registros invalidan ambos):
+
+   ```
+   v=spf1 include:_spf.protonmail.ch ~all
+   ```
+
+3. **DMARC.** Edita el TXT de `_dmarc` y agrega `rua` con un buzón que exista (`privacidad@` o `ceo@`):
+
+   ```
+   v=DMARC1; p=quarantine; rua=mailto:privacidad@acambaro.com.mx
+   ```
+
+   Llegarán reportes XML diarios; conviene filtrarlos a una carpeta.
+4. **Verificar** (puede tardar según el TTL):
+
+   ```bash
+   dig +short TXT acambaro.com.mx | grep spf
+   dig +short TXT _dmarc.acambaro.com.mx
+   ```
+
+5. **Prueba de correo.** Envía un mensaje desde `ceo@` a una cuenta de Gmail y, en «Mostrar original»,
+   comprueba que SPF y DKIM digan `PASS`.
+6. **Vuelta atrás.** Restaura los valores respaldados en el paso 1.
+
+No se tocan MX, DKIM de Proton ni `resend._domainkey`.
+
+Después, vuelve a correr `scripts/qa-lanzamiento.sh`: las dos fallas de la batería «Correo del dominio (DNS)»
+deben pasar a `OK`. La verificación manual de `contraloria@` (debe rebotar, sin catch-all) sigue pendiente.
+
+---
+
+## B. `/datos/*` redirige a WordPress (302)
+
+### Qué se observó
+
+```
+GET https://piloto.acambaro.com.mx/datos/directorio.json  ->  302
+Location: https://jatapia99-tvcaz.wordpress.com/datos/directorio.json
+```
+
+Cualquier otra ruta `/datos/*` hace lo mismo. Causa probable (no se pudo verificar desde fuera de la VM):
+el Caddyfile instalado en la VM es anterior a `PROD`, y su regla de respaldo manda lo desconocido a WordPress.
+`deploy/caddy/sitio.caddy` del repositorio ya define `/datos/*`; falta instalarlo.
+
+Tampoco basta instalar solo `sitio.caddy`. `/datos/*` sirve archivos que genera `publicar.py` desde la base del
+directorio (`/var/lib/directorio-publico/actual`), y `/api/ficha` necesita el `formularios.py` nuevo.
+Por eso el procedimiento completo es `deploy/directorio/INSTALAR.md`.
+
+Mientras `/datos/directorio.json` no exista, el sitio sigue con `data/directorio.json` (hoy vacío), sin negocios
+ni anunciantes ficticios. No hay exposición de datos.
+
+### Orden resumido
+
+Los comandos exactos están en `deploy/directorio/INSTALAR.md`; aquí solo el orden y los puntos de control.
+
+1. **Antes de empezar.** Reúne el token del INEGI (personal; solo se escribe en el paso 5). Verifica en la VM
+   `python3 --version` (3.8 o más nueva) y la versión de SQLite. Confirma la clave municipal de Acámbaro
+   (se cree `002`; **POR VERIFICAR** en el Marco Geoestadístico del INEGI) y la edición vigente del DENUE.
+2. **Pasos 1 y 2.** Sube los archivos desde la Mac y haz respaldo en la VM (`Caddyfile.antes-prod`,
+   `sitio.caddy.antes-prod`).
+3. **Pasos 3 y 4.** Crea el usuario fijo `formularios`, migra los datos existentes y arranca el receptor nuevo.
+4. **Pasos 5 a 7.** Configura `/etc/denue.env` (dueño root, permisos 600), corre el simulacro y la primera
+   corrida real **sin publicar**.
+5. **Paso 8: Caddy.** Instala `sitio.caddy`, corre `caddy validate` y recarga Caddy. Punto de control:
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' https://piloto.acambaro.com.mx/datos/directorio.json
+   ```
+
+   Debe dar **404** (la carpeta aún está vacía), ya no 302.
+6. **Paso 9: publicar.** Solo cuando `aviso-de-privacidad.html` con el texto del directorio salga al mismo tiempo.
+   Este paso hace visible el directorio.
+7. **Paso 10.** Activa el temporizador (20 de mayo y 20 de noviembre, 4:00).
+
+### Vuelta atrás
+
+La sección «Vuelta atrás» de `deploy/directorio/INSTALAR.md` restaura el respaldo:
+
+```bash
+sudo cp ~/sitio.caddy.antes-prod /etc/caddy/sitio.caddy
+sudo systemctl reload caddy
+```
+
+### Bloqueantes antes del paso 9 (publicar)
+
+- Revisión legal del aviso de privacidad: el texto sigue marcado «pendiente de revisión legal».
+- Issue [ficha-google-acambaro#1](https://github.com/atapia9/ficha-google-acambaro/issues/1): el asistente
+  muestra el registro completo del DENUE a quien abre el enlace, sin validar al titular. Revisión de Codex del PR 4,
+  P1, `assets/js/directorio.js`, botón «Solicitar mi ficha en Google Maps».
+- Clave municipal y edición del DENUE confirmadas.
+
+Los pasos 1 a 8 no publican nada y se pueden hacer antes.
+
+---
+
+## Qué no se pudo verificar
+
+- La causa exacta del 302 (qué Caddyfile corre hoy en la VM): no se entró a la VM.
+- `caddy validate` sobre el `sitio.caddy` nuevo: no se corrió fuera de la VM.
+- Dónde se administra el DNS del dominio y quién envía correo por BlueTie.
+- El comportamiento de `/api/ficha` en el piloto (`/api/salud` responde 200, pero eso no lo demuestra).
