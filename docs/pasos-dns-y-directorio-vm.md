@@ -111,12 +111,31 @@ Los comandos exactos están en `deploy/directorio/INSTALAR.md`; aquí solo el or
 
 ### Vuelta atrás
 
-La sección «Vuelta atrás» de `deploy/directorio/INSTALAR.md` restaura el respaldo:
+Procedimiento completo, tomado de la sección «Vuelta atrás» de `deploy/directorio/INSTALAR.md`
+(deshace los pasos 3 a 10: temporizador, receptor y Caddy; requiere los respaldos del paso 2):
 
 ```bash
+sudo systemctl disable --now denue-sync.timer
+sudo systemctl stop formularios
+sudo cp ~/formularios.service.antes-prod /etc/systemd/system/formularios.service
 sudo cp ~/sitio.caddy.antes-prod /etc/caddy/sitio.caddy
+sudo systemctl daemon-reload
 sudo systemctl reload caddy
+sudo systemctl start formularios
 ```
+
+Notas:
+
+- La última línea (`start formularios`) no está en el bloque de la guía, pero la guía da por hecho que el receptor
+  se vuelve a arrancar (su aviso habla de que `systemctl start formularios` puede fallar).
+- El receptor vuelve a `DynamicUser=yes`. **POR VERIFICAR** si systemd vuelve a mover sola la carpeta a
+  `/var/lib/private/formularios`; si `start formularios` falla, la guía indica restaurar desde
+  `~/formularios-antes-prod.tar.gz`.
+- La base del directorio y `/var/lib/directorio-publico` se quedan donde están y sin uso. Sin la regla de Caddy,
+  `/datos/*` ya no se sirve.
+- Si solo hay que deshacer Caddy (por ejemplo, tras el paso 8 y antes de publicar), bastan las dos líneas
+  `sudo cp ~/sitio.caddy.antes-prod /etc/caddy/sitio.caddy` y `sudo systemctl reload caddy`. Después del paso 10
+  usa el procedimiento completo de arriba.
 
 ### Bloqueantes antes del paso 9 (publicar)
 
