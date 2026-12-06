@@ -130,14 +130,23 @@ def _fecha(iso):
     return (iso or "")[:10] or None
 
 
-# Estados en que SDDA ya comprobó al titular: solo ahí la ficha ofrece el asistente de Google
+# Estados en que SDDA ya comprobó al titular: solo ahí la ficha ofrecerá el asistente de Google
 # (repo ficha-google-acambaro), que muestra el registro COMPLETO del DENUE a quien lo abre.
 ESTADOS_CON_FICHA_GOOGLE = ("reclamado_por_dueno", "verificado_por_acambaro")
+
+# Apagado hasta cerrar ficha-google-acambaro#1: el asistente aún no valida que quien abre el enlace
+# sea el titular, y el estado de la ficha no lo prueba (revisión de Codex del PR 4, P1). Con False
+# ninguna ficha publica denue_id y el sitio no pinta el botón. Encender solo cuando el asistente
+# exija la autorización del titular.
+FICHA_GOOGLE_HABILITADA = False
 
 
 def denue_id_para_google(f):
     """Identificador del DENUE que usa el botón «Solicitar mi ficha en Google Maps».
-    None mientras la ficha no esté reclamada o verificada: así nadie más abre el registro completo."""
+    None mientras el asistente no valide al titular (FICHA_GOOGLE_HABILITADA) o la ficha no esté
+    reclamada o verificada: así nadie más abre el registro completo."""
+    if not FICHA_GOOGLE_HABILITADA:
+        return None
     if f["origen"] != "denue" or f["estado_verificacion"] not in ESTADOS_CON_FICHA_GOOGLE:
         return None
     return f["denue_id"] or None
@@ -189,7 +198,7 @@ def ficha_publica(f, ultima_sync):
             "localidad": f["localidad"],
         },
         "ubicacion": None,  # D6: no se publica; el sitio muestra "Ubicacion (Proximamente)"
-        "denue_id": denue_id_para_google(f),  # solo fichas reclamadas o verificadas
+        "denue_id": denue_id_para_google(f),  # apagado; luego, solo fichas reclamadas o verificadas
         "enmascarado": enmascarados,
         "verificacion": f["estado_verificacion"],
         "posible_cierre": f["estado_denue"] == "posible_cierre",

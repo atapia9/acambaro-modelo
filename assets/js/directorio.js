@@ -426,7 +426,8 @@
       wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
       acciones.appendChild(wa);
     }
-    // D6: el perfil en Google. publicar.py solo manda denue_id en fichas reclamadas o verificadas,
+    // D6: el perfil en Google. publicar.py no manda denue_id mientras el asistente no valide al titular
+    // (FICHA_GOOGLE_HABILITADA, ficha-google-acambaro#1); despues, solo en fichas reclamadas o verificadas,
     // porque el asistente muestra el registro completo del DENUE a quien lo abre.
     if (/^\d{1,12}$/.test(String(n.denue_id || ""))) {
       var gm = el("a", "boton", "Solicitar mi ficha en Google Maps");

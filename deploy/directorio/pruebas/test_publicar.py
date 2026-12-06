@@ -167,7 +167,18 @@ class Publicacion(unittest.TestCase):
             self.assertIsNone(self.ficha(clee)["denue_id"], clee)
         self.assertNotIn('"denue_id": 9', self.todo_lo_publicado())
 
-    def test_reclamada_o_verificada_lleva_denue_id(self):
+    def test_apagado_ni_reclamada_ni_verificada_lleva_denue_id(self):
+        # Mientras el asistente no valide al titular (ficha-google-acambaro#1), nadie lo lleva.
+        self.assertFalse(publicar.FICHA_GOOGLE_HABILITADA)
+        self.sql("UPDATE fichas SET estado_verificacion = 'reclamado_por_dueno' WHERE clee = 'EJ0000000000000001'")
+        self.sql("UPDATE fichas SET estado_verificacion = 'verificado_por_acambaro' WHERE clee = 'EJ0000000000000003'")
+        self.generar()
+        for clee in ("EJ%016d" % i for i in range(1, 8)):
+            self.assertIsNone(self.ficha(clee)["denue_id"], clee)
+        self.assertNotIn('"denue_id": 9', self.todo_lo_publicado())
+
+    @mock.patch.object(publicar, "FICHA_GOOGLE_HABILITADA", True)
+    def test_encendido_reclamada_o_verificada_lleva_denue_id(self):
         self.sql("UPDATE fichas SET estado_verificacion = 'reclamado_por_dueno' WHERE clee = 'EJ0000000000000001'")
         self.sql("UPDATE fichas SET estado_verificacion = 'verificado_por_acambaro' WHERE clee = 'EJ0000000000000003'")
         self.generar()
