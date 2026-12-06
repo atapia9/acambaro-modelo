@@ -15,6 +15,10 @@ Rutas:
   POST /api/levantamiento  contrato: assets/js/levantamiento.js (registro del representante)
   POST /api/evento         evento de analitica (sin datos personales; ver docs/analitica.md).
                            Se guarda en <DATA_DIR>/eventos.jsonl sin IP ni navegador y sin correo.
+  POST /api/ficha          boton "Es tu negocio?" de cada ficha del directorio (rama PROD): aprobar,
+                           reclamar, corregir o pedir baja. Se guarda en la base del directorio
+                           (SQLite). La baja oculta la ficha de inmediato. Solo existe si DIRECTORIO_DB
+                           esta definida. Plan: docs/plan-denue-prod.md, seccion h.
   GET  /api/salud          comprobacion simple
 
 Variables de entorno (en /etc/formularios.env, nunca en el repositorio):
@@ -28,8 +32,13 @@ Variables de entorno (en /etc/formularios.env, nunca en el repositorio):
   RETENCION_DIAS   dias que se conservan los envios guardados (por omision 365; 0 = sin borrar)
   EVENTOS_RETENCION_DIAS  dias que se conservan los eventos de analitica (por omision 91, igual que el
                    registro de visitas de Caddy; 0 = sin borrar)
+  DIRECTORIO_DB    base del directorio (rama PROD). Vacia: /api/ficha no existe
+  DIRECTORIO_PUBLICO  carpeta de los JSON publicos que regenera publicar.py
+  DIRECTORIO_CODIGO   carpeta de comun.py y publicar.py (por omision /opt/directorio)
 """
 
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -53,6 +62,9 @@ FORM_ORIGINS = {o.strip().rstrip("/") for o in os.environ.get(
 ).split(",") if o.strip()}
 RETENCION_DIAS = int(os.environ.get("RETENCION_DIAS", "365"))
 EVENTOS_RETENCION_DIAS = int(os.environ.get("EVENTOS_RETENCION_DIAS", "91"))
+DIRECTORIO_DB = os.environ.get("DIRECTORIO_DB", "").strip()
+DIRECTORIO_PUBLICO = os.environ.get("DIRECTORIO_PUBLICO", "/var/lib/directorio-publico")
+DIRECTORIO_CODIGO = os.environ.get("DIRECTORIO_CODIGO", "/opt/directorio")
 
 MAX_CUERPO = 16 * 1024          # bytes por envio
 LIMITE_IP = (5, 10 * 60)        # 5 envios por IP cada 10 minutos, por formulario
@@ -110,11 +122,24 @@ FORMULARIOS = {
     },
 }
 
+# Boton "Es tu negocio?" (/api/ficha). Plan: docs/plan-denue-prod.md, seccion h.
+TIPOS_FICHA = ("aprobar", "reclamar", "corregir", "baja")
+CLEE_VALIDO = re.compile(r"^[A-Za-z0-9-]{1,40}$")
+CORREO_VALIDO = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$")
+# Campos que el titular puede pedir corregir -> largo maximo.
+CORREGIBLES = {
+    "nombre_comercial": 160, "calle": 120, "num_exterior": 20, "num_interior": 20, "colonia": 120, "cp": 10,
+    "telefono": 30, "correo": 160, "web": 200, "giro": 160, "descripcion": 1000, "horario": 200, "whatsapp": 30,
+}
+INTENTOS_TOKEN = (5, 24 * 3600)  # fallos de contrasena por ficha en 24 h; despues ya no se comprueba
+
 _candado = threading.Lock()
 _por_ip = defaultdict(deque)
 _por_dia = {"dia": None, "n": 0, "avisado": False}
 _eventos_por_ip = defaultdict(deque)
 _eventos_por_dia = {"dia": None, "n": 0}
+_fallos_token = defaultdict(deque)
+_modulos_directorio = {}
 
 
 def ahora():
@@ -314,13 +339,217 @@ def purgar():
                 log("retencion: borrados", len(lineas) - len(quedan), "registros viejos de", formulario)
 
 
+def purgar_solicitudes():
+    """Borra las solicitudes de /api/ficha con mas de RETENCION_DIAS dias. La constancia de la
+    aprobacion, la autorizacion y la baja se queda en la ficha (fecha y medio)."""
+    if not DIRECTORIO_DB or RETENCION_DIAS <= 0 or not os.path.exists(DIRECTORIO_DB):
+        return
+    comun, _ = directorio()
+    limite = datetime.fromtimestamp(time.time() - RETENCION_DIAS * 86400, timezone.utc) \
+        .strftime("%Y-%m-%dT%H:%M:%SZ")
+    con = comun.conectar(DIRECTORIO_DB)
+    try:
+        con.execute("BEGIN IMMEDIATE")
+        con.execute("UPDATE fichas SET aprobacion_solicitud = NULL WHERE aprobacion_solicitud IN "
+                    "(SELECT id FROM solicitudes WHERE recibida < ?)", (limite,))
+        n = con.execute("DELETE FROM solicitudes WHERE recibida < ?", (limite,)).rowcount
+        con.execute("COMMIT")
+        if n:
+            log("retencion: borradas", n, "solicitudes de fichas")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    finally:
+        con.close()
+
+
 def purgar_cada_dia():
     while True:
-        try:
-            purgar()
-        except Exception as e:  # nunca tumbar el receptor por la limpieza
-            log("retencion: fallo", repr(e))
+        for tarea in (purgar, purgar_solicitudes):
+            try:
+                tarea()
+            except Exception as e:  # nunca tumbar el receptor por la limpieza
+                log("retencion: fallo", tarea.__name__, repr(e))
         time.sleep(24 * 3600)
+
+
+# --- Boton "Es tu negocio?" (rama PROD) -------------------------------------------------------
+
+def directorio():
+    """Importa comun.py y publicar.py desde DIRECTORIO_CODIGO (una sola vez)."""
+    if not _modulos_directorio:
+        if DIRECTORIO_CODIGO not in sys.path:
+            sys.path.insert(0, DIRECTORIO_CODIGO)
+        import comun as _comun
+        import publicar as _publicar
+        _modulos_directorio.update(comun=_comun, publicar=_publicar)
+    return _modulos_directorio["comun"], _modulos_directorio["publicar"]
+
+
+def validar_ficha(datos, sensibles):
+    """Devuelve (solicitud_limpia, None) o (None, mensaje_de_error). No guarda la contrasena."""
+    if not isinstance(datos, dict):
+        return None, "Formato invalido."
+    clee = datos.get("clee")
+    tipo = datos.get("tipo")
+    if not isinstance(clee, str) or not CLEE_VALIDO.match(clee):
+        return None, "Ficha invalida."
+    if tipo not in TIPOS_FICHA:
+        return None, "Tipo de solicitud invalido."
+
+    def texto(nombre, largo, obligatorio=False):
+        v = datos.get(nombre)
+        v = " ".join(v.split()) if isinstance(v, str) else ""
+        if len(v) > largo:
+            raise ValueError("El campo %s es demasiado largo." % nombre)
+        if obligatorio and not v:
+            raise ValueError("Falta el campo %s." % nombre)
+        return v
+
+    try:
+        limpio = {
+            "clee": clee, "tipo": tipo,
+            "nombre": texto("nombre", 120, True),
+            "cargo": texto("cargo", 120),
+            "telefono": texto("telefono", 30, True),
+            "correo": texto("correo", 160),
+            "mensaje": texto("mensaje", 1000),
+        }
+    except ValueError as e:
+        return None, str(e)
+    if limpio["correo"] and not CORREO_VALIDO.match(limpio["correo"]):
+        return None, "El correo no parece valido."
+    if datos.get("autoriza") is not True:
+        return None, "Falta la confirmacion."
+    detalle = {}
+    if limpio["mensaje"]:
+        detalle["mensaje"] = limpio["mensaje"]
+    if tipo == "aprobar":
+        campos = datos.get("campos_aprobar")
+        if not isinstance(campos, list) or not campos or not all(c in sensibles for c in campos):
+            return None, "Elige que datos quieres publicar."
+        detalle["campos_aprobar"] = sorted(set(campos))
+    if tipo == "corregir":
+        cambios = datos.get("correcciones")
+        if not isinstance(cambios, dict) or not cambios:
+            return None, "Escribe que datos quieres corregir."
+        limpias = {}
+        for campo, valor in cambios.items():
+            if campo not in CORREGIBLES or not isinstance(valor, str):
+                return None, "Campo a corregir invalido."
+            valor = valor.strip() if campo == "descripcion" else " ".join(valor.split())
+            if len(valor) > CORREGIBLES[campo]:
+                return None, "La correccion de %s es demasiado larga." % campo
+            limpias[campo] = valor
+        detalle["correcciones"] = limpias
+    limpio["detalle"] = detalle
+    token = datos.get("token")
+    limpio["_token"] = token if isinstance(token, str) and len(token) <= 40 else ""
+    return limpio, None
+
+
+def token_valido(clee, token, token_hash):
+    """Compara la huella del token (decision-dueno-de-la-ficha.md, seccion 9). Limita los fallos por ficha."""
+    if not token_hash:
+        return False
+    t = time.time()
+    n, ventana = INTENTOS_TOKEN
+    with _candado:
+        cola = _fallos_token[clee]
+        while cola and t - cola[0] > ventana:
+            cola.popleft()
+        if len(cola) >= n:
+            log("token: demasiados intentos fallidos para una ficha; no se comprueba")
+            return False
+    normal = re.sub(r"[\s-]", "", token or "").upper()
+    if normal and hmac.compare_digest(hashlib.sha256(normal.encode("utf-8")).hexdigest(), token_hash):
+        return True
+    if normal:
+        with _candado:
+            _fallos_token[clee].append(t)
+    return False
+
+
+def aviso_ficha(sol, sol_id, nombre_publico, estado):
+    """Correo al equipo. Sin datos completos (plan, seccion f): solo lo necesario para buscar la
+    solicitud en la base de la VM."""
+    comun, publicar = directorio()
+    campos = sol["detalle"].get("campos_aprobar") or sorted(sol["detalle"].get("correcciones", {}))
+    renglones = [
+        "Solicitud #%d (%s) - %s" % (sol_id, sol["tipo"], estado),
+        "Ficha: %s - %s" % (sol["clee"], nombre_publico),
+        "Quien la pide: %s (%s)" % (publicar.enmascarar(sol["nombre"]), sol["cargo"] or "sin cargo"),
+        "Telefono: %s" % publicar.enmascarar(sol["telefono"]),
+        "Correo: %s" % (publicar.enmascarar(sol["correo"]) or "-"),
+        "Campos: %s" % (", ".join(campos) or "-"),
+        "",
+        "Los datos completos estan en la base del directorio de la VM, tabla solicitudes, id %d." % sol_id,
+    ]
+    if sol["tipo"] != "baja" or estado != "baja aplicada":
+        renglones.append("Antes de aplicarla, comprueba la identidad (p. ej., llamando al telefono de la ficha).")
+    _correo("Directorio: %s de %s" % (sol["tipo"], sol["clee"]), "\n".join(renglones), "ficha")
+
+
+def recibir_solicitud_ficha(sol):
+    """Guarda la solicitud y, si es una baja que procede, oculta la ficha y regenera los JSON.
+    Devuelve (codigo_http, respuesta)."""
+    comun, publicar = directorio()
+    token = sol.pop("_token")
+    con = comun.conectar(DIRECTORIO_DB)
+    try:
+        con.execute("BEGIN IMMEDIATE")
+        f = con.execute("SELECT * FROM fichas WHERE clee = ?", (sol["clee"],)).fetchone()
+        if f is None or (f["baja_solicitada"] and sol["tipo"] != "baja"):
+            con.execute("ROLLBACK")
+            return 404, {"ok": False, "error": "No encontramos esa ficha."}
+        if f["baja_solicitada"]:  # baja repetida: no hay nada que hacer
+            con.execute("ROLLBACK")
+            return 200, {"ok": True, "estado": "baja_aplicada",
+                         "mensaje": "La ficha ya no se muestra en el directorio."}
+        sol_id = con.execute(
+            "INSERT INTO solicitudes (clee, tipo, nombre, cargo, telefono, correo, detalle, autoriza) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, 1)",
+            (sol["clee"], sol["tipo"], sol["nombre"], sol["cargo"] or None, sol["telefono"],
+             sol["correo"] or None, json.dumps(sol["detalle"], ensure_ascii=False))).lastrowid
+        baja = sol["tipo"] == "baja" and (not f["token_hash"] or token_valido(sol["clee"], token, f["token_hash"]))
+        if baja:
+            hoy = comun.ahora()
+            con.execute("UPDATE fichas SET baja_solicitada = 1, fecha_baja = ? WHERE clee = ?", (hoy, sol["clee"]))
+            con.execute("UPDATE solicitudes SET estado = 'aplicada', resuelta = ?, nota_interna = ? WHERE id = ?",
+                        (hoy, "Baja inmediata por formulario" + (" con contrasena" if f["token_hash"] else ""),
+                         sol_id))
+        con.execute("COMMIT")
+        nombre_publico = publicar.valores_publicos(f)[0]["nombre_comercial"]
+    except Exception:
+        if con.in_transaction:
+            con.execute("ROLLBACK")
+        raise
+    finally:
+        con.close()
+
+    log("ficha: solicitud", sol["tipo"], "guardada", "(baja aplicada)" if baja else "(pendiente)")
+    if baja:
+        try:
+            lectura = comun.conectar(DIRECTORIO_DB)
+            try:
+                publicar.generar(lectura, DIRECTORIO_PUBLICO)
+            finally:
+                lectura.close()
+        except Exception as e:  # la baja ya quedo en la base; se avisa para publicar a mano
+            log("ficha: no se regeneraron los JSON tras la baja:", type(e).__name__)
+            _correo("[directorio] Baja sin publicar", "La baja de %s quedo en la base, pero publicar.py fallo (%s). "
+                    "Corre publicar.py a mano para ocultar la ficha." % (sol["clee"], type(e).__name__), "ficha")
+        aviso_ficha(sol, sol_id, nombre_publico, "baja aplicada")
+        return 200, {"ok": True, "estado": "baja_aplicada",
+                     "mensaje": "Listo: la ficha ya no se muestra en el directorio."}
+    aviso_ficha(sol, sol_id, nombre_publico, "pendiente")
+    if sol["tipo"] == "baja":
+        mensaje = ("Recibimos tu solicitud. Esta ficha tiene contrasena y no coincidio, asi que la revisaremos "
+                   "y te llamaremos antes de retirarla.")
+    else:
+        mensaje = ("Recibimos tu solicitud. Te llamaremos para confirmar que eres el titular del negocio antes "
+                   "de aplicar los cambios.")
+    return 200, {"ok": True, "estado": "pendiente", "mensaje": mensaje}
 
 
 class Receptor(BaseHTTPRequestHandler):
@@ -352,7 +581,8 @@ class Receptor(BaseHTTPRequestHandler):
     def do_POST(self):
         formulario = self.path.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1]
         es_evento = formulario == "evento"
-        if not self.path.startswith("/api/") or (formulario not in FORMULARIOS and not es_evento):
+        es_ficha = formulario == "ficha" and bool(DIRECTORIO_DB)
+        if not self.path.startswith("/api/") or (formulario not in FORMULARIOS and not es_evento and not es_ficha):
             return self.responder(404, {"ok": False, "error": "No existe."})
         # Solo el propio sitio puede enviar: el navegador siempre manda Origin en un POST con fetch.
         origen = (self.headers.get("Origin") or "").rstrip("/")
@@ -382,6 +612,9 @@ class Receptor(BaseHTTPRequestHandler):
             log("trampa: envio descartado", formulario)
             return self.responder(200, {"ok": True})
 
+        if es_ficha:
+            return self.recibir_ficha(datos)
+
         registro, error = validar(formulario, datos)
         if error:
             return self.responder(422, {"ok": False, "error": error})
@@ -398,6 +631,25 @@ class Receptor(BaseHTTPRequestHandler):
         log("guardado:", formulario)
         enviar_correo(formulario, registro)
         self.responder(200, {"ok": True})
+
+    def recibir_ficha(self, datos):
+        try:
+            _, publicar = directorio()
+        except ImportError as e:
+            log("ficha: no se encontro el codigo del directorio en", DIRECTORIO_CODIGO, type(e).__name__)
+            return self.responder(503, {"ok": False, "error": "Servicio no disponible. Intente mas tarde."})
+        solicitud, error = validar_ficha(datos, publicar.SENSIBLES)
+        if error:
+            return self.responder(422, {"ok": False, "error": error})
+        if not permitido(self.ip(), "ficha"):
+            log("limite: envio rechazado", "ficha")
+            return self.responder(429, {"ok": False, "error": "Demasiados envios. Intente mas tarde."})
+        try:
+            codigo, respuesta = recibir_solicitud_ficha(solicitud)
+        except Exception as e:
+            log("ficha: fallo", type(e).__name__)
+            return self.responder(500, {"ok": False, "error": "No se pudo guardar. Intente mas tarde."})
+        self.responder(codigo, respuesta)
 
     def recibir_evento(self, datos):
         evento, error = validar_evento(datos)
@@ -420,6 +672,7 @@ def main():
     servidor.daemon_threads = True
     log("escuchando en 127.0.0.1:%d, datos en %s, correo %s" % (
         PORT, DATA_DIR, "activo" if (RESEND_API_KEY and FORM_FROM and FORM_TO) else "SIN CONFIGURAR (modo prueba)"))
+    log("directorio: /api/ficha", "activo con " + DIRECTORIO_DB if DIRECTORIO_DB else "apagado (sin DIRECTORIO_DB)")
     servidor.serve_forever()
 
 

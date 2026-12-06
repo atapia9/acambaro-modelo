@@ -578,6 +578,72 @@ section { padding-block: 1.75rem; }
 .ficha-datos .valor { font-size: 0.95rem; }
 .ficha-tel { font-family: var(--fuente-numero); }
 
+/* ----- 12b. Ficha con datos del DENUE (rama PROD) -----
+   Dato enmascarado: primeros 3 caracteres y una marca fija. Se ve gris para que no se
+   confunda con un dato completo; el texto para lector de pantalla lo pone directorio.js. */
+.dato-enmascarado {
+  font-family: var(--fuente-numero);
+  color: var(--gris-fuerte);
+  letter-spacing: 0.05em;
+}
+/* Ficha que el titular aun no confirma: borde, no relleno, para distinguirla de "Negocio de ejemplo". */
+.etq-sin-verificar {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gris-fuerte);
+  border: 1px solid var(--gris-fuerte);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radio);
+}
+.ficha-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.ficha-acciones .boton { margin-top: 0; }
+.ficha-acciones .boton[disabled] {
+  cursor: not-allowed;
+  color: var(--gris-fuerte);
+  border-color: var(--gris-claro);
+  background: var(--gris-fondo);
+}
+.ficha-fuente {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gris-claro);
+  font-size: 0.85rem;
+  color: var(--gris-fuerte);
+}
+.ficha-fuente p { margin-top: 0.35rem; }
+.ficha-fuente a { color: var(--azul-texto); }
+.acerca-vigente { font-size: 0.9rem; color: var(--gris-fuerte); margin-top: 0.75rem; }
+
+/* Formulario "¿Es tu negocio?" al final de la ficha */
+.es-tu-negocio { margin-top: 1.5rem; border-top: 2px solid var(--azul-texto); padding-top: 0.75rem; }
+.es-tu-negocio summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--azul-texto);
+  min-height: 2.75rem; /* objetivo tactil comodo */
+  display: flex;
+  align-items: center;
+}
+.etn-tipos { border: 0; padding: 0; margin-top: 0.75rem; }
+.etn-tipos legend { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.etn-tipos label { font-weight: 400; }
+.etn-tipos input[type="radio"] { width: auto; margin-right: 0.4rem; }
+.etn-bloque {
+  border: 1px solid var(--gris-claro);
+  border-radius: var(--radio);
+  padding: 0.25rem 0.8rem 0.8rem;
+  margin-top: 0.9rem;
+}
+.etn-bloque legend { font-weight: 700; font-size: 0.9rem; padding: 0 0.25rem; }
+
 /* ----- 13. Anunciar: niveles y tabla de tarifas ----- */
 .niveles {
   display: grid;

@@ -1,0 +1,59 @@
+[Unit]
+Description=Sincronizacion semestral del DENUE (INEGI) con el directorio de acambaro.com.mx
+Documentation=file:/opt/directorio/INSTALAR.md
+After=network-online.target
+Wants=network-online.target
+# Necesita la base y el usuario del receptor; no lo arranca ni lo detiene.
+After=formularios.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/directorio/denue_sync.py
+# Token y parametros del DENUE (root, 600) y, para los avisos por correo, la llave de Resend del receptor.
+EnvironmentFile=/etc/denue.env
+EnvironmentFile=/etc/formularios.env
+Environment=DIRECTORIO_SCIAN=/opt/directorio/scian-categorias.json
+# Codigos de salida de denue_sync.py: 0 bien, 2 detenida por validacion (fichas intactas), 1 error.
+# 2 y 1 dejan la unidad en "failed" a proposito: se ve en `systemctl --failed` ademas del correo.
+
+# Mismo usuario que el receptor: los dos escriben la misma base SQLite (WAL) y los mismos JSON publicos.
+User=formularios
+Group=formularios
+StateDirectory=formularios
+StateDirectoryMode=0700
+UMask=0077
+ReadWritePaths=/var/lib/directorio-publico
+
+# Una corrida tarda minutos (pausa de DENUE_PAUSA_S entre lotes). Tope generoso por si la API se cuelga.
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle
+
+# Endurecimiento (igual que formularios.service; solo cambian memoria y tareas)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectProc=invisible
+ProcSubset=pid
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+MemoryDenyWriteExecute=yes
+# Lee todo el municipio antes de validar. POR VERIFICAR el consumo real con el numero de unidades de Acambaro.
+MemoryMax=256M
+TasksMax=16

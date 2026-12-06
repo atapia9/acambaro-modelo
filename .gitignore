@@ -13,3 +13,14 @@ node_modules/
 # Python
 __pycache__/
 *.pyc
+
+# Archivos de entorno con secretos (token del INEGI, llave de Resend): viven solo en la VM, en /etc.
+# Se versionan unicamente las plantillas *.env.ejemplo.
+*.env
+!*.env.ejemplo
+
+# Bases de datos y extracciones del DENUE: nunca al repositorio (es publico).
+*.sqlite
+*.sqlite-*
+*.db
+denue-extraccion*.json

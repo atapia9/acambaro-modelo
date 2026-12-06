@@ -1,5 +1,5 @@
 {
-  "_comentario": "Los espacios de portada del portal. Un espacio activo lleva negocio_id (de data/directorio.json) y vigencia_fin.",
+  "_comentario": "Los espacios de portada del portal. Un espacio activo lleva negocio_id (de data/directorio.json) o clee (la clave del DENUE, con /datos/directorio.json de la rama PROD) y vigencia_fin. Con /datos solo se destaca una ficha confirmada por su dueno; un espacio sin clee cuenta como libre. Ejemplos ficticios: docs/ejemplo/espacios-ejemplo.json.",
   "total_portada": 12,
   "espacios": [
     { "posicion": 1, "estado": "libre" },
