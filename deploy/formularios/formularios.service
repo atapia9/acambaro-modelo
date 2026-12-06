@@ -8,13 +8,25 @@ ExecStart=/usr/bin/python3 -I /opt/formularios/formularios.py
 EnvironmentFile=/etc/formularios.env
 Environment=DATA_DIR=/var/lib/formularios
 Environment=PORT=8090
-# Usuario temporal sin privilegios; los envios quedan en /var/lib/formularios.
-DynamicUser=yes
+# Usuario de sistema fijo y sin privilegios (rama PROD). Antes era DynamicUser=yes, pero con el
+# directorio hacen falta dos cosas que un usuario temporal no permite: que la sincronizacion del DENUE
+# (denue-sync.service) escriba la misma base con el mismo usuario, y que Caddy lea los JSON publicos,
+# lo que no puede hacer bajo /var/lib/private. Los envios y la base quedan en /var/lib/formularios.
+# Cambio y migracion de los datos existentes: deploy/directorio/INSTALAR.md (POR VERIFICAR en la VM).
+User=formularios
+Group=formularios
 StateDirectory=formularios
 StateDirectoryMode=0700
 UMask=0077
 Restart=on-failure
 RestartSec=3
+
+# Base del directorio y JSON publicos (rama PROD). Si DIRECTORIO_DB queda vacia, /api/ficha no existe.
+Environment=DIRECTORIO_DB=/var/lib/formularios/directorio.sqlite
+Environment=DIRECTORIO_PUBLICO=/var/lib/directorio-publico
+Environment=DIRECTORIO_CODIGO=/opt/directorio
+# La carpeta publica la crea la instalacion: dueno formularios, grupo caddy, 2750.
+ReadWritePaths=/var/lib/directorio-publico
 
 # Endurecimiento
 NoNewPrivileges=yes

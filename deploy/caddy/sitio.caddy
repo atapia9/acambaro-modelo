@@ -70,7 +70,7 @@
 		#    (deploy/formularios/formularios.py). Solo POST a las rutas que existen;
 		#    /api/salud solo GET. Lo demas de /api: 404. Ver docs/analitica.md.
 		@formulario {
-			path /api/diagnostico /api/levantamiento /api/evento
+			path /api/diagnostico /api/levantamiento /api/evento /api/ficha
 			method POST
 		}
 		@salud {
@@ -87,6 +87,18 @@
 		# 3) El resto del sitio es de solo lectura.
 		@noLectura not method GET HEAD
 		respond @noLectura 405
+
+		# 3 bis) Directorio (rama PROD): JSON publicos que genera publicar.py desde la base, ya
+		#    enmascarados. Viven fuera de /var/www/piloto porque el despliegue borra lo que no viene en
+		#    el paquete. "actual" es un enlace que publicar.py cambia de golpe. Sin cache larga: una
+		#    baja debe dejar de verse de inmediato. Lo que no exista da 404 (no se va a WordPress).
+		@datos path /datos/*
+		route @datos {
+			uri strip_prefix /datos
+			root * /var/lib/directorio-publico/actual
+			header Cache-Control "no-cache"
+			file_server
+		}
 
 		# 4) Paginas del WordPress que ya tienen equivalente en el sitio nuevo.
 		redir /aviso-de-privacidad  /aviso-de-privacidad.html 301

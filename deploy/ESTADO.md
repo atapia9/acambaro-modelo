@@ -57,6 +57,101 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
    sitemap a Search Console y guardar el histórico de Jetpack Stats si se quiere la línea base. Tarea en Notion:
    «Revisar GA4 y analítica tras el corte»; hay un recordatorio de Claude programado para ese día a las 10:00.
 
+## Rama PROD (DENUE como semilla del directorio)
+
+Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`. **No se fusiona con `main`, no se despliega y no toca la VM**
+hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`, pero su `workflow_dispatch` (y
+`scripts/deploy-piloto.sh`) publicarían esta rama en el piloto si se lanzan desde ella.
+
+- **Qué hay:** el plan, `docs/plan-denue-prod.md` (fase 0, revisión 1). Sin código. La revisión 1 (indicación de
+  Armando) muestra el nombre comercial completo y enmascara los datos sensibles (teléfono, correo, web, calle y número,
+  razón social) dejando sus tres primeros caracteres, hasta que el titular apruebe su publicación o los corrija. El
+  enmascarado se hace en la VM al generar los JSON públicos; la base guarda los datos completos.
+- **Decidido por Armando (revisión 2 del plan, 2-dic-2026):** D1 se publican fichas del DENUE y se modifica el aviso de
+  privacidad (debe salir junto con las fichas); D2 la base de la VM es dueña de la ficha; D3 teléfono enmascarado; D4 la
+  invitación uno a uno sigue permitida, nada de campañas con datos del DENUE; D5 un nombre comercial que parece de persona
+  se enmascara; D6 sin coordenadas: botón «Ubicación (Próximamente)» y, en un desarrollo aparte, el perfil en Google con
+  aprobación expresa del dueño.
+- **Fase 1 hecha (2-dic-2026):** `docs/decision-dueno-de-la-ficha.md` reescrito (la base de la VM es dueña de la
+  ficha; la decisión de WordPress queda en «Historial»), nota al inicio de `A-WORDPRESS.md` y sección «4 bis» en
+  `docs/aviso-de-privacidad-revision.md` con los cambios al tratamiento y los puntos abiertos 11 a 14 para la revisión
+  legal. `aviso-de-privacidad.html` no se tocó (fase 8). El esquema suma la columna `giro`.
+- **Fase 2 hecha (2-dic-2026):** `deploy/directorio/esquema.sql` (tablas `fichas`, `solicitudes`, `sync_log`,
+  `revisiones`, `scian_categoria`, con restricciones que rechazan estados, SCIAN, JSON, token y WhatsApp inválidos),
+  `deploy/directorio/denue.env.ejemplo`, `deploy/directorio/ejemplo-denue.json` (7 registros ficticios que cubren los
+  casos de las fases 3 y 4, más 2 inválidos) y `data/scian-categorias.json` (propuesta, 23 reglas; los códigos están POR
+  VERIFICAR). `.gitignore` ignora ahora `*.env` (salvo `*.env.ejemplo`), `*.sqlite`, `*.db` y `denue-extraccion*.json`.
+  Probado en local con Python 3.8 y SQLite 3.31: el esquema se aplica, carga los 7 registros, asigna categoría por el
+  prefijo más largo y rechaza los 10 casos inválidos probados.
+- **Fase 3 hecha (2-dic-2026):** `deploy/directorio/denue_sync.py` (sincronización: respaldo, `Cuantificar`,
+  `BuscarAreaAct` por lotes con pausa y 3 reintentos, validación que detiene sin tocar fichas y avisa, aplicación en una
+  transacción, modo `--simulacro`, candado contra corridas simultáneas) y `deploy/directorio/comun.py` (conexión,
+  registro que sustituye el token por `***`, regla de persona moral, categoría por SCIAN, correo por Resend). 27
+  pruebas con una API falsa local: `python3 -m unittest discover -s deploy/directorio/pruebas`. Todas pasan con
+  Python 3.8 / SQLite 3.31. Las rutas y campos de la API siguen POR VERIFICAR (aislados en `ruta_*` y
+  `CAMPOS_ESPERADOS`).
+- **Fase 4 hecha (2-dic-2026):** `deploy/directorio/publicar.py` genera `directorio.json` (resumen) y
+  `fichas/<clee>.json` por lista blanca, con el enmascarado aplicado en la VM (tres primeros caracteres sin contar
+  espacios y `•••••` de largo fijo), sin coordenadas, sin razón social de persona física, con nombre enmascarado si
+  parece de persona (D5), cita del INEGI, edición, fecha de extracción, última sincronización y campos que actualizó
+  Acambaro.com.mx. Oculta bajas y fichas con 2 ausencias seguidas del DENUE. Escribe cada versión aparte y cambia el
+  enlace `actual` de golpe. La sincronización lo llama al terminar; si falla, la base queda sincronizada y avisa.
+  49 pruebas en total (22 nuevas), entre ellas una que recorre todos los JSON buscando datos sensibles completos.
+- **Fase 5 hecha (2-dic-2026):** el receptor (`deploy/formularios/formularios.py`) suma `POST /api/ficha` con las
+  mismas protecciones (Origin, JSON exacto, campo trampa, 5 envíos por IP cada 10 min y tope diario compartido):
+  aprobar, reclamar y corregir quedan pendientes; la baja oculta la ficha y regenera los JSON al momento, salvo que la
+  ficha tenga contraseña y no coincida (5 fallos por ficha al día). La contraseña nunca se guarda. Los avisos por
+  correo no llevan datos completos. Las solicitudes se borran a los 12 meses. La ruta solo existe si `DIRECTORIO_DB`
+  está definida. `formularios.service` pasa de `DynamicUser` a un usuario fijo `formularios` (migración POR VERIFICAR
+  en la VM). `sitio.caddy` suma `/api/ficha` y sirve `/datos/*` desde `/var/lib/directorio-publico/actual`
+  (`caddy validate` POR VERIFICAR). 67 pruebas en total (18 nuevas del receptor, incluida una de que el diagnóstico
+  sigue funcionando).
+- **Fase 6 hecha (2-dic-2026):** el sitio lee `/datos/directorio.json` y, si no existe (piloto actual), vuelve a
+  `data/directorio.json` de ejemplo. La ficha (`negocio.html`) pide `/datos/fichas/<id>.json` y muestra la etiqueta
+  «Datos del DENUE sin confirmar por el negocio», los avisos, los datos enmascarados (gris, con texto para lector de
+  pantalla), el botón desactivado «Ubicación (Próximamente)» y al final la fuente: edición del DENUE, fecha de
+  extracción, última sincronización, qué actualizó Acambaro.com.mx y que no es producto oficial del INEGI.
+  `assets/js/es-tu-negocio.js` agrega el formulario «¿Es tu negocio?» (aprobar por dato, reclamar, corregir, baja) que
+  manda a `/api/ficha`; tras una baja aplicada quita la ficha y el formulario. «Últimos negocios agregados» solo
+  muestra fichas verificadas. Página nueva `acerca-del-directorio.html` (en el sitemap, `llms.txt` y
+  `scripts/seo-cabeceras.py`), enlazada desde el pie de las páginas del directorio y desde cada ficha. CSS v16,
+  `util.js` v5, `directorio.js` v8. Probado en el navegador con un servidor local, la API falsa y el receptor real
+  (aprobación y baja con datos ficticios, sin errores en consola). 67 pruebas OK.
+- **Fase 7 hecha (2-dic-2026):** `deploy/directorio/denue-sync.service` (oneshot, usuario `formularios`, mismo
+  endurecimiento que el receptor, `MemoryMax=256M`, tope de 2 h; carga `/etc/denue.env` y `/etc/formularios.env`
+  para Resend) y `denue-sync.timer` (`*-05,11-20 04:00:00 America/Mexico_City`, `Persistent`, hasta 1 h al azar).
+  `deploy/directorio/INSTALAR.md`: respaldo, usuario fijo y migración de `/var/lib/private/formularios`, carpeta
+  pública 2750 `formularios:caddy` (antes de arrancar el receptor), simulacro y primera corrida con
+  `systemd-run`, **primera corrida real con `--sin-publicar`** para que las fichas salgan solo junto con el aviso
+  (D1), Caddy, publicación, temporizador, operación y vuelta atrás. `deploy/formularios/INSTALAR.md` apunta a la
+  guía nueva. No se pudieron validar las unidades fuera de Linux.
+- **Fase 8 hecha (2-dic-2026):** `aviso-de-privacidad.html` con el texto del §i del plan: las fichas parten del
+  DENUE y se publican sin que el dueño las pida, con contacto y domicilio enmascarados; qué se publica completo y
+  qué no; invitación uno por uno sin campañas masivas (D4); datos del formulario «¿Es tu negocio?» y su
+  retención; la base del directorio en la misma VM; baja inmediata que la sincronización respeta. Tres
+  precisiones tomadas del código (categoría y CP completos, oculta tras dos ediciones sin aparecer, constancia
+  de aprobación o baja). `docs/aviso-de-privacidad-revision.md` §4 bis marcado como aplicado en PROD.
+- **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`); tu revisión
+  de la rama; instalar en la VM con `deploy/directorio/INSTALAR.md`. **El aviso nuevo y la primera publicación de
+  fichas (paso 9) deben salir el mismo día**: si se fusiona `PROD` con `main` antes, el aviso describiría fichas
+  que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la portada
+  (`espacios.js`) ya leen `/datos` (2-dic-2026, con `Util.traerDirectorio`, compartida con `directorio.js`): con
+  datos del DENUE solo se destaca una ficha confirmada por su dueño y sin posible cierre, y `directorio.json` lleva
+  el WhatsApp para la tarjeta. Cada espacio de `data/espacios.json` lleva `negocio_id` (para el
+  ejemplo) y `clee` (para `/datos`); hoy los CLEE son ficticios (`EJ...`). **Al contratar un anunciante real se
+  pone su CLEE**; un espacio sin `clee` cuenta como libre con `/datos`. el enlace «Acerca del directorio» ya está
+  en los pies de todas las páginas, incluidos SDDA, citas y diagnóstico exprés (2-dic-2026). Antes de cada fecha del
+  temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.
+- **Nota:** `data/scian-categorias.json` se desplegaría con el sitio (el despliegue publica `data/*.json`). No tiene
+  datos personales. Quedan como propuestas, sin respuesta
+  explícita: razón social de persona física oculta del todo, y colonia y CP visibles.
+- **POR VERIFICAR:** clave municipal de Acámbaro, campos y límites de `BuscarAreaAct` y `Cuantificar`, edición y fechas
+  de publicación del DENUE, formato del CLEE, número de unidades, Términos de Libre Uso vigentes (y su dirección,
+  enlazada en `acerca-del-directorio.html`), versiones en la VM y
+  revisión legal; en la VM: `systemd-analyze verify` de las unidades, versión de systemd (zona horaria en
+  `OnCalendar`), migración automática de `DynamicUser`, consumo de memoria de la sincronización y
+  `caddy validate`. Lista completa al final del plan.
+
 ## Si algo cambia, cambiar también
 
 | Si cambias... | Actualiza además |
