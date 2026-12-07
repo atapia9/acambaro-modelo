@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Blog de acambaro.com.mx</title>
+    <link>https://acambaro.com.mx/blog/</link>
+    <description>Notas sobre el directorio de negocios de Acámbaro, cómo aparecer en internet y los servicios de SDDA.</description>
+    <language>es-MX</language>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <atom:link href="https://acambaro.com.mx/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cómo aparece tu negocio en el directorio de Acámbaro</title>
+      <link>https://acambaro.com.mx/blog/como-aparece-tu-negocio-en-el-directorio/</link>
+      <guid isPermaLink="true">https://acambaro.com.mx/blog/como-aparece-tu-negocio-en-el-directorio/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0600</pubDate>
+      <description>De dónde salen los datos del directorio, por qué algunos se ven enmascarados y qué puede hacer el dueño de un negocio con su ficha.</description>
+      <content:encoded><![CDATA[<p>Si buscas tu negocio en <a href="https://acambaro.com.mx/">acambaro.com.mx</a> es posible que ya tenga una ficha, aunque nunca la hayas pedido. Esta nota explica por qué y qué puedes hacer con ella.</p><h2>De dónde vienen los datos</h2><p>La base es el Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI, que es información pública. Cada ficha dice qué edición usó y cuándo se sincronizó. Este directorio no es un producto oficial del INEGI ni está avalado por el INEGI.</p><h2>Por qué algunos datos se ven enmascarados</h2><p>Aunque el DENUE es público, aquí el nombre que parece de una persona, la calle y el número, el teléfono, el correo y la página web se muestran solo con sus primeras letras o cifras hasta que el titular apruebe su publicación.</p><h2>Qué puede hacer el titular</h2><ul><li>Aprobar que se muestren completos los datos que elija.</li><li>Reclamar la ficha para administrarla.</li><li>Corregir datos o agregar descripción, horario y WhatsApp.</li><li>Pedir la baja: la ficha deja de mostrarse en cuanto se recibe la solicitud.</li></ul><p>Antes de publicar cualquier cambio confirmamos con el negocio que quien lo envió puede hacerlo. El detalle está en <a href="https://acambaro.com.mx/acerca-del-directorio.html">Acerca del directorio</a> y en las <a href="https://acambaro.com.mx/preguntas-frecuentes/">preguntas frecuentes</a>.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

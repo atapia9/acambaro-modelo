@@ -28,7 +28,7 @@ sm="$(curl -s -m 20 "$BASE/sitemap.xml")"
 grep -qE 'piloto\.|github\.io' <<<"$sm" && falla "el sitemap tiene dominios de prueba" || ok "sitemap solo con acambaro.com.mx"
 
 echo "== Bateria 2 y 6: datos ficticios, marca heredada y legal"
-paginas="/ /anunciar.html /categoria.html /negocio.html /contacto/ /preguntas-frecuentes/ /sdda/ /sdda/aliados/ /sdda/aliados/proton.html /sdda/diagnostico.html /citas/ /aviso-de-privacidad.html"
+paginas="/ /blog/ /anunciar.html /categoria.html /negocio.html /contacto/ /preguntas-frecuentes/ /sdda/ /sdda/aliados/ /sdda/aliados/proton.html /sdda/diagnostico.html /citas/ /aviso-de-privacidad.html"
 for p in $paginas; do
   c="$(codigo "$p")"; [ "$c" = 200 ] || { falla "$p responde $c"; continue; }
   html="$(curl -s -m 20 "$BASE$p")"

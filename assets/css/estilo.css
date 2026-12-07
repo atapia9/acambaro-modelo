@@ -954,3 +954,15 @@ section { padding-block: 1.75rem; }
 .aviso-cookies a { color: var(--azul-texto); text-decoration: underline; }
 .aviso-cookies__botones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .aviso-cookies__botones .boton { cursor: pointer; font: inherit; font-weight: 700; }
+
+/* ----- 18. Blog (blog/, generado por scripts/blog-generar.py) ----- */
+.blog__entrada { border-top: 1px solid var(--gris-claro); padding-block: 1rem; }
+.blog__entrada h2 { margin: 0; }
+.blog__entrada h2 a { color: var(--azul-texto); }
+.blog__entrada p { margin: 0.35rem 0 0; }
+.blog__fecha { color: var(--gris-fuerte); font-size: 0.9rem; }
+.blog__volver { font-size: 0.95rem; }
+.blog--entrada h2 { margin-top: 1.5rem; }
+.blog--entrada ul { padding-left: 1.25rem; }
+.blog__rss { margin: 1rem 0; padding: 0.6rem 0.75rem; background: var(--gris-fondo); font-size: 0.95rem; }
+.blog__rss span { display: block; color: var(--gris-fuerte); font-size: 0.85rem; }
