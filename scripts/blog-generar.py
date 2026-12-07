@@ -5,7 +5,7 @@
 
 Escribe:
   blog/index.html                  indice de entradas
-  blog/<slug>/index.html           una pagina por entrada
+  blog/<slug>/index.html           una pagina por entrada (borra las de entradas retiradas)
   blog/feed.xml                    feed RSS 2.0 (lo que se reparte a lectores y agregadores)
   sitemap.xml                      reemplaza las lineas /blog/ por las vigentes
 
@@ -137,6 +137,12 @@ for i, e in enumerate(entradas):
     extra = f'  <meta property="article:published_time" content="{iso}">\n'
     p = RAIZ / "blog" / e["slug"]; p.mkdir(exist_ok=True)
     (p / "index.html").write_text(pagina(ruta, 2, f"{e['titulo']} — acambaro.com.mx", e["resumen"], "article", cuerpo, ld, extra))
+
+# Entradas retiradas: borrar su carpeta para que no sigan publicadas (el despliegue sube lo versionado).
+vigentes = {e["slug"] for e in entradas}
+for d in (RAIZ / "blog").iterdir():
+    if d.is_dir() and d.name not in vigentes and [x.name for x in d.iterdir()] == ["index.html"]:
+        (d / "index.html").unlink(); d.rmdir(); print("retirada:", d.name)
 
 # ---- Feed RSS 2.0 -----------------------------------------------------------------------------
 def absolutas(html, ruta):
