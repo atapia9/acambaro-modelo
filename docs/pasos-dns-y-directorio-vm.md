@@ -48,8 +48,16 @@ WordPress.com de Claude, con la confirmación de Armando, y se comprobaron con `
 - `privacidad@acambaro.com.mx`: **sin rebote**; Proton aceptó el mensaje, así que el buzón existe y recibirá los reportes
   DMARC. Es una deducción por la ausencia de rebote: conviene ver que el mensaje de prueba esté en el buzón.
 
-**Falta:** enviar un correo desde `ceo@` a Gmail y, en «Mostrar original», comprobar que SPF y DKIM digan `PASS`.
-Se hace desde la cuenta de Proton; no se pudo desde Gmail.
+- Correo desde `ceo@acambaro.com.mx` a mail-tester.com (7-dic-2026, 02:41 UTC): **10/10**, con los tres controles en `PASS`.
+  - SPF: `PASS` (IP 185.70.43.18, de Proton).
+  - DKIM: `PASS`, clave de 2048 bits, selector `protonmail2`, `header.d=acambaro.com.mx`.
+  - DMARC: `PASS` (`p=quarantine`).
+
+  Una prueba anterior, de `ceo@` a un Gmail que se reenvía a Proton, no sirvió: el correo quedó dentro de Proton (salto
+  interno, cifrado de extremo a extremo) y Gmail no lo evaluó. Para estas pruebas conviene un destino externo que no
+  se reenvíe a Proton.
+
+**Con esto, la sección A queda cerrada.** No hay verificaciones pendientes del DNS de correo.
 
 ### Procedimiento original (referencia)
 
