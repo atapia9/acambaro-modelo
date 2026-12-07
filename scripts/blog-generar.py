@@ -24,10 +24,11 @@ CSS = "assets/css/estilo.css?v=18"
 TZ = datetime.timezone(datetime.timedelta(hours=-6))  # Mexico central, sin horario de verano
 
 datos = json.loads((RAIZ / "data" / "blog.json").read_text())
-entradas = sorted(datos["entradas"], key=lambda e: e["fecha"], reverse=True)
+entradas = sorted(datos["entradas"], key=lambda e: (e["fecha"], e.get("hora", "12:00")), reverse=True)
 for e in entradas:
     assert re.fullmatch(r"[a-z0-9-]+", e["slug"]), e["slug"]
     datetime.date.fromisoformat(e["fecha"])
+    datetime.time.fromisoformat(e.get("hora", "12:00"))
 
 # ---- Plantilla: <head> propio + encabezado y pie tomados de una pagina existente -------------
 base = (RAIZ / "preguntas-frecuentes" / "index.html").read_text()
@@ -150,9 +151,10 @@ def absolutas(html, ruta):
     from urllib.parse import urljoin
     return re.sub(r'(href|src)="([^"#:]+)"', lambda m: f'{m.group(1)}="{urljoin(BASE + ruta, m.group(2))}"', html)
 
-def pub(iso):
+def pub(iso, hora="12:00"):
     d = datetime.date.fromisoformat(iso)
-    return format_datetime(datetime.datetime(d.year, d.month, d.day, 12, 0, tzinfo=TZ))
+    t = datetime.time.fromisoformat(hora)
+    return format_datetime(datetime.datetime(d.year, d.month, d.day, t.hour, t.minute, tzinfo=TZ))
 
 items = []
 for e in entradas:
@@ -162,7 +164,7 @@ for e in entradas:
       <title>{xesc(e['titulo'])}</title>
       <link>{url}</link>
       <guid isPermaLink="true">{url}</guid>
-      <pubDate>{pub(e['fecha'])}</pubDate>
+      <pubDate>{pub(e['fecha'], e.get('hora', '12:00'))}</pubDate>
       <description>{xesc(e['resumen'])}</description>
       <content:encoded><![CDATA[{html}]]></content:encoded>
     </item>""")
@@ -173,7 +175,7 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
     <link>{BASE}/blog/</link>
     <description>{xesc(datos['descripcion'])}</description>
     <language>es-MX</language>
-    <lastBuildDate>{pub(entradas[0]['fecha'])}</lastBuildDate>
+    <lastBuildDate>{pub(entradas[0]['fecha'], entradas[0].get('hora', '12:00'))}</lastBuildDate>
     <atom:link href="{BASE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
 {chr(10).join(items)}
   </channel>

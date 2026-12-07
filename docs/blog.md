@@ -16,6 +16,7 @@
 ## Cómo publicar una entrada
 
 1. Agrega un objeto al arreglo `entradas` de `data/blog.json` (`slug` en minúsculas y guiones, `fecha` AAAA-MM-DD,
+   `hora` opcional HH:MM (por omisión 12:00; el feed la usa como `pubDate`, útil si un lector solo toma entradas nuevas),
    `resumen` de una o dos frases, `cuerpo` como lista de bloques HTML). Los enlaces del cuerpo son relativos a
    `/blog/<slug>/` (por ejemplo `../../contacto/`); en el feed se vuelven absolutos solos.
 2. Corre `python3 scripts/blog-generar.py` (se puede repetir; no duplica nada).
