@@ -186,7 +186,9 @@ Notas:
 - Revisión legal del aviso de privacidad: el texto sigue marcado «pendiente de revisión legal».
 - Issue [ficha-google-acambaro#1](https://github.com/atapia9/ficha-google-acambaro/issues/1): el asistente
   muestra el registro completo del DENUE a quien abre el enlace, sin validar al titular. Revisión de Codex del PR 4,
-  P1, `assets/js/directorio.js`, botón «Solicitar mi ficha en Google Maps».
+  P1, `assets/js/directorio.js`, botón «Solicitar mi ficha en Google Maps». **Mitigado:** `publicar.py` ya no
+  manda `denue_id` (`FICHA_GOOGLE_HABILITADA = False`), así que el botón no aparece en ninguna ficha y esto deja
+  de bloquear la publicación. Encender la bandera solo cuando se cierre el issue.
 - Clave municipal y edición del DENUE confirmadas.
 
 Los pasos 1 a 8 no publican nada y se pueden hacer antes.
