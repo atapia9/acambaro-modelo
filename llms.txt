@@ -21,6 +21,8 @@ Datos clave:
 
 ## Opcional
 
+- [Blog](https://acambaro.com.mx/blog/): notas sobre el directorio y la presencia digital de los negocios. Feed RSS: https://acambaro.com.mx/blog/feed.xml
+
 - [Contacto](https://acambaro.com.mx/contacto/): WhatsApp y correo.
 - [Preguntas frecuentes](https://acambaro.com.mx/preguntas-frecuentes/)
 - [Aviso de privacidad](https://acambaro.com.mx/aviso-de-privacidad.html)
