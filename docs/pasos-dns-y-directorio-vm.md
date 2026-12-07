@@ -189,5 +189,6 @@ Los pasos 1 a 8 no publican nada y se pueden hacer antes.
 
 - La causa exacta del 302 (qué Caddyfile corre hoy en la VM): no se entró a la VM.
 - `caddy validate` sobre el `sitio.caddy` nuevo: no se corrió fuera de la VM.
-- Dónde se administra el DNS del dominio y quién envía correo por BlueTie.
+- Si algo seguía enviando correo del dominio por BlueTie al quitarlo del SPF (6-dic-2026). El DNS se administra en
+  WordPress.com: eso ya se verificó y se usó en la sección A.
 - El comportamiento de `/api/ficha` en el piloto (`/api/salud` responde 200, pero eso no lo demuestra).
