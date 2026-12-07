@@ -41,11 +41,15 @@ WordPress.com de Claude, con la confirmación de Armando, y se comprobaron con `
   «nombre»). Creaba `ghs.googlehosted.com.acambaro.com.mx`, que nada usaba ni el repositorio referencia.
 - **Vuelta atrás:** para deshacer, vuelve a poner los valores de la columna «Antes».
 
-**Falta (manual):**
+**Verificaciones manuales (6-dic-2026, desde Gmail):**
 
-- Mandar un correo desde `ceo@` a Gmail y comprobar en «Mostrar original» que SPF y DKIM digan `PASS`.
-- Confirmar que el buzón `privacidad@acambaro.com.mx` existe: ahí llegan los reportes diarios de DMARC.
-- Enviar un correo a `contraloria@acambaro.com.mx` desde otra cuenta: debe rebotar (sin catch-all).
+- `contraloria@acambaro.com.mx`: **rebotó**, como se esperaba (sin catch-all). Respuesta de `mail.protonmail.ch`:
+  `550 5.1.1 Recipient address rejected: Address does not exist`.
+- `privacidad@acambaro.com.mx`: **sin rebote**; Proton aceptó el mensaje, así que el buzón existe y recibirá los reportes
+  DMARC. Es una deducción por la ausencia de rebote: conviene ver que el mensaje de prueba esté en el buzón.
+
+**Falta:** enviar un correo desde `ceo@` a Gmail y, en «Mostrar original», comprobar que SPF y DKIM digan `PASS`.
+Se hace desde la cuenta de Proton; no se pudo desde Gmail.
 
 ### Procedimiento original (referencia)
 
