@@ -3,6 +3,29 @@
   "descripcion": "Notas sobre el directorio de negocios de Acámbaro, cómo aparecer en internet y los servicios de SDDA.",
   "entradas": [
     {
+      "slug": "que-es-acambaro-com-mx-y-que-ofrecera-en-2027",
+      "titulo": "Acámbaro.com.mx: qué es y qué ofrecerá en 2027",
+      "fecha": "2026-12-08",
+      "hora": "09:00",
+      "resumen": "Un recorrido sencillo por lo que es el proyecto, lo que verás a partir del 1 de enero de 2027 y lo que todavía está en construcción.",
+      "cuerpo": [
+        "<p>Le pedimos a un asistente de inteligencia artificial que resumiera, con lo que está publicado, qué es este proyecto y qué viene. El resultado nos pareció claro, así que lo compartimos: puedes leer la <a href=\"https://chatgpt.com/s/t_6b163593c14c81919af748cdeb1ee84b\" rel=\"noopener\">conversación completa en ChatGPT</a>. Aquí va la versión corta, revisada por nosotros.</p>",
+        "<h2>Qué es Acámbaro.com.mx</h2>",
+        "<p>Es un proyecto de desarrollo económico local para ayudar a los negocios y emprendedores de Acámbaro, Guanajuato, a administrar mejor, aparecer en internet y encontrar clientes. Tiene tres partes: un <a href=\"../../\">directorio de negocios</a>, los <a href=\"../../sdda/\">Servicios Digitales de Acámbaro (SDDA)</a>, que son consultoría para micro y pequeñas empresas, y herramientas tecnológicas para organizar la información de los negocios.</p>",
+        "<h2>Qué verás a partir del 1 de enero de 2027</h2>",
+        "<ul><li>Un directorio con negocios organizados por categorías y un buscador por nombre o actividad.</li><li>Una ficha para cada negocio.</li><li>Un apartado de últimos registros.</li><li>Espacios destacados de pago, siempre identificados como anuncios.</li><li>Las publicaciones actuales, conservadas y reorganizadas.</li></ul>",
+        "<p>Aparecer en el directorio con una ficha básica es gratis. Lo que se paga son los espacios destacados, no la presencia.</p>",
+        "<h2>Qué se está construyendo en el piloto</h2>",
+        "<p>El <a href=\"https://piloto.acambaro.com.mx/\">piloto</a> es donde probamos las novedades antes de pasarlas al sitio principal:</p>",
+        "<ul><li><strong>SDDA:</strong> el <a href=\"../../sdda/diagnostico.html\">Diagnóstico exprés gratuito</a> y servicios para negocios de 5 a 50 personas.</li><li><strong>Datos del DENUE:</strong> estamos incorporando negocios del directorio público del INEGI. Antes de mostrar un teléfono, un correo o una dirección completa, el titular debe aprobarlo. Lo explicamos en <a href=\"../como-aparece-tu-negocio-en-el-directorio/\">esta nota</a>.</li><li><strong>Google Maps:</strong> una ayuda para que cada negocio pida y administre su perfil en Google.</li><li><strong>Acceso para asistentes de IA:</strong> una forma de que herramientas de inteligencia artificial consulten el directorio.</li></ul>",
+        "<h2>Lo que todavía no está listo</h2>",
+        "<p>El 1 de enero de 2027 es la fecha prevista para la nueva etapa pública, no una promesa de que todo funcione ese día. Algunas piezas, como el acceso para asistentes de IA y la conexión directa con Google, siguen en desarrollo. Las iremos anunciando aquí cuando estén disponibles.</p>",
+        "<p>Este resumen lo generó una IA y puede tener errores. Lo vigente está en el <a href=\"../../acerca-del-directorio.html\">Acerca del directorio</a> y en las <a href=\"../../preguntas-frecuentes/\">preguntas frecuentes</a>.</p>",
+        "<p>¿Tienes un negocio en Acámbaro? <a href=\"../../sdda/diagnostico.html\">Pide tu Diagnóstico exprés</a> sin costo.</p>",
+        "<p><em>Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Jesús Armando Tapia Gallegos.</em></p>"
+      ]
+    },
+    {
       "slug": "calendario-de-adviento-conocenos-y-pide-tu-diagnostico-expres",
       "titulo": "Calendario de adviento: conócenos y pide tu Diagnóstico exprés gratis",
       "fecha": "2026-12-06",
