@@ -1,21 +1,57 @@
 # Pasos pendientes del piloto: DNS de correo y directorio en la VM
 
-Estado al 6 de diciembre de 2026, después de fusionar el PR 4 (`PROD` en `main`) y correr
-`scripts/qa-lanzamiento.sh` contra `https://piloto.acambaro.com.mx`.
+Estado al 6 de diciembre de 2026 (actualizado la noche del 6 al 7), después de fusionar el PR 4 (`PROD` en `main`)
+y correr `scripts/qa-lanzamiento.sh` contra `https://piloto.acambaro.com.mx`.
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
 
-Este documento solo describe pasos. Nada de lo que sigue se ha ejecutado: el DNS y la VM los cambia una persona.
+La sección A (DNS) **ya se ejecutó** el 6 de diciembre de 2026; queda registrada abajo, con los valores
+anteriores para volver atrás. La sección B (VM) sigue pendiente: la VM la cambia una persona.
 
 | Qué | Origen | Dónde se hace |
 |---|---|---|
-| A. SPF aún autoriza a `bluetie.com` | `FALLA` de `qa-lanzamiento.sh` | Panel del DNS del dominio |
-| A. DMARC sin `rua` | `FALLA` de `qa-lanzamiento.sh` | Panel del DNS del dominio |
+| A. SPF aún autoriza a `bluetie.com` | `FALLA` de `qa-lanzamiento.sh` | **Hecho** (6-dic-2026) |
+| A. DMARC sin `rua` | `FALLA` de `qa-lanzamiento.sh` | **Hecho** (6-dic-2026) |
+| A. `www` sin registro (el comodín `*` se apuntaba a sí mismo) | Aviso del panel de WordPress.com | **Hecho** (6-dic-2026) |
+| A. CNAME suelto `ghs.googlehosted.com` | Revisión de la zona | **Hecho**: borrado (6-dic-2026) |
 | B. `/datos/*` responde 302 a WordPress | Comprobación extra posterior al QA | VM de GCP (Caddy y directorio) |
 
 ---
 
-## A. DNS: SPF y DMARC
+## A. DNS: SPF y DMARC (hecho)
+
+### Lo que se hizo (6 de diciembre de 2026)
+
+El DNS del dominio lo sirve WordPress.com (`ns1/2/3.wordpress.com`). Los cambios se hicieron desde el conector de
+WordPress.com de Claude, con la confirmación de Armando, y se comprobaron con `dig` y con `scripts/qa-lanzamiento.sh`
+(0 fallas).
+
+| Registro | Antes | Después |
+|---|---|---|
+| TXT `acambaro.com.mx` (SPF) | `v=spf1 include:_spf.protonmail.ch include:spf.bluetie.com ~all` | `v=spf1 include:_spf.protonmail.ch ~all` |
+| TXT `_dmarc` | `v=DMARC1; p=quarantine` | `v=DMARC1; p=quarantine; rua=mailto:privacidad@acambaro.com.mx` |
+| CNAME `www` | no existía | `acambaro.com.mx.` (TTL 3600) |
+| CNAME `ghs.googlehosted.com` | `wordpress.com.` (TTL 3600) | borrado |
+
+- **`www`:** el comodín `*` apunta a `www.acambaro.com.mx.` y `www` no tenía registro, así que se apuntaban en círculo y
+  `www` daba SERVFAIL. El CNAME explícito es el mismo que restaura «Restaurar registro CNAME por defecto» en el panel
+  y el que recomienda `deploy/CORTE-PRODUCCION.md`. Tras el cambio, `https://www.acambaro.com.mx` termina en
+  `https://acambaro.com.mx/` (200).
+- **`ghs.googlehosted.com`:** era un CNAME mal capturado (el destino de Google Sites/Blogger escrito en el campo
+  «nombre»). Creaba `ghs.googlehosted.com.acambaro.com.mx`, que nada usaba ni el repositorio referencia.
+- **Vuelta atrás:** para deshacer, vuelve a poner los valores de la columna «Antes».
+
+**Verificaciones manuales (6-dic-2026, desde Gmail):**
+
+- `contraloria@acambaro.com.mx`: **rebotó**, como se esperaba (sin catch-all). Respuesta de `mail.protonmail.ch`:
+  `550 5.1.1 Recipient address rejected: Address does not exist`.
+- `privacidad@acambaro.com.mx`: **sin rebote**; Proton aceptó el mensaje, así que el buzón existe y recibirá los reportes
+  DMARC. Es una deducción por la ausencia de rebote: conviene ver que el mensaje de prueba esté en el buzón.
+
+**Falta:** enviar un correo desde `ceo@` a Gmail y, en «Mostrar original», comprobar que SPF y DKIM digan `PASS`.
+Se hace desde la cuenta de Proton; no se pudo desde Gmail.
+
+### Procedimiento original (referencia)
 
 Registros al momento de la revisión (consulta con `dig`):
 
@@ -62,7 +98,7 @@ _dmarc.acambaro.com.mx TXT  "v=DMARC1; p=quarantine"
 No se tocan MX, DKIM de Proton ni `resend._domainkey`.
 
 Después, vuelve a correr `scripts/qa-lanzamiento.sh`: las dos fallas de la batería «Correo del dominio (DNS)»
-deben pasar a `OK`. La verificación manual de `contraloria@` (debe rebotar, sin catch-all) sigue pendiente.
+deben pasar a `OK` (así pasó el 6-dic-2026). La verificación manual de `contraloria@` sigue pendiente.
 
 ---
 
