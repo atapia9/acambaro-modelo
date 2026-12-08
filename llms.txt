@@ -6,6 +6,7 @@ Datos clave:
 - Ubicación: Acámbaro, Guanajuato, México. Idioma: español (México).
 - Diagnóstico exprés: revisión gratuita de cómo los clientes encuentran un negocio en internet; para micronegocios de cualquier región del país. Se pide con un formulario y las recomendaciones llegan por correo.
 - SDDA: el primer paso siempre es un Diagnóstico Exprés gratuito de 30 minutos. Precios en pesos mexicanos más IVA.
+- Atención 24/7 por Telegram: https://t.me/AcambaroAtencionBot (asistente que califica la consulta y agenda una llamada de diagnóstico gratuita de 30 minutos).
 - Canal de YouTube: https://www.youtube.com/@AcambaroComMX · Facebook: https://www.facebook.com/acambaroguanajuatomexico/ · LinkedIn: https://www.linkedin.com/company/acambaro-com-mx/ · Instagram: https://www.instagram.com/acambarocommx/
 
 ## Páginas principales

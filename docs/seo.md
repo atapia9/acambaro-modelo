@@ -25,6 +25,11 @@ Para cambiar un título, una descripción o los datos estructurados, edita el sc
 Proton además `FAQPage`, generado desde `data/proton.json`. Los productos de Proton **no** se marcan como `Product`
 (no son de SDDA) y los paquetes SDDA se agregan como servicios solo cuando tengan precio. Ver `docs/aliados.md`.
 
+## Telegram (8-dic-2026)
+
+`llms.txt` menciona la atención 24/7 por Telegram. No se agregó `contactPoint` al JSON-LD: `seo-cabeceras.py` no usa
+ese campo. La entrada del blog sobre atención fuera de horario lleva canónica, Open Graph general y `BlogPosting`.
+
 ## Lo que está apagado a propósito
 
 - **El piloto no se indexa.** Caddy manda `X-Robots-Tag: noindex, nofollow` en `piloto.acambaro.com.mx`. Así Google no
