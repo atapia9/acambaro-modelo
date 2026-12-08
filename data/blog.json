@@ -3,6 +3,34 @@
   "descripcion": "Notas sobre el directorio de negocios de Acámbaro, cómo aparecer en internet y los servicios de SDDA.",
   "entradas": [
     {
+      "slug": "cliente-escribe-de-noche-atencion-24-7",
+      "titulo": "Un cliente me escribe a las 11 de la noche. ¿Qué hago si nadie le contesta?",
+      "fecha": "2026-12-09",
+      "hora": "09:00",
+      "resumen": "Cómo no perder al cliente que escribe fuera de horario, sin quedarse despierto: cinco pasos, un ejemplo con números y una tarea de 30 minutos para esta semana.",
+      "cuerpo": [
+        "<h2>Por qué importa</h2>",
+        "<p>Muchos clientes escriben cuando el negocio ya cerró: después de la cena, en domingo o mientras esperan en una fila. Ese es el momento en que se acuerdan de lo que necesitan. Si nadie les contesta, la pregunta se enfría. A la mañana siguiente es probable que ya le hayan preguntado a otro negocio.</p>",
+        "<p>No se trata de estar despierto las 24 horas. Se trata de que <strong>el primer contacto no se pierda</strong>: saludar, pedir los datos mínimos y dejar claro cuál es el siguiente paso. Eso lo puede hacer un mensaje automático o un asistente. La plática de fondo, la que cierra la venta, la sigue haciendo una persona.</p>",
+        "<h2>Cómo se hace</h2>",
+        "<ol><li><strong>Escriba las preguntas que siempre hace.</strong> Casi todo negocio pregunta lo mismo a un cliente nuevo: su nombre, qué necesita, para cuándo y cómo contactarlo. Póngalas en una hoja, en el orden en que las hace.</li><li><strong>Elija el canal donde ya le escriben.</strong> Si sus clientes le escriben por WhatsApp, empiece ahí. WhatsApp Business permite dejar un mensaje automático de ausencia para cuando usted no está.</li><li><strong>Diga qué va a pasar después.</strong> Un buen mensaje automático no solo saluda. Dice cuándo va a contestar una persona («Le respondo mañana antes de las 10») o deja un enlace para agendar.</li><li><strong>Revise cada mañana lo que llegó.</strong> Conteste primero lo que tiene fecha o lo que ya trae los datos completos.</li><li><strong>Pruébelo usted mismo una vez por semana.</strong> Escríbase desde otro teléfono, como si fuera cliente. Si algo confunde, corríjalo.</li></ol>",
+        "<h3>Así lo hacemos en Acambaro.com.mx</h3>",
+        "<p>Abrimos un asistente de atención 24/7 en Telegram: <strong>@AcambaroAtencionBot</strong>. Funciona en cuatro pasos:</p>",
+        "<ol><li>Abra Telegram y escanee el código o busque @AcambaroAtencionBot.</li><li>Escriba «Hola».</li><li>Conteste unas preguntas rápidas sobre su negocio, qué quiere lograr y cuándo quiere empezar.</li><li>Deje su correo y elija horario para una llamada de diagnóstico gratuita de 30 minutos.</li></ol>",
+        "<p><a href=\"https://t.me/AcambaroAtencionBot\">Escribirnos en Telegram</a></p>",
+        "<p><img src=\"../../assets/img/telegram-acambaro-qr.png\" alt=\"Código QR para abrir @AcambaroAtencionBot en Telegram\" width=\"220\" height=\"220\"></p>",
+        "<h2>Ejemplo</h2>",
+        "<blockquote><p><strong>Ejemplo con números inventados.</strong> Una papelería recibe 20 mensajes a la semana y 6 llegan fuera de horario. Si contesta hasta el día siguiente y la mitad de esas personas ya compró en otro lado, pierde 3 ventas a la semana. Con una venta promedio de $250, son $750 a la semana: unos $3,000 al mes. Un mensaje automático que pida los datos y prometa respuesta a primera hora puede recuperar parte de esas ventas.</p></blockquote>",
+        "<h2>Qué hacer esta semana (30 minutos)</h2>",
+        "<p>Escriba sus cuatro preguntas de siempre y active el mensaje automático de ausencia en el canal donde más le escriben. Después mándese un mensaje desde otro teléfono y vea cómo se siente del lado del cliente.</p>",
+        "<p>Si quiere ver un ejemplo funcionando, escriba «Hola» a <strong>@AcambaroAtencionBot</strong> en Telegram.</p>",
+        "<h2>¿Quiere saber dónde se le están yendo los clientes?</h2>",
+        "<p>Haga el <strong>Diagnóstico exprés</strong>: es gratuito y le dice qué revisar primero en la presencia digital de su negocio.</p>",
+        "<p><a href=\"../../diagnostico-expres/\">Hacer el Diagnóstico exprés</a></p>",
+        "<p><em>Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Jesús Armando Tapia Gallegos.</em></p>"
+      ]
+    },
+    {
       "slug": "que-es-acambaro-com-mx-y-que-ofrecera-en-2027",
       "titulo": "Acámbaro.com.mx: qué es y qué ofrecerá en 2027",
       "fecha": "2026-12-06",
