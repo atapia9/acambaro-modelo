@@ -48,7 +48,9 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
   (`assets/img/telegram-acambaro-qr.png`, oculto en celular) en `/citas/`, `/diagnostico-expres/` y `/sdda/`, muestra
   de servicio en `/sdda/` y el artículo `/blog/cliente-escribe-de-noche-atencion-24-7/`. Hoja `estilo.css?v=19`,
   `analitica.js?v=5`. No hay cambios en la VM.
-- Falta: que los avisos de privacidad cubran los datos que recoge el bot; decidir si la portada del directorio lleva el
+- Avisos de privacidad: apartado «El asistente en Telegram» (`aviso-de-privacidad.html#telegram-bot`); pendientes en
+  `docs/aviso-de-privacidad-revision.md`.
+- Falta: decidir si la portada del directorio lleva el
   bloque y si habrá botón flotante; definir alcance y precio de la muestra de servicio.
 
 ## Pendiente, en este orden
