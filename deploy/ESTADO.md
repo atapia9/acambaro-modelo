@@ -42,6 +42,15 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
   `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Los precios SDDA de los paquetes siguen sin definir
   (la página dice «se lo decimos antes de empezar»). Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
 
+## Atención 24/7 por Telegram (8-dic-2026, se publica al fusionar su PR)
+
+- Bot `@AcambaroAtencionBot`: enlace en el pie de todas las páginas públicas (menos `404.html`), bloque con QR
+  (`assets/img/telegram-acambaro-qr.png`, oculto en celular) en `/citas/`, `/diagnostico-expres/` y `/sdda/`, muestra
+  de servicio en `/sdda/` y el artículo `/blog/cliente-escribe-de-noche-atencion-24-7/`. Hoja `estilo.css?v=19`,
+  `analitica.js?v=5`. No hay cambios en la VM.
+- Falta: que los avisos de privacidad cubran los datos que recoge el bot; decidir si la portada del directorio lleva el
+  bloque y si habrá botón flotante; definir alcance y precio de la muestra de servicio.
+
 ## Pendiente, en este orden
 
 1. **Configurar la propiedad GA4** (antes del 31-dic-2026): conservación 14 meses (lo dice el aviso de privacidad),

@@ -103,6 +103,10 @@
   }
 
   function clasificar(a) {
+    // Bot de Telegram: la ubicacion viaja en destino (el receptor ya lo guarda) y a GA4 como ubicacion.
+    if (a.dataset.telegram) {
+      return { tipo: "telegram_clic", destino: a.dataset.telegram, extra: { ubicacion: a.dataset.telegram } };
+    }
     if (a.dataset.evento) return { tipo: a.dataset.evento, destino: a.dataset.eventoDestino };
     var href = a.getAttribute("href") || "";
     if (/^tel:/i.test(href)) return { tipo: "telefono" };

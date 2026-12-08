@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape as xesc
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://acambaro.com.mx"
 OG_IMG = BASE + "/assets/img/og-acambaro.png"
-CSS = "assets/css/estilo.css?v=18"
+CSS = "assets/css/estilo.css?v=19"
 TZ = datetime.timezone(datetime.timedelta(hours=-6))  # Mexico central, sin horario de verano
 
 datos = json.loads((RAIZ / "data" / "blog.json").read_text())
@@ -86,7 +86,7 @@ def pagina(ruta, profundidad, titulo, desc, tipo, cuerpo, ld, extra_og=""):
   </script>
   <link rel="stylesheet" href="{pre}{CSS}">
   <script src="{pre}assets/js/tema.js?v=1" defer></script>
-  <script src="{pre}assets/js/analitica.js?v=4" defer></script>
+  <script src="{pre}assets/js/analitica.js?v=5" defer></script>
   <script src="{pre}assets/js/clima.js?v=2" defer></script>
 </head>
 """
