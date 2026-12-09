@@ -337,6 +337,14 @@
     if (n.direccion) fila("Direccion", n.direccion);
     if (n.horario) fila("Horario", n.horario);
     if (n.telefono) fila("Telefono", n.telefono, "ficha-tel");
+    if (n.web && /^https:\/\//.test(n.web)) {
+      var dw = document.createElement("div");
+      dw.appendChild(el("dt", null, "Sitio web"));
+      var ddw = el("dd", "valor");
+      var aw = el("a", null, n.web.replace(/^https:\/\//, ""));
+      aw.href = n.web; aw.rel = "noopener noreferrer";
+      ddw.appendChild(aw); dw.appendChild(ddw); dl.appendChild(dw);
+    }
     cont.appendChild(dl);
 
     var acciones = el("div", "ficha-acciones");

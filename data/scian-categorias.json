@@ -18,6 +18,7 @@
     { "prefijo": "6211",   "categoria": "salud-y-farmacias",         "nota": "Consultorios medicos" },
     { "prefijo": "6212",   "categoria": "salud-y-farmacias",         "nota": "Consultorios dentales" },
     { "prefijo": "6215",   "categoria": "salud-y-farmacias",         "nota": "Laboratorios medicos y de diagnostico" },
+    { "prefijo": "5416",   "categoria": "servicios-profesionales",  "nota": "Consultoria administrativa, cientifica y tecnica", "verificar": true },
     { "prefijo": "54194",  "categoria": "mascotas-y-veterinarias",   "nota": "Servicios veterinarios", "verificar": true },
     { "prefijo": "4632",   "categoria": "ropa-y-calzado",            "nota": "Ropa, bisuteria y accesorios de vestir" },
     { "prefijo": "4633",   "categoria": "ropa-y-calzado",            "nota": "Calzado" },
