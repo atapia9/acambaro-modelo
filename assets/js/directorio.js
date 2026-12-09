@@ -13,6 +13,7 @@
   // Asistente "Su ficha en Google Maps" de SDDA (repo ficha-google-acambaro, Cloud Run).
   // Cambiar por https://ficha.acambaro.com.mx cuando se mapee el dominio.
   var FICHA_GOOGLE = "https://ficha-google-928611164506.us-central1.run.app";
+  var TELEGRAM_SDDA = "https://t.me/AcambaroAtencionBot";
 
   var TOPE_CATEGORIA = 12; // segundo nivel de inventario: hasta 12 destacados por categoria
   var N_ULTIMOS = 5;       // cuantos negocios recientes se muestran en la portada
@@ -37,6 +38,15 @@
   function registrarClic(negocioId, tipo) {
     // Clics por negocio para el reporte al anunciante (analitica propia, ver docs/analitica.md).
     if (window.Analitica) window.Analitica.evento("directorio", { negocio: negocioId, accion: tipo });
+  }
+
+  function botonTelegramSDDA(negocioId) {
+    var a = el("a", "boton boton--claro", "Atención 24/7 en Telegram: @AcambaroAtencionBot");
+    a.href = TELEGRAM_SDDA;
+    a.rel = "noopener noreferrer";
+    a.target = "_blank";
+    a.addEventListener("click", function () { registrarClic(negocioId, "telegram"); });
+    return a;
   }
 
   // Primero /datos/ (fichas reales); si no hay, las de ejemplo. Marca de donde vino cada lista.
@@ -353,6 +363,7 @@
       wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
       acciones.appendChild(wa);
     }
+    if (n.id === "sdda-001") acciones.appendChild(botonTelegramSDDA(n.id));
     // Perfil en Google (D6 del plan PROD). En PROD solo aparece en fichas reclamadas o verificadas.
     if (n.ficticio) {
       var gm = el("a", "boton boton--claro", "Solicitar mi ficha en Google Maps (demostración)");
@@ -434,6 +445,7 @@
       wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
       acciones.appendChild(wa);
     }
+    if (n.id === "sdda-001") acciones.appendChild(botonTelegramSDDA(n.id));
     // D6: el perfil en Google. publicar.py no manda denue_id mientras el asistente no valide al titular
     // (FICHA_GOOGLE_HABILITADA, ficha-google-acambaro#1); despues, solo en fichas reclamadas o verificadas,
     // porque el asistente muestra el registro completo del DENUE a quien lo abre.
