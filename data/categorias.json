@@ -90,6 +90,15 @@
       "icono": null,
       "orden": 10,
       "activa": true
+    },
+    {
+      "id": "servicios-profesionales",
+      "nombre": "Servicios profesionales",
+      "slug": "servicios-profesionales",
+      "descripcion_corta": "Consultoria, contadores, abogados y diseno.",
+      "icono": null,
+      "orden": 11,
+      "activa": true
     }
   ]
 }

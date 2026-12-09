@@ -1,4 +1,16 @@
 {
-  "_comentario": "Solo negocios REALES con autorizacion documentada de publicacion. El conjunto ficticio de pruebas esta en docs/ejemplo/ (no se publica). Formato de cada ficha: ver docs/ejemplo/directorio-ejemplo.json.",
-  "negocios": []
+  "_comentario": "Solo negocios REALES con autorizacion documentada de publicacion. El conjunto ficticio de pruebas esta en docs/ejemplo/ (no se publica). Formato de cada ficha: ver docs/ejemplo/directorio-ejemplo.json. Ficha sdda-001: ver docs/ficha-sdda-primer-negocio.md.",
+  "negocios": [
+    {
+      "id": "sdda-001",
+      "nombre": "SDDA — Servicios Digitales de Acámbaro",
+      "categoria": "servicios-profesionales",
+      "giro": "Consultoría de administración y mercadotecnia",
+      "descripcion": "Consultoría para dueños de negocios de 5 a 50 personas: cómo se administra el negocio y cómo se consigue clientela. El primer paso es un Diagnóstico Exprés gratuito de 30 minutos, por llamada o en persona. Atención por WhatsApp y por Telegram, a cualquier hora.",
+      "telefono": "564 858 9405",
+      "whatsapp": "525648589405",
+      "web": "https://acambaro.com.mx/sdda/",
+      "fecha_alta": "2026-12-08"
+    }
+  ]
 }
