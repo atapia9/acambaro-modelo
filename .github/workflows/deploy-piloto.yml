@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Solo main se publica: workflow_dispatch lanzado desde otra rama (p. ej. PROD) no despliega.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

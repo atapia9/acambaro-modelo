@@ -1,0 +1,33 @@
+# Cambios
+
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+
+Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
+
+## 2026-12-10 · rama `migracion/migration-manager`
+
+### Nuevo
+
+- **`ACAMBARO_MIGRATION_MANAGER/`**: herramienta de línea de comandos en Python, solo con la biblioteca estándar,
+  con los comandos `diagnose`, `audit`, `backup`, `extract`, `transform`, `migrate`, `validate`, `prelaunch`,
+  `rollback` y `report`. Simulacro por omisión, `--confirmar` para escribir en el repositorio, bitácora,
+  reintentos, idempotencia por id de WordPress, reanudación, configuración externa validada y 29 pruebas.
+  No cambia DNS, la VM ni WordPress.com, y no publica fichas.
+- Documentos de lanzamiento: `INVENTARIO_TECNICO.md`, `AUDITORIA_TECNICA.md`, `REPORTE_QA.md`,
+  `MAPA_MIGRACION_WORDPRESS.md`, `PLAN_MIGRACION.md`, `PLAN_ROLLBACK.md`, `CHECKLIST_PRELANZAMIENTO.md`,
+  `MANUAL_EJECUCION.md` y este archivo.
+
+### Corregido
+
+- `.github/workflows/deploy-piloto.yml`: el despliegue solo corre en `main`. Antes, `workflow_dispatch` lanzado
+  desde otra rama (por ejemplo `PROD`) la publicaba en el piloto (R-11). **No cambia** el despliegue por push a `main`.
+- `deploy/CORTE-PRODUCCION.md`: la verificación del paso 4 probaba `/contacto/` esperando un 302 a WordPress,
+  pero `/contacto/` ya es una página propia; ahora prueba una entrada del blog. Se actualizaron la tabla §0 y
+  la lista §2 (R-10).
+- `README.md`: `cd V2` → `cd acambaro-modelo` (R-18).
+- `.gitignore`: excluye `ACAMBARO_MIGRATION_MANAGER/trabajo/` (respaldos con datos personales) y `config.json`.
+
+### Sin cambios a propósito
+
+- No se tocaron páginas, `data/`, `assets/` ni `deploy/caddy/`: el sitio publicado no cambia con esta rama.
+- No se tocó la rama `PROD` ni el directorio del DENUE.

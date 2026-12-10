@@ -1,0 +1,23 @@
+{
+  "_comentario": "Copiar a ACAMBARO_MIGRATION_MANAGER/config.json (ignorado por git) y ajustar. Sin credenciales: el token opcional va en la variable AMM_WPCOM_TOKEN. Solo hace falta poner lo que cambia respecto a los valores por omision de gestor/config.py.",
+  "sitio_actual": "https://acambaro.com.mx",
+  "sitio_nuevo": "https://piloto.acambaro.com.mx",
+  "dominio": "acambaro.com.mx",
+  "wpcom_sitio": "acambaro.com.mx",
+  "wpcom_origen_transicion": "https://jatapia99-tvcaz.wordpress.com",
+  "ip_vm": "35.209.123.194",
+  "ips_wordpress": ["192.0.78.24", "192.0.78.25"],
+  "dir_trabajo": "trabajo",
+  "reintentos": 3,
+  "pausa_reintento_s": 2,
+  "tiempo_espera_s": 20,
+  "migrar_entradas": false,
+  "decisiones": {
+    "/2025/07/30/vision-espacio-digital-permanente-acambaro/": {
+      "accion": "mantener-wp",
+      "destino": "https://jatapia99-tvcaz.wordpress.com/2025/07/30/vision-espacio-digital-permanente-acambaro/",
+      "codigo": 302,
+      "motivo": "ejemplo de decision por URL: entrada del mural de pixeles, contenido retirado; evaluar archivar"
+    }
+  }
+}
