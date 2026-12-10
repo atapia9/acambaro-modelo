@@ -120,10 +120,11 @@ Este material se elaboró con asistencia de Claude (Anthropic).
 ## Asistente de Telegram (8 de diciembre de 2026)
 
 Elaborado con asistencia de Claude (Anthropic). **Pendiente de revisión.** El apartado se redactó a partir del
-escenario de Make «Agente de Atención Inicial». Queda abierto:
+flujo «Agente de Atención Inicial», que corre en n8n Cloud. El 10 de diciembre se actualizaron los encargados
+(n8n, Anthropic y Google; Proton ya no interviene). Queda abierto:
 
 1. **Plazo de 12 meses:** no hay borrado automático de la hoja de prospectos ni de los correos; hay que hacerlo a mano.
 2. **Aviso en el primer contacto:** el bot pide datos sin mostrar el enlace al aviso. Falta ponerlo en su bienvenida.
 3. **Correo de la cita:** enlaza la copia del aviso en `atapia9.github.io`; conviene apuntarlo al sitio.
-4. **Calendario:** en cada mensaje el escenario manda al modelo el calendario completo de Armando. Revisar que el
+4. **Calendario:** en cada mensaje el flujo manda al modelo el calendario completo de Armando. Revisar que el
    enlace compartido solo muestre horarios ocupados, sin títulos ni invitados.

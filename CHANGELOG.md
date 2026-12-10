@@ -4,6 +4,16 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2026-12-10 · rama `docs/n8n-en-lugar-de-make`
+
+### Cambiado
+
+- **Aviso de privacidad, apartado del asistente de Telegram:** los encargados ahora son n8n Cloud, Anthropic y
+  Google (hoja de cálculo, calendario y Gmail). Se quitan Make y Proton, que ya no intervienen. Fecha del aviso:
+  10 de diciembre de 2026.
+- `INVENTARIO_TECNICO.md`, `AUDITORIA_TECNICA.md`, `docs/aviso-de-privacidad-revision.md` y
+  `docs/crm-diagnostico-integracion.md`: el bot corre en n8n Cloud; se quitan las menciones a Make.
+
 ## 2026-12-10 · rama `migracion/migration-manager`
 
 ### Nuevo

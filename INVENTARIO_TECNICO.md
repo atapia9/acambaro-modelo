@@ -71,7 +71,7 @@ GET/HEAD fuera de `/api`.
 | Google Tag Manager / GA4 (`GTM-MBGVB82N`, `G-6RDBKMVB2J`) | Analítica con consentimiento, solo en `acambaro.com.mx` | Parcial: falta configurar la propiedad |
 | API del DENUE (INEGI) | Semilla del directorio | Pendiente: rutas y campos POR VERIFICAR |
 | Asistente «Su ficha en Google Maps» | Botón en fichas reclamadas; Cloud Run (`run.app`), repositorio aparte | Demostración; no auditado aquí |
-| Bot de Telegram `@AcambaroAtencionBot` | Atención 24/7; escenario de Make | Funcional; fuera de este repositorio |
+| Bot de Telegram `@AcambaroAtencionBot` | Atención 24/7; flujo «Agente de Atención Inicial» en n8n Cloud | Funcional; fuera de este repositorio |
 | WhatsApp | Enlaces `wa.me` | Solo enlaces; **no hay integración con la API** |
 | MCP de clasificación SCIAN | Contrato en `docs/mcp-clasificacion-integracion.md` | Simulado: cálculo local en `levantamiento.js` |
 | AI Orchestrator, Meta | — | **No existen en el repositorio** |
