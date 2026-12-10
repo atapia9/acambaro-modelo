@@ -92,7 +92,7 @@ llaves privadas).
 | AI Orchestrator | No existe | — |
 | WhatsApp | Solo enlaces `wa.me` | `assets/js/util.js` |
 | Meta | No existe | — |
-| Telegram | Funcional (fuera del repositorio, en Make) | Enlace en todas las páginas |
+| Telegram | Funcional (fuera del repositorio, en n8n Cloud) | Enlace en todas las páginas |
 | Resend, Open-Meteo | Funcionales | Receptor, `clima.js` |
 | GA4 | Parcial: instalado con consentimiento, falta configurar la propiedad | `docs/analitica.md` |
 

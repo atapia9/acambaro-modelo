@@ -99,7 +99,7 @@ recomendado para empezar).** El boton pasa a hacer un `fetch()` (o el formulario
 submit nativo) hacia un servicio como Formspree, Web3Forms o un Google Form / Apps
 Script Web App, que recibe el lead y lo reenvia por correo a SDDA — esto es
 exactamente lo que ya promete hoy la nota del formulario ("En el sitio final llega al
-correo de SDDA"). Desde ahi, una automatizacion (Zapier, Make o n8n) toma cada envio y
+correo de SDDA"). Desde ahi, una automatizacion (n8n) toma cada envio y
 crea o actualiza el contacto en el CRM elegido, usando los mismos campos del contrato
 de la seccion 4. Requiere agregar el origen de ese servicio a `connect-src` (si es
 `fetch()`) o a `form-action` (si es submit nativo) en la CSP de
