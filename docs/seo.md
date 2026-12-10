@@ -1,6 +1,6 @@
 # SEO, GEO y robots del sitio
 
-**Preparado:** 29 de noviembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+**Preparado:** 29 de noviembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## Qué hay
 

@@ -7,7 +7,7 @@ sigue funcionando con el puente manual de §5 (fichas ficticias en `data/directo
 **Alcance:** dónde vive la ficha publicada de un negocio, de dónde salen sus datos y dónde se reciben el alta, la
 aprobación, el cambio y la baja.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## 1. Contexto
 

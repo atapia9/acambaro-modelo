@@ -4,7 +4,7 @@
 certificado, comprobación del workflow y prueba del formulario hechos). Pendiente solo lo del día del corte (§6).
 Esta carpeta (`deploy/`) no se publica en el sitio.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ---
 

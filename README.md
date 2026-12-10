@@ -43,7 +43,7 @@ No hay que instalar nada. No hay paso de compilacion. No usa CDN ni recursos de
 otros dominios.
 
 ```bash
-cd V2
+cd acambaro-modelo
 python3 -m http.server 8000
 ```
 
@@ -242,6 +242,7 @@ disponible" y no rompe nada mas de la pagina.
 /docs/decision-dueno-de-la-ficha.md     decision: WordPress es el dueno de la ficha publicada y del formulario de alta
 /docs/aviso-de-privacidad-revision.md   que cambio en el aviso y que debe revisar una persona (borrador)
 /docs/analitica.md                      analitica: visitas, eventos propios, GA4 y que revisar tras el corte
+/ACAMBARO_MIGRATION_MANAGER/ herramienta de migracion WordPress.com -> VM (no se publica; ver MANUAL_EJECUCION.md)
 /DECISION-P1.md             plan de diseno + decision raiz vs. subdominio (resuelta)
 /A-WORDPRESS.md             puente a WordPress + Kadence
 /README.md

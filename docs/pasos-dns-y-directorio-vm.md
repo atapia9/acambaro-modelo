@@ -3,7 +3,7 @@
 Estado al 6 de diciembre de 2026 (actualizado la noche del 6 al 7), después de fusionar el PR 4 (`PROD` en `main`)
 y correr `scripts/qa-lanzamiento.sh` contra `https://piloto.acambaro.com.mx`.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 La sección A (DNS) **ya se ejecutó** el 6 de diciembre de 2026; queda registrada abajo, con los valores
 anteriores para volver atrás. La sección B (VM) sigue pendiente: la VM la cambia una persona.

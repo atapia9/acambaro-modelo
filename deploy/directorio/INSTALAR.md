@@ -3,7 +3,7 @@
 **Preparado:** 2 de diciembre de 2026, rama `PROD`. Esta carpeta (`deploy/`) no se publica en el sitio.
 **Nada de esto se ha probado en la VM.** Cada paso marcado **POR VERIFICAR** se revisa al hacerlo.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Plan completo: `docs/plan-denue-prod.md`. Instalación del receptor original: `deploy/formularios/INSTALAR.md`.
 

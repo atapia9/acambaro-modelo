@@ -24,3 +24,7 @@ __pycache__/
 *.sqlite-*
 *.db
 denue-extraccion*.json
+
+# Migration Manager: respaldos, WXR (trae correos de autores y comentaristas), bitacoras y config local
+ACAMBARO_MIGRATION_MANAGER/trabajo/
+ACAMBARO_MIGRATION_MANAGER/config.json

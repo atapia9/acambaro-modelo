@@ -10,7 +10,7 @@ Cambian §0, §c, §e, §f, §g, §h, §i, §j y la lista de POR VERIFICAR.
 **Revisión 2 (2-dic-2026):** Armando decidió D1 a D6 (§0). Cambian §0, §a, §f, §i y §j.
 **Rama:** `PROD`, creada desde `6f55bfa` («Estado: correccion del modo oscuro en los formularios»).
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Lo marcado **POR VERIFICAR** no lo pude comprobar desde aquí (no consulté la API del INEGI ni entré a la VM). No es un dato:
 es lo que hay que confirmar antes de construir esa parte.

@@ -2,7 +2,7 @@
 
 **Preparado:** 28 de noviembre de 2026. Esta carpeta (`deploy/`) no se publica en el sitio.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 > **Rama PROD:** el receptor pasa a correr con el usuario fijo `formularios` (ya no `DynamicUser`) y suma
 > `POST /api/ficha`. Para instalar esa versión sigue `deploy/directorio/INSTALAR.md`, que incluye la migración
