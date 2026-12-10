@@ -12,7 +12,7 @@ def reportar(cfg, bit):
     d = _config.dir_trabajo(cfg) / "resultados"
     lineas = ["# Reporte del Migration Manager", "",
               "Generado: %s. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por "
-              "[nombre]." % _b.ahora().strftime("%Y-%m-%d %H:%M"), "",
+              "Armando Tapia." % _b.ahora().strftime("%Y-%m-%d %H:%M"), "",
               "| Comando | Fecha | Simulacro | OK | Avisos | Fallas |", "| :-- | :-- | :-: | --: | --: | --: |"]
     detalle = []
     for c in ORDEN:

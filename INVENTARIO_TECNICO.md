@@ -1,7 +1,7 @@
 # Inventario técnico: acambaro.com.mx y piloto
 
 **Fecha:** 10 de diciembre de 2026 · **Rama:** `migracion/migration-manager` (desde `main`, `db5ec56`).
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Todo lo de este documento se comprobó en el repositorio o con peticiones de solo lectura. Lo que no se
 pudo comprobar dice **POR VERIFICAR**. No se transcriben valores de archivos `.env`.

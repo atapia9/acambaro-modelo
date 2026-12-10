@@ -1,7 +1,7 @@
 # Reporte de QA
 
 **Fecha:** 10 de diciembre de 2026, 10:40–11:20 (hora del centro de México). **Rama:** `migracion/migration-manager`.
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Solo se marca **Aprobado** lo que se ejecutó en esta fecha. Ninguna prueba envió formularios, hizo POST ni
 cambió algo fuera de la carpeta local `ACAMBARO_MIGRATION_MANAGER/trabajo/`.

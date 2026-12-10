@@ -4,7 +4,7 @@
 (`amm.py backup --ejecutar`, sin WXR). Se regenera con `amm.py extract` y `amm.py transform`; el mapa vivo
 queda en `ACAMBARO_MIGRATION_MANAGER/trabajo/transformacion/mapa-redirecciones.csv`.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## 1. Cómo funciona hoy WordPress
 

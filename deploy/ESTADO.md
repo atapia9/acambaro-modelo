@@ -1,6 +1,6 @@
 # Estado del piloto: 2 de diciembre de 2026
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Todo está en `main` y publicado en `https://piloto.acambaro.com.mx`. El corte a producción (`acambaro.com.mx`) está
 previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `deploy/CORTE-PRODUCCION.md`.

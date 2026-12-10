@@ -1,6 +1,6 @@
 # Auditoría de prelanzamiento: plan de corrección (2 dic 2026 – 15 ene 2027)
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Fuente: «Auditoría de Lanzamiento acambaro.com.mx» (2-dic-2026). Rama de trabajo: `auditoria-lanzamiento`, fusionada a `main` y publicada en el piloto el 2-dic-2026.
 Comprobación automática: `scripts/qa-lanzamiento.sh [url]`.

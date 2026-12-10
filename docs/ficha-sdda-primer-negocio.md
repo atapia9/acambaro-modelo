@@ -2,7 +2,7 @@
 
 **Preparada:** 8 de diciembre de 2026. Estado: **escrita en el repositorio el 8-dic-2026 (opción A, categoría nueva), sin fusionar ni desplegar**. Pendientes en §2, §3 y §5.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## 1. Qué es esto
 

@@ -2,7 +2,7 @@
 
 **Fecha:** 10 de diciembre de 2026. Amplía `deploy/CORTE-PRODUCCION.md` §4; si los dos difieren, manda el de
 `deploy/` y hay que corregir este.
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 **Principio:** la vuelta atrás es volver a apuntar el dominio a WordPress.com, que no se apaga en al menos 30
 días después del corte. No se borra nada en el corte, así que no hay que restaurar datos para volver.

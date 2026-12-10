@@ -1,6 +1,6 @@
 # Analítica del sitio
 
-**Preparado:** 1 de diciembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+**Preparado:** 1 de diciembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Hoy `acambaro.com.mx` vive en WordPress.com y solo mide con **Jetpack Stats**, que deja de contar el día del corte
 (1 de enero de 2027, `deploy/CORTE-PRODUCCION.md`). Lo de abajo vive en este repositorio y en la VM, así que sigue

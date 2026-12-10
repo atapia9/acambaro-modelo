@@ -1,7 +1,7 @@
 # Plan de migración y lanzamiento
 
 **Fecha:** 10 de diciembre de 2026. **Corte previsto:** 1 de enero de 2027. **Go / No-Go:** 30 de diciembre de 2026.
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Este plan ordena lo que ya existe; no lo sustituye. Pasos técnicos del corte: `deploy/CORTE-PRODUCCION.md`.
 Calendario de la auditoría anterior: `docs/auditoria-lanzamiento.md`. Herramienta: `ACAMBARO_MIGRATION_MANAGER/`.

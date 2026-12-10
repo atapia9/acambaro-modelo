@@ -1,6 +1,6 @@
 # ACAMBARO MIGRATION MANAGER
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Herramienta de línea de comandos para preparar, ejecutar y verificar el paso de `acambaro.com.mx` de
 WordPress.com a la VM de GCP. Python 3.8 o más nuevo, **solo biblioteca estándar** (igual que

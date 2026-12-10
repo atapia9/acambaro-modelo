@@ -4,7 +4,7 @@
 vista desde fuera y el WordPress.com actual por su API pública. Complementa (no sustituye) la auditoría del
 2-dic-2026 (`docs/auditoria-lanzamiento.md`). Pruebas: `REPORTE_QA.md`. Inventario: `INVENTARIO_TECNICO.md`.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## Resumen
 

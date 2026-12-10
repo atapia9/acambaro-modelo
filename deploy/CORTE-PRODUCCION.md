@@ -3,7 +3,7 @@
 **Preparado:** 28 de noviembre de 2026. **Estado:** listo para ejecutar, **no ejecutado**.
 Esta carpeta (`deploy/`) no se publica en el sitio.
 
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ---
 

@@ -1,7 +1,7 @@
 # Checklist de prelanzamiento
 
 **Corte:** 1 de enero de 2027 · **Go / No-Go:** 30 de diciembre de 2026.
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Criterios y umbrales: `PLAN_MIGRACION.md` §7.
 

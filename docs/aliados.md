@@ -1,6 +1,6 @@
 # Sección «Aliados» de SDDA
 
-**Preparado:** 3 de diciembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+**Preparado:** 3 de diciembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## Reglas
 

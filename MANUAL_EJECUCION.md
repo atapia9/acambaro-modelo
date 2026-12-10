@@ -1,7 +1,7 @@
 # Manual de ejecución del Migration Manager
 
 **Para:** quien ejecute la migración, aunque no haya participado en el proyecto.
-Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Referencia de comandos y opciones: `ACAMBARO_MIGRATION_MANAGER/README.md`. Qué se decide y cuándo:
 `PLAN_MIGRACION.md`. Casillas: `CHECKLIST_PRELANZAMIENTO.md`.

@@ -1,6 +1,6 @@
 # Blog y feed RSS
 
-**Preparado:** 6 de diciembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por [nombre].
+**Preparado:** 6 de diciembre de 2026. Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 ## Qué hay
 
