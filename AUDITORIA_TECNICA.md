@@ -8,8 +8,8 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 ## Resumen
 
-No se encontraron vulnerabilidades críticas. Hay **7 riesgos altos**: ninguno es un fallo de código; son de
-operación (rama publicada sin fusionar, respaldo, vuelta atrás, paso 1 del corte) y de cumplimiento (aviso,
+No se encontraron vulnerabilidades críticas. Quedan **6 riesgos altos** abiertos (R-01 se cerró el 10-dic: era
+una copia local desactualizada); ninguno es un fallo de código; son de operación (respaldo, vuelta atrás, paso 1 del corte) y de cumplimiento (aviso,
 DENUE). Se corrigieron 4 hallazgos de bajo riesgo en esta rama (ver `CHANGELOG.md`).
 
 ## A. Arquitectura
@@ -105,7 +105,7 @@ Estado: **Corregido** (en esta rama) · **Abierto** · **Aceptado** (riesgo asum
 
 | ID | Archivo o componente | Problema | Evidencia | Impacto | Criticidad | Solución propuesta | Estado |
 | :-- | :--- | :--- | :--- | :--- | :-: | :--- | :-: |
-| R-01 | Piloto / rama `privacidad/bot-telegram` | El piloto está publicado desde una rama que no está en `main` | El piloto tiene `#telegram-bot` en el aviso y 1 ficha; `main`, ninguno de los dos | El siguiente push a `main` retira del piloto la ficha de SDDA y el apartado del aviso | Alto | Fusionar el PR de esa rama antes que cualquier otro; guardia en el workflow (hecha) | Abierto |
+| R-01 | Piloto / rama `privacidad/bot-telegram` | Durante la auditoría se creyó que el piloto estaba publicado desde una rama fuera de `main` | La copia local de `main` estaba desactualizada; los PR #17 y #18 ya estaban fusionados (8 y 9-dic) | Ninguno: el 10-dic el piloto coincide con `origin/main` (último despliegue desde `main`, 9-dic) | — | Guardia en el workflow para desplegar solo desde `main` (hecha) | Cerrado (10-dic) |
 | R-02 | Corte / decisión D3 | Las 9 entradas quedan en WordPress.com con 302 | `mapa-redirecciones.csv`: 9 filas `mantener-wp` | Su posicionamiento pasa al subdominio; 404 si se cierra WordPress.com | Alto | Mantener WordPress.com ≥ 30 días; si se revoca D3, `migrate --destino repo` ya está listo | Aceptado |
 | R-03 | WordPress.com | No hay respaldo completo (WXR y medios) | Solo el respaldo por API de hoy, en `trabajo/` local | Pérdida de contenido si se cierra o cambia el sitio | Alto | `amm.py backup --ejecutar --wxr` el 28-29 dic, verificado y copiado fuera de la Mac | Abierto |
 | R-04 | `deploy/CORTE-PRODUCCION.md` §4 | La vuelta atrás nunca se ha ensayado | No hay registro de ensayo | Recuperación más lenta de lo previsto (<15 min) | Alto | Ensayo con `sdda.acambaro.com.mx` (`PLAN_ROLLBACK.md` §4) | Abierto |
@@ -129,5 +129,5 @@ Estado: **Corregido** (en esta rama) · **Abierto** · **Aceptado** (riesgo asum
 
 ## Riesgos pendientes para el lanzamiento
 
-R-01, R-03, R-04, R-05 y R-06 deben quedar resueltos o aceptados por escrito antes del Go/No-Go del 30-dic
+R-03, R-04, R-05 y R-06 deben quedar resueltos o aceptados por escrito antes del Go/No-Go del 30-dic
 (`CHECKLIST_PRELANZAMIENTO.md`). R-07 no bloquea el corte si el directorio del DENUE no se instala.

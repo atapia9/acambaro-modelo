@@ -7,7 +7,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 
 ## Antes del 23 de diciembre
 
-- [ ] **M** Fusionar `privacidad/bot-telegram` a `main` y comprobar que el piloto coincide con `main` (R-01)
+- [x] **M** Fusionar `privacidad/bot-telegram` a `main` y comprobar que el piloto coincide con `main` (R-01: PR #17 y #18, comprobado el 10-dic)
 - [ ] **M** Fusionar esta rama (`migracion/migration-manager`) a `main`
 - [ ] **A** `amm.py diagnose` sin fallas
 - [ ] **A** `amm.py audit` sin fallas

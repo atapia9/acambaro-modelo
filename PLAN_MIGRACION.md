@@ -27,7 +27,7 @@ entradas del blog (decisión D3). Detalle por elemento: `MAPA_MIGRACION_WORDPRES
 
 | Fase | Fechas | Qué | Quién | Herramienta |
 | :--- | :--- | :--- | :--- | :--- |
-| 0. Alinear | 10–13 dic | Fusionar `privacidad/bot-telegram` (R-01) y esta rama a `main` | Tú (revisión) / Claude | PR |
+| 0. Alinear | 10–13 dic | Fusionar esta rama a `main` (R-01 ya cerrado: PR #17 y #18 fusionados el 8 y 9-dic) | Tú (revisión) / Claude | PR |
 | 1. Preparar | 14–23 dic | Lighthouse y accesibilidad, monitoreo de disponibilidad, respaldo fuera de la VM | Claude / Tú | `amm.py audit`, `prelaunch` |
 | 2. Ensayar | 17–23 dic | Ensayo de la vuelta atrás con `sdda` (`PLAN_ROLLBACK.md` §4) | Tú + Claude | `amm.py rollback` |
 | 3. Decidir | antes del 30 dic | Revisión legal; D1, D2, D5; GA4 | Tú | — |

@@ -40,7 +40,7 @@ que auditar. Python local: 3.8.3. **POR VERIFICAR:** versión de Python, SQLite 
 
 | Fuente | Modelo | Notas |
 | :--- | :--- | :--- |
-| `data/directorio.json` | `{negocios: [{id, nombre, categoria, giro, descripcion, telefono, whatsapp, web, fecha_alta}]}` | En `main`: 0 fichas. En el piloto: 1 (`sdda-001`), ver riesgo R-01 |
+| `data/directorio.json` | `{negocios: [{id, nombre, categoria, giro, descripcion, telefono, whatsapp, web, fecha_alta}]}` | 1 ficha (`sdda-001`), igual en `main` y en el piloto |
 | `data/categorias.json` | `id, nombre, slug, descripcion_corta, icono, orden, activa` | |
 | `data/espacios.json` | `total_portada`, espacios con `negocio_id` y `clee` | CLEE de ejemplo con prefijo `EJ` |
 | `data/blog.json` | `{entradas: [{slug, titulo, fecha, hora?, resumen, cuerpo[]}]}` | Fuente de `scripts/blog-generar.py` |
@@ -114,5 +114,5 @@ WXR o el panel (**POR VERIFICAR**). Detalle: `MAPA_MIGRACION_WORDPRESS.md`.
 - `A-WORDPRESS.md` y el CPT `anunciante`: referencia histórica (la ficha ya no va a WordPress).
 - `DECISION-P1.md`: decisión resuelta el 22-sep-2026; se conserva como registro.
 - `deploy/ESTADO.md`, «Pendiente 2» (cambiar 8 fichas ficticias): ya se hizo el 2-dic.
-- 7 ramas locales sin fusionar con `main`; entre ellas `privacidad/bot-telegram`, que es lo que está en el piloto (R-01).
+- 7 ramas locales sin fusionar con `main`. `privacidad/bot-telegram` ya está fusionada (PR #17 y #18).
 - `docs/prompt-gemini-estado.md` y `.claude/` sin versionar.

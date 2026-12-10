@@ -43,7 +43,7 @@ cambió algo fuera de la carpeta local `ACAMBARO_MIGRATION_MANAGER/trabajo/`.
 | 2 entradas de WordPress sin texto dejaban `resumen` vacío | `transformacion.py` | Corregido: resumen tomado del texto alternativo o del título, marcado para revisar |
 | `/contacto/` en la verificación del corte | `deploy/CORTE-PRODUCCION.md` | Corregido (R-10) |
 | `workflow_dispatch` desde cualquier rama | Workflow | Corregido (R-11) |
-| El piloto no coincide con `main` | Despliegue | Abierto (R-01) |
+| El piloto no coincide con `main` | Despliegue | Cerrado: coincide desde el 9-dic (R-01) |
 
 ## Cómo repetirlo
 
