@@ -4,6 +4,17 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2026-12-11 · rama `docs/aviso-privacidad-odoo-crm` (borrador, pendiente de revisión legal)
+
+### Cambiado
+
+- **Aviso de privacidad:** Odoo CRM (Odoo S.A.) y Notion como encargados de los datos de prospectos y
+  clientes, con plazos de conservación; Odoo en el apartado del asistente de Telegram. Nueva finalidad
+  adicional: proponer los servicios de SDDA, uno por uno, a negocios del DENUE. Fecha: 11 de diciembre de 2026.
+- **Aviso del Diagnóstico exprés (copia en `diagnostico-expres/`), sección 7:** Google, n8n, Anthropic, Odoo,
+  Notion, Resend y Proton; sale Google AI Studio.
+- `docs/aviso-de-privacidad-revision.md`: puntos abiertos para la revisión.
+
 ## 2026-12-10 · rama `docs/n8n-en-lugar-de-make`
 
 ### Cambiado
