@@ -152,10 +152,11 @@ exprés. Queda abierto:
 3. **Plazos en Odoo y Notion [PROPUESTA].** Los mismos que la solicitud de origen; los negocios del DENUE, 12 meses
    sin respuesta. Odoo y Notion no borran solos: hay que hacerlo a mano. En Odoo no se puede instalar otra app
    (como Automatizaciones) sin que la base deje de ser gratuita.
-4. **Registros del Exprés sin la casilla de servicios.** El nodo de n8n manda a Odoo todos los registros. El aviso
-   del Exprés promete que, sin la casilla, no se ofrecen servicios. Hay que marcar esos registros en Odoo o
-   filtrarlos en n8n antes de publicar. El correo del nodo ya trae la respuesta a la casilla (SDDA 16 §3.2): se ve
-   en el historial del lead, pero hoy nada la separa de los demás.
+4. **Registros del Exprés sin la casilla de servicios (resuelto el 11 de diciembre).** El aviso del Exprés promete
+   que, sin la casilla, no se ofrecen servicios. Desde el 11 de diciembre, n8n manda esos registros al alias
+   `prospectos-sin-permiso@acambarocommx.odoo.com`, que crea el lead con la etiqueta «Sin permiso de contacto»
+   (SDDA 16 §2.2 y §3.2). Si la columna del formulario cambia, el registro se va a ese alias: falla del lado
+   seguro. Falta probarlo con un registro real del formulario.
 5. **Enriquecimiento automático de Odoo.** Odoo manda el correo del registro a su servicio
    (`iap-services.odoo.com`) y agrega datos públicos de la empresa; omite correos de proveedores como Gmail.
    Armando lo dejó en automático el 11 de diciembre. Revisar si se mantiene.
