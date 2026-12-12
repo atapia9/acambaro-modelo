@@ -154,7 +154,8 @@ exprés. Queda abierto:
    (como Automatizaciones) sin que la base deje de ser gratuita.
 4. **Registros del Exprés sin la casilla de servicios.** El nodo de n8n manda a Odoo todos los registros. El aviso
    del Exprés promete que, sin la casilla, no se ofrecen servicios. Hay que marcar esos registros en Odoo o
-   filtrarlos en n8n antes de publicar. [POR VERIFICAR] si el correo del nodo incluye la respuesta de la casilla.
+   filtrarlos en n8n antes de publicar. El correo del nodo ya trae la respuesta a la casilla (SDDA 16 §3.2): se ve
+   en el historial del lead, pero hoy nada la separa de los demás.
 5. **Enriquecimiento automático de Odoo.** Odoo manda el correo del registro a su servicio
    (`iap-services.odoo.com`) y agrega datos públicos de la empresa; omite correos de proveedores como Gmail.
    Armando lo dejó en automático el 11 de diciembre. Revisar si se mantiene.
