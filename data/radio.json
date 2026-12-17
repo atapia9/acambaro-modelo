@@ -1,0 +1,28 @@
+{
+  "programa": {
+    "nombre": "Acambaro.com.mx Radio",
+    "descripcion": "Podcast quincenal para dueños de negocios de Acámbaro y el sur de Guanajuato: cómo vender y decidir con orden, en episodios cortos y sin tecnicismos.",
+    "aviso_ia": "Las voces de este podcast se generan con inteligencia artificial. Los conductores no son personas reales. Acambaro.com.mx define los temas y revisa cada episodio antes de publicarlo."
+  },
+  "plataformas": [
+    { "nombre": "Spotify", "id": "spotify", "url": "" },
+    { "nombre": "Apple Podcasts", "id": "apple", "url": "" },
+    { "nombre": "Amazon Music", "id": "amazon", "url": "" },
+    { "nombre": "YouTube", "id": "youtube", "url": "" }
+  ],
+  "episodios": [
+    {
+      "numero": 1,
+      "fecha": "2027-01-01",
+      "titulo": "De vender a ciegas a decidir con datos",
+      "archivo": "ep01-de-vender-a-ciegas-a-decidir-con-datos.mp3",
+      "resumen": "Muchos negocios ya venden en línea, pero al cerrar el mes no saben si ganaron o nomás vendieron. En este primer episodio repasamos el plan 2027 de Acambaro.com.mx y por dónde empezar sin gastar de entrada.",
+      "puntos": [
+        "Las preguntas que todo dueño debería poder contestar sobre sus ventas.",
+        "Cómo aparecer en el directorio de negocios de Acámbaro sin costo.",
+        "El camino por pasos: Diagnóstico exprés, Diagnóstico 360° y plan a la medida.",
+        "Cuándo conviene un servicio puntual en lugar de una mensualidad."
+      ]
+    }
+  ]
+}
