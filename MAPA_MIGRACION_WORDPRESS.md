@@ -84,7 +84,7 @@ en `trabajo/preparacion/` (9 entradas, 2 imágenes). Hay que revisar a mano las 
 ## 5. Tipo de migración recomendado
 
 **Híbrida y progresiva.** Total no conviene (D3, y las entradas viejas no son del producto nuevo); solo
-progresiva tampoco (el dominio cambia de golpe). El sitio nuevo toma el dominio el 1-ene y WordPress.com queda
+progresiva tampoco (el dominio cambia de golpe). El sitio nuevo toma el dominio el 30-dic y WordPress.com queda
 como origen de lo no migrado al menos 30 días.
 
 ## 6. Lo que impide apagar WordPress.com

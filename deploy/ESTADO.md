@@ -3,7 +3,7 @@
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Todo está en `main` y publicado en `https://piloto.acambaro.com.mx`. El corte a producción (`acambaro.com.mx`) está
-previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `deploy/CORTE-PRODUCCION.md`.
+previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecutado**: guía en `deploy/CORTE-PRODUCCION.md`.
 
 ## Ya funciona (en `main` y en la VM)
 
@@ -63,7 +63,7 @@ previsto para el **1 de enero de 2027** y **no se ha ejecutado**: guía en `depl
 3. **Corte a producción** con `deploy/CORTE-PRODUCCION.md`. Incluye el atajo: al instalar `Caddyfile.produccion`
    pasa solo a **301** a `acambaro.com.mx/sdda/`, pero hay que cambiar lo esperado en el paso «Verificar» del
    workflow a `301 https://acambaro.com.mx/sdda/` (paso 5 de la guía) o el siguiente despliegue falla.
-4. **Después del corte (1-ene-2027):** lista «Después del corte» de `docs/analitica.md`: aceptar el aviso en
+4. **Después del corte (30-dic-2026):** lista «Después del corte» de `docs/analitica.md`: aceptar el aviso en
    `acambaro.com.mx` y ver la visita en GA4 → Tiempo real, revisar `scripts/estadisticas-eventos.sh 1`, enviar el
    sitemap a Search Console y guardar el histórico de Jetpack Stats si se quiere la línea base. Tarea en Notion:
    «Revisar GA4 y analítica tras el corte»; hay un recordatorio de Claude programado para ese día a las 10:00.
