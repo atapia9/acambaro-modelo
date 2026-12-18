@@ -1,6 +1,6 @@
 # Checklist de prelanzamiento
 
-**Corte:** 1 de enero de 2027 · **Go / No-Go:** 30 de diciembre de 2026.
+**Corte:** 30 de diciembre de 2026, desde las 12:00 · **Go / No-Go:** 29 de diciembre de 2026.
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Criterios y umbrales: `PLAN_MIGRACION.md` §7.
@@ -16,7 +16,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **M** Instantánea programada del disco de la VM, o copia diaria de `/var/lib/formularios` fuera de la VM (R-08)
 - [ ] **M** Ensayo de la vuelta atrás con `ensayo.acambaro.com.mx` en 15 minutos o menos (`PLAN_ROLLBACK.md` §4)
 
-## Antes del 30 de diciembre
+## Antes del 29 de diciembre
 
 - [ ] **M** Revisión legal del aviso de privacidad (puntos de `docs/aviso-de-privacidad-revision.md`)
 - [ ] **M** Decisiones D1 (razón social), D2 (domicilio) y D5 (rama `PROD`)
@@ -24,7 +24,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **M** Formulario de diagnóstico y de alta enviados de verdad; correo de Resend recibido; registro de prueba borrado
 - [ ] **M** Proton: catch-all desactivado; correo a `contraloria@acambaro.com.mx` rebota
 - [ ] **M** 28-dic: declarar el congelamiento de `main`
-- [ ] **M** 28-29 dic: exportar el WXR (WordPress.com → Herramientas → Exportar → todo el contenido)
+- [ ] **M** 28-dic: exportar el WXR (WordPress.com → Herramientas → Exportar → todo el contenido)
 - [ ] **A** `amm.py backup --ejecutar --wxr <archivo.xml>`: 0 faltantes
 - [ ] **A** `amm.py backup --verificar`: integridad correcta
 - [ ] **M** Copiar la carpeta del respaldo fuera de la Mac (disco externo o Drive privado)
@@ -36,7 +36,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **A** `amm.py report` guardado con la decisión
 - [ ] **M** **Go / No-Go firmado** (fecha, hora, quién)
 
-## 1 de enero (corte, `deploy/CORTE-PRODUCCION.md`)
+## 30 de diciembre (corte, `deploy/CORTE-PRODUCCION.md`)
 
 - [ ] **M** Paso 1: `jatapia99-tvcaz.wordpress.com` como dominio principal en WordPress.com
 - [ ] **A** `amm.py prelaunch` ya no avisa del paso 1 (`/contacto/` del subdominio responde 200)
