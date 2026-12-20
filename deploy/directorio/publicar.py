@@ -55,7 +55,7 @@ COLUMNAS_LEIDAS = (
     "num_exterior", "num_interior", "colonia", "cp", "localidad", "telefono", "correo", "web", "edicion_denue",
     "fecha_extraccion", "estado_denue", "ausencias", "categoria", "giro", "descripcion", "horario", "whatsapp",
     "persona_fisica_probable", "campos_aprobados", "estado_verificacion", "campos_modificados",
-    "baja_solicitada", "creada", "alias",
+    "baja_solicitada", "creada", "alias", "aprobacion_fecha", "autorizacion_fecha",
 )
 
 TEXTO_FUENTE = ("Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), "
@@ -207,7 +207,16 @@ def ficha_publica(f, ultima_sync):
         "fuente": fuente,
         "avisos": avisos,
         "fecha_alta": _fecha(f["creada"]),
+        # Solo la fecha (sin quien ni como): ordena «Últimos negocios agregados».
+        "fecha_autorizacion": _fecha(f["aprobacion_fecha"] or f["autorizacion_fecha"]),
     }
+
+
+def autorizada(p):
+    """El titular autorizo ver su ficha completa: alguien la verifico, nada sale enmascarado, hay fecha de
+    autorizacion y no parece cerrada. Solo estas entran en «Últimos negocios agregados»."""
+    return (p["verificacion"] != "sin_verificar" and not p["enmascarado"] and bool(p["fecha_autorizacion"])
+            and not p["posible_cierre"])
 
 
 def resumen_publico(p):
@@ -216,6 +225,7 @@ def resumen_publico(p):
         "id": p["id"], "nombre": p["nombre"], "categoria": p["categoria"], "giro": p["giro"],
         "colonia": p["direccion"]["colonia"], "fecha_alta": p["fecha_alta"],
         "verificada": p["verificacion"] != "sin_verificar", "posible_cierre": p["posible_cierre"],
+        "autorizada": autorizada(p), "fecha_autorizacion": p["fecha_autorizacion"],
         # Lo usan los destacados de la portada (espacios.js). Solo lo da el dueno; la ficha ya lo publica.
         "whatsapp": p["whatsapp"],
     }
