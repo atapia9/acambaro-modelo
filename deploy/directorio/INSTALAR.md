@@ -12,6 +12,7 @@ Plan completo: `docs/plan-denue-prod.md`. Instalación del receptor original: `d
 | Pieza | Dónde queda en la VM | Qué hace |
 | :--- | :--- | :--- |
 | `denue_sync.py`, `publicar.py`, `comun.py`, `esquema.sql`, `scian-categorias.json` | `/opt/directorio/` | Sincroniza el DENUE con la base y genera los JSON públicos |
+| `cargar_autorizadas.py`, `fichas-autorizadas.json`, `categorias.json` | `/opt/directorio/` | Carga las fichas ya autorizadas (Estética de Nely, SDDA) con sus datos completos y sus enlaces viejos (paso 7b) |
 | `denue-sync.service` y `denue-sync.timer` | `/etc/systemd/system/` | Corren la sincronización el 20 de mayo y el 20 de noviembre a las 4:00 |
 | `/etc/denue.env` | (root, 600) | Token del INEGI y parámetros. **Nunca** al repositorio |
 | `formularios.py` y `formularios.service` nuevos | `/opt/formularios/`, `/etc/systemd/system/` | Suman `POST /api/ficha` y corren con el usuario fijo `formularios` |
@@ -42,7 +43,7 @@ la ruta existe; si llegara una baja, se publicaría la carpeta antes de tiempo. 
 ## Paso 1. Subir los archivos (desde la Mac)
 
 ```bash
-cd ~/ACA-2026/acambaro-modelo && scp deploy/directorio/denue_sync.py deploy/directorio/publicar.py deploy/directorio/comun.py deploy/directorio/esquema.sql deploy/directorio/denue.env.ejemplo deploy/directorio/denue-sync.service deploy/directorio/denue-sync.timer deploy/directorio/INSTALAR.md data/scian-categorias.json deploy/formularios/formularios.py deploy/formularios/formularios.service deploy/caddy/sitio.caddy piloto-web:/tmp/
+cd ~/ACA-2026/acambaro-modelo && scp deploy/directorio/denue_sync.py deploy/directorio/publicar.py deploy/directorio/comun.py deploy/directorio/esquema.sql deploy/directorio/denue.env.ejemplo deploy/directorio/denue-sync.service deploy/directorio/denue-sync.timer deploy/directorio/INSTALAR.md deploy/directorio/cargar_autorizadas.py deploy/directorio/fichas-autorizadas.json data/scian-categorias.json data/categorias.json deploy/formularios/formularios.py deploy/formularios/formularios.service deploy/caddy/sitio.caddy piloto-web:/tmp/
 ```
 
 Después entra a la VM:
@@ -95,7 +96,7 @@ y systemd no lo arranca si falta.
 ```bash
 sudo install -d -m 2750 -o formularios -g caddy /var/lib/directorio-publico
 sudo install -d -m 755 /opt/directorio
-sudo install -m 644 /tmp/denue_sync.py /tmp/publicar.py /tmp/comun.py /tmp/esquema.sql /tmp/scian-categorias.json /tmp/INSTALAR.md /opt/directorio/
+sudo install -m 644 /tmp/denue_sync.py /tmp/publicar.py /tmp/comun.py /tmp/esquema.sql /tmp/scian-categorias.json /tmp/INSTALAR.md /tmp/cargar_autorizadas.py /tmp/fichas-autorizadas.json /tmp/categorias.json /opt/directorio/
 sudo install -m 644 /tmp/formularios.py /opt/formularios/formularios.py
 sudo install -m 644 /tmp/formularios.service /etc/systemd/system/formularios.service
 sudo systemctl daemon-reload
@@ -150,6 +151,48 @@ ls -la /var/lib/formularios
 Debe quedar `directorio.sqlite` (y un respaldo) de `formularios`, con permisos 600. Te llega el resumen por
 correo si Resend está configurado.
 
+## Paso 7b. Cargar las fichas autorizadas
+
+Sin este paso, al publicar (paso 9) Estética de Nely saldría con los datos crudos del DENUE (teléfono y calle
+enmascarados, sin WhatsApp ni horario, «sin verificar»), su enlace `negocio.html?id=estetica-de-nely` dejaría
+de funcionar y la ficha de SDDA desaparecería. `cargar_autorizadas.py` lee `fichas-autorizadas.json` y:
+
+- busca la de Nely por su `denue_id` (1323833) y le escribe los datos autorizados; si la primera corrida no la
+  trajo, **se detiene sin crear nada** (sale con 2);
+- da de alta SDDA como ficha propia `ACA-<n>` (o la actualiza si ya existe);
+- marca los campos que sobrescribe para que las sincronizaciones de mayo y noviembre no los toquen (las
+  diferencias van a `revisiones`) y guarda el alias del enlace viejo. La base pasa sola a la versión 2 del
+  esquema (columna `alias`), sin perder datos.
+
+Es idempotente: correrlo de nuevo deja la base igual. No publica.
+
+Primero el simulacro, que trabaja sobre una copia y muestra los cambios campo por campo, sin teléfonos completos:
+
+```bash
+sudo systemd-run --wait --pipe --unit=autorizadas-simulacro -p User=formularios -p Group=formularios -p Environment=DIRECTORIO_DB=/var/lib/formularios/directorio.sqlite -p Environment=DIRECTORIO_FICHAS=/opt/directorio/fichas-autorizadas.json -p Environment=DIRECTORIO_CATEGORIAS=/opt/directorio/categorias.json -p ReadWritePaths=/var/lib/formularios -p PrivateTmp=yes /usr/bin/python3 -I /opt/directorio/cargar_autorizadas.py --simulacro
+```
+
+Revisa que salgan `estetica-de-nely -> <CLEE>: ACTUALIZA` y `sdda-001 -> ACA-1: ALTA`. Si se detiene porque
+falta el DENUE Id 1323833, **no sigas**: busca la estética en la base (abajo) y corrige `denue_id` en
+`fichas-autorizadas.json` en la rama.
+
+Después la corrida real (hace un respaldo antes de escribir). El nombre de quien autorizó va solo aquí, entre
+comillas, y se guarda solo en la base; no lo escribas en el repositorio:
+
+```bash
+sudo systemd-run --wait --pipe --unit=autorizadas-carga -p User=formularios -p Group=formularios -p Environment=DIRECTORIO_DB=/var/lib/formularios/directorio.sqlite -p Environment=DIRECTORIO_FICHAS=/opt/directorio/fichas-autorizadas.json -p Environment=DIRECTORIO_CATEGORIAS=/opt/directorio/categorias.json -p ReadWritePaths=/var/lib/formularios -p PrivateTmp=yes /usr/bin/python3 -I /opt/directorio/cargar_autorizadas.py --representante "estetica-de-nely=NOMBRE DE QUIEN AUTORIZÓ"
+```
+
+Comprueba (requiere el paquete `sqlite3`):
+
+```bash
+sudo sqlite3 -header /var/lib/formularios/directorio.sqlite "PRAGMA user_version; SELECT clee, alias, origen, nombre_comercial, estado_verificacion, campos_aprobados, campos_modificados, autorizacion_medio, autorizacion_fecha FROM fichas WHERE alias IS NOT NULL OR denue_id = 1323833"
+```
+
+Debe dar versión `2` y dos renglones, `verificado_por_acambaro`, cada uno con su alias; ninguna otra ficha con
+`denue_id = 1323833`. Para una ficha autorizada nueva: agrégala a `fichas-autorizadas.json`, súbelo y repite
+este paso; si la base ya estaba publicada, corre después `publicar.py` (paso 9).
+
 ## Paso 8. Caddy
 
 ```bash
@@ -175,6 +218,16 @@ curl -s https://piloto.acambaro.com.mx/datos/directorio.json | head -c 300
 Debe existir el
 enlace `actual` y el `curl` debe mostrar `_meta`. Abre una ficha y confirma que los datos sensibles se ven
 enmascarados (`417•••••`).
+
+Fichas autorizadas (paso 7b): `curl -s https://piloto.acambaro.com.mx/datos/alias.json` debe mostrar
+`estetica-de-nely` y `sdda-001`. Abre en el navegador:
+
+- `https://piloto.acambaro.com.mx/negocio.html?id=estetica-de-nely`
+- `https://piloto.acambaro.com.mx/negocio.html?id=sdda-001`
+
+En cada una confirma que la dirección cambia sola al CLEE (o a `ACA-1`), que el teléfono **no** sale enmascarado
+(`417 100 7981`, `564 858 9405`), que aparece el botón «Escribir por WhatsApp» (y en SDDA el de Telegram) y que
+no aparece la leyenda «Datos del DENUE sin confirmar por el negocio».
 
 ## Paso 10. Activar el temporizador
 

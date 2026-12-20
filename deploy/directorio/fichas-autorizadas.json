@@ -1,0 +1,49 @@
+{
+  "_comentario": "Fichas reales con autorizacion documentada que se cargan en la base del directorio con cargar_autorizadas.py (INSTALAR.md, paso 7b). deploy/ no se publica en el sitio, pero el repositorio es publico: aqui solo van datos que ya son publicos con autorizacion (los de data/directorio.json). NUNCA nombres de representantes ni capturas: el nombre se pasa con --representante al correr el script y se guarda solo en la base de la VM. Campos: id_actual = id que ya circula en enlaces (queda como alias); origen = denue (con denue_id) o propia (se crea ACA-<n>); agregados = lo que da el dueno; campos_denue = columnas del DENUE con el valor autorizado (en fichas denue sobrescriben y quedan en campos_modificados si difieren del DENUE); campos_aprobados = campos sensibles que se publican completos.",
+  "fichas": [
+    {
+      "id_actual": "estetica-de-nely",
+      "origen": "denue",
+      "denue_id": 1323833,
+      "agregados": {
+        "categoria": "esteticas-y-barberias",
+        "giro": "Estética",
+        "descripcion": "Corte de cabello, tintes, depilación con cera y maquillaje social.",
+        "horario": "Lunes a sábado, 11:00 a 20:00. Domingo cerrado",
+        "whatsapp": "524171007981"
+      },
+      "campos_denue": {
+        "nombre_comercial": "Estética de Nely",
+        "tipo_vialidad": "Boulevard",
+        "calle": "Los Pinos",
+        "num_exterior": "64-A",
+        "colonia": "San Isidro",
+        "cp": "38670",
+        "telefono": "417 100 7981"
+      },
+      "campos_aprobados": ["nombre_comercial", "calle", "num_exterior", "telefono"],
+      "autorizacion_medio": "whatsapp",
+      "autorizacion_fecha": "2026-12-20",
+      "_pendiente": "POR DECIDIR: las entrecalles (entre Veracruz y Altamira) no tienen columna en la base; hoy no se publican."
+    },
+    {
+      "id_actual": "sdda-001",
+      "origen": "propia",
+      "agregados": {
+        "categoria": "servicios-profesionales",
+        "giro": "Consultoría de administración y mercadotecnia",
+        "descripcion": "Consultoría para emprendedores y dueños de micro, pequeñas y medianas empresas, de 1 a 50 personas o más: cómo se administra el negocio y cómo se consigue clientela. El primer paso es un Diagnóstico Exprés gratuito de 30 minutos, por llamada o en persona. Atención por WhatsApp y por Telegram, a cualquier hora.",
+        "whatsapp": "525648589405"
+      },
+      "campos_denue": {
+        "nombre_comercial": "SDDA — Servicios Digitales de Acámbaro",
+        "telefono": "564 858 9405",
+        "web": "https://sdda.acambaro.com.mx/"
+      },
+      "campos_aprobados": ["nombre_comercial", "telefono", "web"],
+      "autorizacion_medio": null,
+      "autorizacion_fecha": "2026-12-08",
+      "_pendiente": "POR VERIFICAR: SDDA no tiene registro en el DENUE segun docs/ficha-sdda-primer-negocio.md (su id propuesto ya preveia ACA-<n>). POR DECIDIR: medio de autorizacion (seccion 5 de ese documento: la pidio Armando por chat y el esquema no tiene ese medio)."
+    }
+  ]
+}
