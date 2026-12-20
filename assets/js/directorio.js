@@ -314,7 +314,7 @@
       if (!idValido(id)) return pintarFichaNoEncontrada(cont);
       traer("/datos/fichas/" + id + ".json")
         .then(function (f) { pintarFichaReal(cont, f, categoriasPorId); })
-        .catch(function () { pintarFichaNoEncontrada(cont); });
+        .catch(function () { redirigirAlias(cont, id); });
       return;
     }
     var n = negocios.filter(function (x) { return x.id === id; })[0];
@@ -388,6 +388,17 @@
     }
   }
 
+  // Enlaces viejos (p. ej. ?id=estetica-de-nely, ya publicados en redes): si el id no es una ficha y
+  // esta en /datos/alias.json (lo genera publicar.py), se cambia al CLEE sin dejar la URL vieja en el
+  // historial. Solo con la fuente /datos/; con data/directorio.json no aplica.
+  function redirigirAlias(cont, id) {
+    traer("/datos/alias.json").then(function (mapa) {
+      var destino = mapa && Object.prototype.hasOwnProperty.call(mapa, id) ? mapa[id] : null;
+      if (!idValido(destino) || destino === id) return pintarFichaNoEncontrada(cont);
+      window.location.replace("negocio.html?id=" + encodeURIComponent(destino));
+    }).catch(function () { pintarFichaNoEncontrada(cont); });
+  }
+
   function pintarFichaNoEncontrada(cont) {
     cont.innerHTML = '<p class="dir-vacio">No se encontro esa ficha. ' +
       '<a href="index.html">Volver al directorio</a>.</p>';
@@ -445,7 +456,8 @@
       wa.addEventListener("click", function () { registrarClic(n.id, "whatsapp"); });
       acciones.appendChild(wa);
     }
-    if (n.id === "sdda-001") acciones.appendChild(botonTelegramSDDA(n.id));
+    // En la base, SDDA es ACA-<n> con alias sdda-001 (cargar_autorizadas.py).
+    if (n.id === "sdda-001" || n.alias === "sdda-001") acciones.appendChild(botonTelegramSDDA(n.id));
     // D6: el perfil en Google. publicar.py no manda denue_id mientras el asistente no valide al titular
     // (FICHA_GOOGLE_HABILITADA, ficha-google-acambaro#1); despues, solo en fichas reclamadas o verificadas,
     // porque el asistente muestra el registro completo del DENUE a quien lo abre.
