@@ -358,6 +358,37 @@ class Cuantificar(unittest.TestCase):
             self.contar([{"Total": "5"}])
 
 
+class Permisos(unittest.TestCase):
+    def test_base_nueva_y_sus_archivos_son_600(self):
+        tmp = tempfile.mkdtemp(prefix="prueba-permisos-")
+        try:
+            ruta = os.path.join(tmp, "directorio.sqlite")
+            viejo = os.umask(0o022)
+            try:
+                con = comun.conectar(ruta)
+                comun.crear_si_falta(con)
+                con.execute("INSERT INTO sync_log (inicio, estado) VALUES ('x', 'ok')")
+                for nombre in os.listdir(tmp):
+                    if nombre.startswith("directorio.sqlite") and not nombre.endswith(".candado"):
+                        self.assertEqual(os.stat(os.path.join(tmp, nombre)).st_mode & 0o777, 0o600, nombre)
+                con.close()
+            finally:
+                os.umask(viejo)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_no_cambia_una_base_que_ya_existe(self):
+        tmp = tempfile.mkdtemp(prefix="prueba-permisos-")
+        try:
+            ruta = os.path.join(tmp, "directorio.sqlite")
+            open(ruta, "w").close()
+            os.chmod(ruta, 0o640)
+            comun.conectar(ruta).close()
+            self.assertEqual(os.stat(ruta).st_mode & 0o777, 0o640)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class Reglas(unittest.TestCase):
     def test_persona_moral(self):
         for razon in ("TORNILLOS DE EJEMPLO SA DE CV", "Farmacias de Ejemplo, S. de R.L. de C.V.",
