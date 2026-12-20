@@ -34,7 +34,7 @@ la ruta existe; si llegara una baja, se publicaría la carpeta antes de tiempo. 
 ## Antes de empezar
 
 1. **Token del INEGI** para la API del DENUE. Es personal: cópialo solo en el paso 5.
-2. **POR VERIFICAR**: la clave municipal de Acámbaro (creo que es `002`) en el Marco Geoestadístico del INEGI.
+2. Clave municipal de Acámbaro: `002` (tres dígitos; comprobada con la API el 20 dic 2026).
 3. **POR VERIFICAR**: la edición vigente del DENUE (por ejemplo `11/2026`) y si la API la informa.
 4. **POR VERIFICAR** en la VM: `python3 --version` (3.8 o más nueva), `python3 -c 'import sqlite3; print(sqlite3.sqlite_version)'`
    (con JSON1: el esquema usa `json_valid`; probado con 3.31) y `systemctl --version` (235 o más nueva, por la zona horaria en
@@ -137,7 +137,11 @@ Corre todo sobre una copia de la base y solo reporta; no toca las fichas ni publ
 sudo systemd-run --wait --pipe --unit=denue-simulacro -p User=formularios -p Group=formularios -p EnvironmentFile=/etc/denue.env -p EnvironmentFile=/etc/formularios.env -p Environment=DIRECTORIO_SCIAN=/opt/directorio/scian-categorias.json -p ReadWritePaths=/var/lib/formularios -p PrivateTmp=yes /usr/bin/python3 -I /opt/directorio/denue_sync.py --simulacro
 ```
 
-Revisa el resumen: «Esperados (Cuantificar)» contra «Recibidos». Si se detiene por campos inesperados, la API
+Para repetirlo después de una corrida fallida, primero `sudo systemctl reset-failed denue-simulacro` (si no,
+`systemd-run` dice que la unidad «was already loaded»). Lo mismo vale para las demás unidades de esta guía.
+
+Revisa el resumen: «Esperados (Cuantificar)» contra «Recibidos». Primer simulacro real (20 dic 2026, edición
+11/2026, municipio `002`): 5 985 y 5 985. Si se detiene por campos inesperados, la API
 cambió respecto a lo supuesto en `CAMPOS_ESPERADOS` (POR VERIFICAR): corrige `denue_sync.py` en la rama y
 vuelve a subirlo. El resumen nunca muestra el token.
 

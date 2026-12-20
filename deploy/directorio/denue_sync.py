@@ -44,14 +44,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comun  # noqa: E402
 from comun import log  # noqa: E402
 
-URL_INEGI = "https://www.inegi.org.mx/app/api/denue/v1/consulta"  # POR VERIFICAR que siga vigente
+URL_INEGI = "https://www.inegi.org.mx/app/api/denue/v1/consulta"  # vigente al 20 dic 2026
 
-# Campos que trae cada registro de BuscarAreaAct. POR VERIFICAR contra la documentacion del INEGI:
-# la validacion exige EXACTAMENTE este juego; si la API cambia, la sincronizacion se detiene.
+# Campos que trae cada registro de BuscarAreaAct, tal como respondio la API el 20 dic 2026 (simulacro del
+# paso 6). La validacion exige EXACTAMENTE este juego; si la API cambia, la sincronizacion se detiene.
+# Los que no se usan aqui (AGEB, manzana, fecha de alta, etc.) solo quedan en denue_crudo: nunca se publican.
 CAMPOS_ESPERADOS = frozenset([
-    "CLEE", "Id", "Nombre", "Razon_social", "Clase_actividad_id", "Clase_actividad", "Estrato",
+    "CLEE", "Id", "Nombre", "Razon_social", "CLASE_ACTIVIDAD_ID", "Clase_actividad", "Estrato",
     "Tipo_vialidad", "Calle", "Num_Exterior", "Num_Interior", "Colonia", "CP", "Ubicacion",
     "Telefono", "Correo_e", "Sitio_internet", "Tipo", "Latitud", "Longitud",
+    "AGEB", "AreaGeo", "EDIFICIO", "EDIFICIO_PISO", "Fecha_Alta", "Manzana", "SECTOR_ACTIVIDAD_ID",
+    "SUBSECTOR_ACTIVIDAD_ID", "RAMA_ACTIVIDAD_ID", "SUBRAMA_ACTIVIDAD_ID", "Tipo_Asentamiento",
+    "nom_corredor_industrial", "numero_local", "tipo_corredor_industrial",
 ])
 
 # Columnas del grupo 1 (DENUE) que se comparan en cada corrida.
@@ -120,8 +124,8 @@ def leer_config(env=None):
 
 
 # --- API del DENUE --------------------------------------------------------------------------------
-# Las rutas siguen la documentacion publica del INEGI tal como la recuerdo: POR VERIFICAR.
-# Estan aisladas aqui para corregirlas en un solo lugar.
+# Rutas comprobadas contra la API real el 20 dic 2026 (simulacro del paso 6). Estan aisladas aqui para
+# corregirlas en un solo lugar.
 
 def ruta_cuantificar(cfg):
     # Cuantificar/{actividad}/{area geografica}/{estrato}
@@ -166,13 +170,16 @@ def consultar(cfg, ruta, operacion):
 
 def contar_esperado(cfg):
     datos = consultar(cfg, ruta_cuantificar(cfg), "Cuantificar")
-    # POR VERIFICAR la forma de la respuesta. Se espera una lista de objetos con "Total".
+    # La API devuelve una fila por cada nivel del SCIAN ("AE": sector de 2 digitos, subsector de 3, rama de 4...)
+    # y cada nivel ya suma el total del municipio: se suman solo las filas del nivel mas corto. Sumarlas todas
+    # contaba cada unidad varias veces (simulacro del 20 dic 2026: 17955 = 3 x 5985).
     if not isinstance(datos, list) or not datos:
         raise ErrorDenue("Cuantificar: respuesta inesperada")
     try:
-        return sum(int(str(d["Total"]).replace(",", "")) for d in datos)
+        nivel = min(len(str(d["AE"]).strip()) for d in datos)
+        return sum(int(str(d["Total"]).replace(",", "")) for d in datos if len(str(d["AE"]).strip()) == nivel)
     except (KeyError, TypeError, ValueError):
-        raise ErrorDenue("Cuantificar: respuesta sin un Total numerico")
+        raise ErrorDenue("Cuantificar: respuesta sin AE o sin un Total numerico")
 
 
 def extraer(cfg, esperado):
@@ -216,7 +223,7 @@ def validar(cfg, registros, esperado, recibido_anterior):
         vistos.add(clee)
         if not str(r["Id"]).strip().isdigit():
             raise Detenida("registro %s: Id no numerico" % clee)
-        scian = str(r["Clase_actividad_id"]).strip()
+        scian = str(r["CLASE_ACTIVIDAD_ID"]).strip()
         if scian and not re.fullmatch(r"\d{6}", scian):
             raise Detenida("registro %s: clase SCIAN mal formada" % clee)
         partes = [comun.normalizar(p) for p in str(r["Ubicacion"]).split(",")]
@@ -261,7 +268,7 @@ def a_columnas(r):
         "denue_id": int(str(r["Id"]).strip()),
         "nombre_comercial": _texto(r["Nombre"]) or "(sin nombre en el DENUE)",
         "razon_social": _texto(r["Razon_social"]),
-        "scian_clase": _texto(r["Clase_actividad_id"]),
+        "scian_clase": _texto(r["CLASE_ACTIVIDAD_ID"]),
         "actividad": _texto(r["Clase_actividad"]),
         "estrato": _texto(r["Estrato"]),
         "tipo_vialidad": _texto(r["Tipo_vialidad"]),
