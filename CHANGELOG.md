@@ -4,6 +4,17 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2026-12-20 · rama `precios-v0.4-iva-incluido`
+
+### Cambiado
+
+- **Precios de SDDA a la v0.4 del catálogo homologado** (MXN con IVA incluido, terminación 99), según la decisión
+  del 10 de diciembre de 2026 en la hoja de decisiones de MDA, sujeta al visto bueno del contador (BF-1):
+  Consultoría 1:1 $1,399, Diagnóstico 360° $2,899, Mapa $7,999, Ponencia $6,899, Capacitación $8,699,
+  Impulso Digital $12,699, Taller $19,599, Sprint $34,699 y Acompañamiento $17,299 al mes.
+- `sdda/index.html`, `sdda/servicios.html` (texto y datos estructurados: `valueAddedTaxIncluded: true`) y `llms.txt`:
+  leyenda «con IVA incluido» y fecha de actualización 20 de diciembre de 2026.
+
 ## 2026-12-10 · rama `docs/n8n-en-lugar-de-make`
 
 ### Cambiado
