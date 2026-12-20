@@ -49,7 +49,11 @@ def log(*partes):
 # --- Base -------------------------------------------------------------------------------------
 
 def conectar(ruta):
-    """Conexion en modo autocommit: cada programa abre sus transacciones con BEGIN IMMEDIATE."""
+    """Conexion en modo autocommit: cada programa abre sus transacciones con BEGIN IMMEDIATE.
+    Si la base no existe, la crea con permisos 600: guarda datos personales (DENUE y solicitudes).
+    SQLite da esos mismos permisos a sus archivos -wal y -shm."""
+    if ruta != ":memory:" and not os.path.exists(ruta):
+        os.close(os.open(ruta, os.O_CREAT | os.O_WRONLY, 0o600))
     con = sqlite3.connect(ruta, timeout=10, isolation_level=None)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
