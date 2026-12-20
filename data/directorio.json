@@ -11,6 +11,18 @@
       "whatsapp": "525648589405",
       "web": "https://sdda.acambaro.com.mx/",
       "fecha_alta": "2026-12-08"
+    },
+    {
+      "id": "estetica-de-nely",
+      "nombre": "Estética de Nely",
+      "categoria": "esteticas-y-barberias",
+      "giro": "Estética",
+      "descripcion": "Corte de cabello, tintes, depilación con cera y maquillaje social.",
+      "direccion": "Boulevard Los Pinos 64-A, San Isidro, C.P. 38670, Acámbaro (entre Veracruz y Altamira)",
+      "telefono": "417 100 7981",
+      "whatsapp": "524171007981",
+      "horario": "Lunes a sábado, 11:00 a 20:00. Domingo cerrado",
+      "fecha_alta": "2026-12-20"
     }
   ]
 }
