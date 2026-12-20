@@ -8,7 +8,7 @@
       "agregados": {
         "categoria": "esteticas-y-barberias",
         "giro": "Estética",
-        "descripcion": "Corte de cabello, tintes, depilación con cera y maquillaje social.",
+        "descripcion": "Corte de cabello, tintes, depilación con cera y maquillaje social. Está entre Veracruz y Altamira.",
         "horario": "Lunes a sábado, 11:00 a 20:00. Domingo cerrado",
         "whatsapp": "524171007981"
       },
@@ -23,8 +23,7 @@
       },
       "campos_aprobados": ["nombre_comercial", "calle", "num_exterior", "telefono"],
       "autorizacion_medio": "whatsapp",
-      "autorizacion_fecha": "2026-12-20",
-      "_pendiente": "POR DECIDIR: las entrecalles (entre Veracruz y Altamira) no tienen columna en la base; hoy no se publican."
+      "autorizacion_fecha": "2026-12-20"
     },
     {
       "id_actual": "sdda-001",
