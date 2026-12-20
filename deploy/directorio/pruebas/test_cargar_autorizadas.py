@@ -285,6 +285,23 @@ class Sincronizacion(Base):
         self.assertEqual(self.ficha("ACA-1")["estado_denue"], "presente")
 
 
+    def test_la_propia_queda_fija_en_cada_sincronizacion(self):
+        self.correr()
+        antes = tuple(self.ficha("ACA-1"))
+        for n, edicion in enumerate(("05/2027", "11/2027", "05/2028"), 1):
+            registros = registros_validos()
+            registros[0]["Estrato"] = "%d personas" % n        # otras fichas si cambian
+            c = comun.conectar(self.db)
+            sync_id = c.execute("INSERT INTO sync_log (inicio, edicion_denue, estado) VALUES (?, ?, 'en_curso')",
+                                ("2027-0%d-20T10:00:00Z" % n, edicion)).lastrowid
+            c.execute("BEGIN IMMEDIATE")
+            denue_sync.aplicar(c, {"edicion": edicion}, registros, sync_id, "2027-0%d-20T10:01:00Z" % n)
+            c.execute("COMMIT")
+            c.close()
+        self.assertEqual(tuple(self.ficha("ACA-1")), antes)   # ni un campo, ni la fecha de actualizacion
+        self.assertEqual(self.con().execute("SELECT count(*) FROM revisiones WHERE clee = 'ACA-1'").fetchone()[0], 0)
+
+
 class Publicacion(Base):
     def generar(self):
         con = comun.conectar(self.db)

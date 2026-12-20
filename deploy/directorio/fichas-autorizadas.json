@@ -42,7 +42,7 @@
       "campos_aprobados": ["nombre_comercial", "telefono", "web"],
       "autorizacion_medio": "en_persona",
       "autorizacion_fecha": "2026-12-08",
-      "_pendiente": "POR VERIFICAR: SDDA no tiene registro en el DENUE segun docs/ficha-sdda-primer-negocio.md (su id propuesto ya preveia ACA-<n>)."
+      "_nota": "SDDA no esta en el DENUE (confirmado por Armando, 20 dic 2026). Es ficha propia ACA-<n>: las sincronizaciones de mayo y noviembre no la tocan ni la marcan como posible cierre; solo cambia si se edita este archivo y se corre cargar_autorizadas.py."
     }
   ]
 }
