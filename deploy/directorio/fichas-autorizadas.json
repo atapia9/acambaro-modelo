@@ -41,9 +41,9 @@
         "web": "https://sdda.acambaro.com.mx/"
       },
       "campos_aprobados": ["nombre_comercial", "telefono", "web"],
-      "autorizacion_medio": null,
+      "autorizacion_medio": "en_persona",
       "autorizacion_fecha": "2026-12-08",
-      "_pendiente": "POR VERIFICAR: SDDA no tiene registro en el DENUE segun docs/ficha-sdda-primer-negocio.md (su id propuesto ya preveia ACA-<n>). POR DECIDIR: medio de autorizacion (seccion 5 de ese documento: la pidio Armando por chat y el esquema no tiene ese medio)."
+      "_pendiente": "POR VERIFICAR: SDDA no tiene registro en el DENUE segun docs/ficha-sdda-primer-negocio.md (su id propuesto ya preveia ACA-<n>)."
     }
   ]
 }
