@@ -349,6 +349,33 @@ class Publicacion(Base):
         self.assertEqual(f["telefono"], "417" + M)
         self.assertIn("telefono", f["enmascarado"])
 
+    def test_ultimos_solo_autorizadas(self):
+        self.correr()
+        c = self.con()
+        # Verificada pero con datos enmascarados: no autorizo la ficha completa.
+        c.execute("UPDATE fichas SET estado_verificacion = 'reclamado_por_dueno', aprobacion_fecha = '2026-12-21' "
+                  "WHERE clee = 'EJ0000000000000001'")
+        c.commit()
+        self.generar()
+        resumen = {n["id"]: n for n in self.leer("directorio.json")["negocios"]}
+        autorizadas = {k for k, n in resumen.items() if n["autorizada"]}
+        self.assertEqual(autorizadas, {CLEE, "ACA-1"})
+        self.assertEqual(resumen[CLEE]["fecha_autorizacion"], "2026-12-20")
+        self.assertEqual(resumen["ACA-1"]["fecha_autorizacion"], "2026-12-08")
+        self.assertIsNone(resumen["EJ0000000000000004"]["fecha_autorizacion"])
+        texto = json.dumps(self.leer("directorio.json"), ensure_ascii=False)
+        for interno in ("autorizacion_medio", "representante", "aprobacion_fecha"):
+            self.assertNotIn(interno, texto)
+
+    def test_posible_cierre_sale_de_ultimos(self):
+        self.correr()
+        c = self.con()
+        c.execute("UPDATE fichas SET estado_denue = 'posible_cierre', ausencias = 1 WHERE clee = ?", (CLEE,))
+        c.commit()
+        self.generar()
+        resumen = {n["id"]: n for n in self.leer("directorio.json")["negocios"]}
+        self.assertFalse(resumen[CLEE]["autorizada"])
+
     def test_alias_de_ficha_dada_de_baja_no_se_publica(self):
         self.correr()
         c = self.con()

@@ -165,25 +165,26 @@
   }
 
   /* ---------- Ultimos negocios agregados ---------- */
-  function pintarUltimos(negocios, mapaCat) {
+  function pintarUltimos(negocios, mapaCat, origen) {
     var cont = document.getElementById("ultimos-negocios");
     if (!cont) return;
     cont.innerHTML = "";
 
-    // Fichas reales: solo las que el negocio o Acambaro.com.mx verificaron. En la primera
-    // sincronizacion todas las del DENUE llevan la misma fecha de alta y no son "recien agregadas".
-    var candidatos = negocios.some(function (n) { return n.verificada !== undefined; })
-      ? negocios.filter(function (n) { return n.verificada; })
-      : negocios;
+    // Solo negocios que autorizaron ver su ficha completa. Con /datos/ lo decide publicar.py ("autorizada":
+    // verificada, nada enmascarado y con fecha de autorizacion); lo que solo carga o actualiza el DENUE no
+    // entra. data/directorio.json solo tiene fichas reales con autorizacion documentada: entran todas.
+    var conDatos = origen === "datos";
+    var candidatos = conDatos
+      ? negocios.filter(function (n) { return n.autorizada === true; })
+      : negocios.filter(function (n) { return !n.ficticio; });
+    function fecha(n) { return String(n.fecha_autorizacion || n.fecha_alta || ""); }
     var recientes = candidatos
       .slice()
-      .sort(function (a, b) { return String(b.fecha_alta || "").localeCompare(String(a.fecha_alta || "")); })
+      .sort(function (a, b) { return fecha(b).localeCompare(fecha(a)); })
       .slice(0, N_ULTIMOS);
 
     if (!recientes.length) {
-      cont.appendChild(el("p", "dir-vacio", candidatos === negocios
-        ? "Todavia no hay negocios en el directorio."
-        : "Aqui apareceran los negocios que confirmen sus datos."));
+      cont.appendChild(el("p", "dir-vacio", "Aquí aparecerán los negocios que autoricen su ficha completa."));
       return;
     }
     recientes.forEach(function (n) { cont.appendChild(renglon(n, mapaCat[n.categoria])); });
@@ -557,7 +558,7 @@
       if (esPortada) {
         pintarRejillaCategorias(categorias, conteo);
         pintarBuscador(categorias, conteo, negocios);
-        pintarUltimos(negocios, mapaCat);
+        pintarUltimos(negocios, mapaCat, res[0].origen);
       }
 
       if (esCategoria) {
