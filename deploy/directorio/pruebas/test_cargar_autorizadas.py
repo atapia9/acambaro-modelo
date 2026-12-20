@@ -167,6 +167,14 @@ class Carga(Base):
         self.assertEqual(self.foto(), primera)
         self.assertEqual(self.salida.count("sin cambios"), 2)
 
+    def test_quitar_un_aprobado_lo_revoca(self):
+        self.correr()
+        self.fichas["fichas"][0]["campos_aprobados"].remove("telefono")
+        self.assertEqual(self.correr(), ca.SALIDA_BIEN)
+        self.assertNotIn("telefono", json.loads(self.ficha(CLEE)["campos_aprobados"]))
+        # Sigue protegido de la sincronizacion: el valor autorizado se cambio a mano.
+        self.assertIn("telefono", json.loads(self.ficha(CLEE)["campos_modificados"]))
+
     def test_sin_representante_no_borra_el_guardado(self):
         self.correr(representantes=["negocio-de-prueba=Nombre Ficticio"])
         self.correr()
@@ -314,6 +322,15 @@ class Publicacion(Base):
         self.assertTrue(resumen[CLEE]["verificada"])
         self.assertTrue(resumen["ACA-1"]["verificada"])
         self.assertNotIn("Nombre Ficticio", json.dumps(f, ensure_ascii=False))
+
+    def test_aprobacion_revocada_vuelve_a_enmascarar(self):
+        self.correr()
+        self.fichas["fichas"][0]["campos_aprobados"].remove("telefono")
+        self.correr()
+        self.generar()
+        f = self.leer("fichas", CLEE + ".json")
+        self.assertEqual(f["telefono"], "417" + M)
+        self.assertIn("telefono", f["enmascarado"])
 
     def test_alias_de_ficha_dada_de_baja_no_se_publica(self):
         self.correr()

@@ -16,6 +16,8 @@ Reglas:
   - Ficha "propia": se busca por alias; si no existe se crea como ACA-<n>.
   - Cada columna del DENUE que se sobrescribe con un valor distinto al del DENUE queda en
     campos_modificados: la sincronizacion ya no la toca y manda las diferencias a `revisiones`.
+  - campos_aprobados del JSON reemplaza al de la base: quitar un campo del JSON revoca su aprobacion
+    y publicar.py vuelve a enmascararlo.
   - Idempotente: correrlo dos veces deja la base igual.
   - No publica. Si la base ya estaba publicada, corre publicar.py despues.
 
@@ -229,7 +231,8 @@ def planear(con, fichas, representantes):
             originales = _valores_denue(fila)
             modificados |= {c for c, v in (f.get("campos_denue") or {}).items() if v != originales.get(c)}
         deseado["campos_modificados"] = modificados
-        deseado["campos_aprobados"] = _lista(fila["campos_aprobados"]) | aprobados
+        # El JSON manda: quitar un campo de campos_aprobados revoca su publicacion completa.
+        deseado["campos_aprobados"] = aprobados
         cambios = {}
         for col, valor in deseado.items():
             actual = fila[col]
