@@ -1,0 +1,15 @@
+[Unit]
+Description=Respaldo cifrado de piloto-web a Cloud Storage
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/respaldo-piloto.sh
+Nice=10
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+# SQLite puede necesitar crear sus archivos -wal y -shm para leer la base.
+ReadWritePaths=/var/lib/formularios
+NoNewPrivileges=yes

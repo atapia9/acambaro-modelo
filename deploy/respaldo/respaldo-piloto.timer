@@ -1,0 +1,9 @@
+[Unit]
+Description=Respaldo diario de piloto-web a las 03:00 (centro de Mexico)
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 America/Mexico_City
+Persistent=true
+
+[Install]
+WantedBy=timers.target
