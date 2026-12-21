@@ -273,7 +273,7 @@ def prelanzamiento(cfg, bit, fase="antes", base=None, con_qa=False):
     bit.comprobar(paso1, "WordPress.com ya sirve %s como dominio principal (paso 1 hecho)" % cfg["wpcom_origen_transicion"],
                   "WordPress.com aun redirige %s (%s): hacer el paso 1 ANTES de tocar el DNS, o habra bucle"
                   % (cfg["wpcom_origen_transicion"], r.estado), aviso=(fase == "antes"))
-    cadena, final = red.seguir(base + "/2026/11/25/diagnostico-expres/", cfg, bitacora=bit)
+    cadena, final = red.seguir(base + "/2026/11/20/oferta-especial-conexion-emprendedora-unadm-2026/", cfg, bitacora=bit)
     bit.comprobar(final.estado == 200 and not final.error, "entrada de WordPress alcanzable desde %s (%d saltos)"
                   % (base, len(cadena) - 1), "entrada de WordPress: %s %s" % (final.estado, final.error or ""))
 

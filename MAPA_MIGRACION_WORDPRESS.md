@@ -58,7 +58,7 @@ Acciones: **Migrar** (mismo contenido en el sitio nuevo) · **Transformar** (equ
 | `/contacto/` | Migrar | 200 | `/contacto/` |
 | `/preguntas-frecuentes/` | Migrar | 200 | `/preguntas-frecuentes/` |
 | `/2026/11/29/vista-previa-nuevo-sitio-acambaro/` | Mantener en WP | 302 | WordPress.com, misma ruta |
-| `/2026/11/25/diagnostico-expres/` | Mantener en WP | 302 | Igual |
+| `/2026/11/25/diagnostico-expres/` | Transformar | 301 | `/diagnostico-expres/` (conserva la UTM) |
 | `/2026/11/20/oferta-especial-conexion-emprendedora-unadm-2026/` | Mantener en WP | 302 | Igual |
 | `/2026/09/06/directorio-negocios-enero-2027/` | Mantener en WP | 302 | Igual |
 | `/2026/04/07/privacidad-digital-para-directivos-alternativa-segura-a-gmail/` | Mantener en WP | 302 | Igual |

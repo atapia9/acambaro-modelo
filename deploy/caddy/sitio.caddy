@@ -107,6 +107,14 @@
 		redir /diagnostico/         /sdda/diagnostico.html 301
 		redir /about                /sdda/ 301
 		redir /about/               /sdda/ 301
+		# Entrada vieja del Diagnostico expres: el perfil y las descripciones de YouTube de
+		# diciembre apuntan aqui. Quitar la fecha deja /diagnostico-expres/ y conserva la
+		# consulta (?utm_...). Va antes del paso 5 para que no la mande a WordPress.com.
+		@diagnosticoViejo path /2026/11/25/diagnostico-expres /2026/11/25/diagnostico-expres/
+		route @diagnosticoViejo {
+			uri strip_prefix /2026/11/25
+			redir {uri} 301
+		}
 
 		# 5) Mientras dure la transicion, lo que no exista aqui sigue viviendo en WordPress.com
 		#    (entradas del blog, /contacto/, /feed/, imagenes de /wp-content/). Cuando ya no haga
