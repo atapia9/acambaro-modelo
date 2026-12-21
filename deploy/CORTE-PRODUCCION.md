@@ -51,6 +51,8 @@ Ya se validó y se probó en la VM con una copia temporal:
 - `sdda.acambaro.com.mx` (atajo de tarjetas y QR) pasa de 302 al piloto a **301 a `acambaro.com.mx/sdda/`**. No requiere
   pasos extra: ver `deploy/SUBDOMINIO-SDDA.md` §6.
 - `/aviso-de-privacidad/` va con 301 a `/aviso-de-privacidad.html`, y `/diagnostico/` a `/sdda/diagnostico.html`.
+- `/2026/11/25/diagnostico-expres/` (enlace de YouTube de diciembre) va con 301 a `/diagnostico-expres/` y conserva la
+  consulta `?utm_...`.
 - Cualquier ruta que no exista en el sitio nuevo (entradas del blog, `/feed/`, `/category/...`, `/wp-content/...`) va con
   **302** a `https://jatapia99-tvcaz.wordpress.com` con la misma ruta. Es temporal: cuando el contenido se migre o se
   descarte, ese bloque se cambia por un 404.
@@ -111,7 +113,7 @@ Debe responder solo `35.209.123.194`.
 for u in https://acambaro.com.mx/ https://www.acambaro.com.mx/ https://acambaro.com.mx/sdda/ https://acambaro.com.mx/2026/11/25/diagnostico-expres/ https://piloto.acambaro.com.mx/ https://sdda.acambaro.com.mx/; do printf "%-40s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$u"; done
 ```
 
-Esperado: `200`, `301 → acambaro.com.mx`, `200`, `302 → wordpress.com`, `200`, `301 → acambaro.com.mx/sdda/`.
+Esperado: `200`, `301 → acambaro.com.mx`, `200`, `301 → acambaro.com.mx/diagnostico-expres/`, `200`, `301 → acambaro.com.mx/sdda/`.
 
 También prueba que el correo sigue llegando: envía un mensaje a tu dirección `@acambaro.com.mx` desde otra cuenta.
 
