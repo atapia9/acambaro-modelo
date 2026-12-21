@@ -49,7 +49,11 @@ def log(*partes):
 # --- Base -------------------------------------------------------------------------------------
 
 def conectar(ruta):
-    """Conexion en modo autocommit: cada programa abre sus transacciones con BEGIN IMMEDIATE."""
+    """Conexion en modo autocommit: cada programa abre sus transacciones con BEGIN IMMEDIATE.
+    Si la base no existe, la crea con permisos 600: guarda datos personales (DENUE y solicitudes).
+    SQLite da esos mismos permisos a sus archivos -wal y -shm."""
+    if ruta != ":memory:" and not os.path.exists(ruta):
+        os.close(os.open(ruta, os.O_CREAT | os.O_WRONLY, 0o600))
     con = sqlite3.connect(ruta, timeout=10, isolation_level=None)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
@@ -58,12 +62,52 @@ def conectar(ruta):
 
 
 def crear_si_falta(con, esquema=ESQUEMA):
-    """Aplica esquema.sql si la base esta vacia (user_version 0). Devuelve True si la creo."""
-    if con.execute("PRAGMA user_version").fetchone()[0] != 0:
-        return False
-    with open(esquema, encoding="utf-8") as f:
-        con.executescript(f.read())
-    return True
+    """Aplica esquema.sql si la base esta vacia (user_version 0) y luego las migraciones pendientes.
+    Devuelve True si la creo."""
+    creada = False
+    if con.execute("PRAGMA user_version").fetchone()[0] == 0:
+        with open(esquema, encoding="utf-8") as f:
+            con.executescript(f.read())
+        creada = True
+    migrar(con, avisar=not creada)
+    return creada
+
+
+# esquema.sql crea la version 1; cada version siguiente se aplica aqui, en orden, sobre la base que
+# ya existe y sin perder datos. Una base nueva pasa por el mismo camino (crear_si_falta).
+MIGRACIONES = {
+    # Alias: id que ya circula en enlaces publicados (p. ej. negocio.html?id=estetica-de-nely) y que
+    # publicar.py lleva al CLEE con /datos/alias.json. Misma regla que el id del sitio.
+    2: (
+        "ALTER TABLE fichas ADD COLUMN alias TEXT CHECK (alias IS NULL OR "
+        "(length(alias) BETWEEN 1 AND 40 AND alias NOT GLOB '*[^A-Za-z0-9-]*'))",
+        "CREATE UNIQUE INDEX fichas_alias ON fichas (alias)",
+    ),
+}
+VERSION_ESQUEMA = max(MIGRACIONES)
+
+
+def migrar(con, avisar=True):
+    """Lleva la base a VERSION_ESQUEMA en una sola transaccion. Base vacia (0) o ya al dia: no hace
+    nada. Devuelve la version final."""
+    if con.execute("PRAGMA user_version").fetchone()[0] in (0, VERSION_ESQUEMA):
+        return con.execute("PRAGMA user_version").fetchone()[0]
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        version = con.execute("PRAGMA user_version").fetchone()[0]  # otra conexion pudo migrar antes
+        if version > VERSION_ESQUEMA:
+            raise RuntimeError("la base es de la version %d y este codigo llega a la %d" % (version, VERSION_ESQUEMA))
+        for n in range(version + 1, VERSION_ESQUEMA + 1):
+            for sentencia in MIGRACIONES[n]:
+                con.execute(sentencia)
+            con.execute("PRAGMA user_version = %d" % n)
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    if avisar and version < VERSION_ESQUEMA:
+        log("base: migrada de la version", version, "a la", VERSION_ESQUEMA)
+    return VERSION_ESQUEMA
 
 
 def cargar_scian(con, ruta):

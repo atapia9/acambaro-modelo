@@ -1,0 +1,14 @@
+/* Pagina /radio/ (podcast). Usa las variables de estilo.css. */
+.radio__inicio { display: grid; gap: 1rem; }
+.radio__inicio img { width: 10rem; height: 10rem; border-radius: var(--radio); }
+.radio__inicio p { margin-top: 0.6em; }
+.radio__ia { border-left: 3px solid var(--ambar); padding-left: 0.75rem; font-size: 0.92rem; }
+.radio__episodio { border-top: 1px solid var(--gris-claro); margin-top: 1rem; padding-top: 1rem; }
+.radio__episodio p, .radio__episodio ul { margin-top: 0.6em; }
+.radio__episodio ul { padding-left: 1.25rem; }
+.radio__episodio audio { display: block; width: 100%; margin-top: 0.75rem; }
+.radio__episodio .radio__datos { color: var(--gris-fuerte); font-size: 0.92rem; margin-top: 0.25rem; }
+@media (min-width: 600px) {
+  .radio__inicio { grid-template-columns: 15rem 1fr; gap: 1.5rem; }
+  .radio__inicio img { width: 15rem; height: 15rem; }
+}

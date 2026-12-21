@@ -9,6 +9,9 @@
 -- Se aplica una sola vez al crear la base:  sqlite3 directorio.sqlite < esquema.sql
 -- Los PRAGMA de conexion (foreign_keys, busy_timeout) los pone cada programa al abrirla.
 --
+-- Este archivo crea la VERSION 1. Las siguientes (p. ej. la 2: columna `alias` de `fichas`) estan en
+-- comun.MIGRACIONES y se aplican solas, sin perder datos, al abrir la base con cualquiera de los programas.
+--
 -- Columnas de `fichas` en tres grupos:
 --   1 DENUE     las escribe solo la sincronizacion, y nunca una que este en campos_modificados
 --   2 agregado  lo que dan el dueno o SDDA

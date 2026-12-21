@@ -40,7 +40,7 @@ def invalido(n):
 
 
 class ApiFalsa:
-    """Servidor HTTP local. Responde Cuantificar y BuscarAreaAct como (creo que) lo hace el INEGI."""
+    """Servidor HTTP local. Responde Cuantificar y BuscarAreaAct con la forma que dio la API real el 20 dic 2026."""
 
     def __init__(self):
         self.registros = registros_validos()
@@ -63,7 +63,9 @@ class ApiFalsa:
                     return self.responder(500, {"error": "falla simulada"})
                 if partes[0] == "Cuantificar":
                     total = len(api.registros) if api.total is None else api.total
-                    return self.responder(200, [{"AE": "0", "AG": partes[2], "Total": str(total)}])
+                    # Como la API real: una fila por nivel SCIAN, y cada nivel suma el total.
+                    return self.responder(200, [{"AE": ae, "AG": partes[2], "Total": str(t)} for ae, t in (
+                        ("46", total - 1), ("72", 1), ("461", total - 1), ("722", 1), ("4611", total))])
                 if partes[0] == "BuscarAreaAct":
                     inicial, final = int(partes[11]), int(partes[12])
                     return self.responder(200, api.registros[inicial - 1:final])
@@ -337,6 +339,54 @@ class Red(Base):
         self.assertNotIn(TOKEN, json.dumps(self.correos))
         with open(self.db, "rb") as f:
             self.assertNotIn(TOKEN.encode(), f.read())
+
+
+class Cuantificar(unittest.TestCase):
+    def contar(self, filas):
+        with mock.patch.object(denue_sync, "consultar", return_value=filas):
+            return denue_sync.contar_esperado({"entidad": "11", "municipio": "002"})
+
+    def test_suma_solo_el_nivel_de_sector(self):
+        # Respuesta real del 20 dic 2026: sector, subsector y rama suman lo mismo; contarlos todos triplicaba.
+        self.assertEqual(self.contar(EJEMPLO["cuantificar"]), len(EJEMPLO["registros"]))
+        filas = [{"AE": "11", "Total": "17"}, {"AE": "21", "Total": "4"}, {"AE": "114", "Total": "16"},
+                 {"AE": "112", "Total": "1"}, {"AE": "212", "Total": "4"}, {"AE": "1141", "Total": "16"}]
+        self.assertEqual(self.contar(filas), 21)
+
+    def test_sin_ae_es_error(self):
+        with self.assertRaises(denue_sync.ErrorDenue):
+            self.contar([{"Total": "5"}])
+
+
+class Permisos(unittest.TestCase):
+    def test_base_nueva_y_sus_archivos_son_600(self):
+        tmp = tempfile.mkdtemp(prefix="prueba-permisos-")
+        try:
+            ruta = os.path.join(tmp, "directorio.sqlite")
+            viejo = os.umask(0o022)
+            try:
+                con = comun.conectar(ruta)
+                comun.crear_si_falta(con)
+                con.execute("INSERT INTO sync_log (inicio, estado) VALUES ('x', 'ok')")
+                for nombre in os.listdir(tmp):
+                    if nombre.startswith("directorio.sqlite") and not nombre.endswith(".candado"):
+                        self.assertEqual(os.stat(os.path.join(tmp, nombre)).st_mode & 0o777, 0o600, nombre)
+                con.close()
+            finally:
+                os.umask(viejo)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_no_cambia_una_base_que_ya_existe(self):
+        tmp = tempfile.mkdtemp(prefix="prueba-permisos-")
+        try:
+            ruta = os.path.join(tmp, "directorio.sqlite")
+            open(ruta, "w").close()
+            os.chmod(ruta, 0o640)
+            comun.conectar(ruta).close()
+            self.assertEqual(os.stat(ruta).st_mode & 0o777, 0o640)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 class Reglas(unittest.TestCase):

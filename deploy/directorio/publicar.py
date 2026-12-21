@@ -11,6 +11,7 @@ Salida, dentro de DIRECTORIO_PUBLICO (servida por Caddy en /datos/):
   actual -> v-<nanosegundos>/     enlace simbolico; se cambia de golpe al terminar
   v-<marca>/directorio.json       resumen ligero para portada, categorias y buscador
   v-<marca>/fichas/<clee>.json    una ficha por negocio publicado
+  v-<marca>/alias.json            {alias: clee} de las fichas publicadas con alias (enlaces viejos)
 Se conservan las 2 versiones mas recientes.
 
 Uso:  publicar.py            (DIRECTORIO_DB y DIRECTORIO_PUBLICO del entorno)
@@ -54,7 +55,7 @@ COLUMNAS_LEIDAS = (
     "num_exterior", "num_interior", "colonia", "cp", "localidad", "telefono", "correo", "web", "edicion_denue",
     "fecha_extraccion", "estado_denue", "ausencias", "categoria", "giro", "descripcion", "horario", "whatsapp",
     "persona_fisica_probable", "campos_aprobados", "estado_verificacion", "campos_modificados",
-    "baja_solicitada", "creada",
+    "baja_solicitada", "creada", "alias", "aprobacion_fecha", "autorizacion_fecha",
 )
 
 TEXTO_FUENTE = ("Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), "
@@ -176,6 +177,7 @@ def ficha_publica(f, ultima_sync):
         avisos.append(TEXTO_POSIBLE_CIERRE)
     return {
         "id": f["clee"],
+        "alias": f["alias"],  # id con el que ya circulaban enlaces (cargar_autorizadas.py); None si no hay
         "nombre": v["nombre_comercial"],
         "categoria": f["categoria"],
         "giro": f["giro"] or f["actividad"],
@@ -205,7 +207,16 @@ def ficha_publica(f, ultima_sync):
         "fuente": fuente,
         "avisos": avisos,
         "fecha_alta": _fecha(f["creada"]),
+        # Solo la fecha (sin quien ni como): ordena «Últimos negocios agregados».
+        "fecha_autorizacion": _fecha(f["aprobacion_fecha"] or f["autorizacion_fecha"]),
     }
+
+
+def autorizada(p):
+    """El titular autorizo ver su ficha completa: alguien la verifico, nada sale enmascarado, hay fecha de
+    autorizacion y no parece cerrada. Solo estas entran en «Últimos negocios agregados»."""
+    return (p["verificacion"] != "sin_verificar" and not p["enmascarado"] and bool(p["fecha_autorizacion"])
+            and not p["posible_cierre"])
 
 
 def resumen_publico(p):
@@ -214,6 +225,7 @@ def resumen_publico(p):
         "id": p["id"], "nombre": p["nombre"], "categoria": p["categoria"], "giro": p["giro"],
         "colonia": p["direccion"]["colonia"], "fecha_alta": p["fecha_alta"],
         "verificada": p["verificacion"] != "sin_verificar", "posible_cierre": p["posible_cierre"],
+        "autorizada": autorizada(p), "fecha_autorizacion": p["fecha_autorizacion"],
         # Lo usan los destacados de la portada (espacios.js). Solo lo da el dueno; la ficha ya lo publica.
         "whatsapp": p["whatsapp"],
     }
@@ -227,9 +239,12 @@ def _escribir(ruta, datos):
     os.chmod(ruta, 0o644)
 
 
+RE_ID = re.compile(r"[A-Za-z0-9-]{1,40}")
+
+
 def _nombre_seguro(clee):
     """El CLEE se usa como nombre de archivo: solo letras, digitos y guion."""
-    if not re.fullmatch(r"[A-Za-z0-9-]{1,40}", clee or ""):
+    if not RE_ID.fullmatch(clee or ""):
         raise ValueError("CLEE con caracteres no permitidos para un nombre de archivo")
     return clee
 
@@ -241,6 +256,7 @@ def generar(con, destino=None):
         # En la VM la crea la instalacion (dueno formularios, grupo caddy); aqui solo para pruebas.
         os.makedirs(destino)
         os.chmod(destino, 0o755)
+    comun.migrar(con)  # una base anterior a la columna alias se pone al dia antes de leerla
     with open(os.path.join(destino, ".candado"), "w") as candado:
         fcntl.flock(candado, fcntl.LOCK_EX)
         # Lectura consistente: todo sale de la misma foto de la base.
@@ -265,6 +281,7 @@ def generar(con, destino=None):
         os.chmod(version, 0o755)
         os.chmod(os.path.join(version, "fichas"), 0o755)
         negocios = []
+        alias = {}
         try:
             for f in fichas:
                 if not se_publica(f):
@@ -272,6 +289,10 @@ def generar(con, destino=None):
                 p = ficha_publica(f, ultima_sync)
                 _escribir(os.path.join(version, "fichas", _nombre_seguro(f["clee"]) + ".json"), p)
                 negocios.append(resumen_publico(p))
+                # Solo fichas que se publican; el alias pasa por la misma regla que el id del sitio.
+                if f["alias"] and RE_ID.fullmatch(f["alias"]) and f["alias"] != f["clee"]:
+                    alias[f["alias"]] = f["clee"]
+            _escribir(os.path.join(version, "alias.json"), alias)
             _escribir(os.path.join(version, "directorio.json"), {
                 "_meta": {
                     "generado": comun.ahora(),
