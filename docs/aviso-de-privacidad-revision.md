@@ -189,5 +189,8 @@ correo), consultadas el 20 de diciembre de 2026.
    negocios con autorización expresa. Esos apartados se ajustan cuando se ejecute la des-publicación (C16 de la lista
    de lanzamiento), no antes, para que el aviso describa lo que el sitio hace.
 4. **Copias de respaldo (C7):** el aviso agrega que el servidor se respalda en copias cifradas que duran 30 días.
-   Esa frase es cierta solo cuando el respaldo esté instalado (`deploy/respaldo/INSTALAR.md`, PR #34); si no lo está
-   al publicar el aviso, quitarla.
+   El respaldo se instaló y se probó el 20 de diciembre de 2026 (PR #34), así que la frase ya es cierta.
+5. **Llamada del Diagnóstico exprés:** Armando decidió el 20 de diciembre que el Diagnóstico exprés es un formulario más
+   una llamada gratuita de 30 minutos (PR #39). El aviso de `/diagnostico-expres/` solo menciona el envío del
+   diagnóstico por correo. Falta agregar la llamada a la finalidad necesaria y decir qué dato se usa para agendarla, en
+   los dos repositorios y en el texto del formulario de Google.
