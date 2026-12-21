@@ -85,11 +85,13 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 
 ## Rama PROD (DENUE como semilla del directorio)
 
-Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`. **No se fusiona con `main`, no se despliega y no toca la VM**
-hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`, pero su `workflow_dispatch` (y
-`scripts/deploy-piloto.sh`) publicarían esta rama en el piloto si se lanzan desde ella.
+**Estado al 20-dic-2026: la rama ya está fusionada con `main` (PR #4) y el directorio está instalado en la VM**, con la
+base del DENUE publicada en `/datos/` del piloto. No hay que instalarlo de nuevo: lo que falta es dejar publicadas solo
+las fichas autorizadas («Pendiente», punto 2) y la revisión legal del aviso. Lo que sigue es el historial de las fases.
 
-- **Qué hay:** el plan, `docs/plan-denue-prod.md` (fase 0, revisión 1). Sin código. La revisión 1 (indicación de
+Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`.
+
+- **Plan:** `docs/plan-denue-prod.md`. La revisión 1 (indicación de
   Armando) muestra el nombre comercial completo y enmascara los datos sensibles (teléfono, correo, web, calle y número,
   razón social) dejando sus tres primeros caracteres, hasta que el titular apruebe su publicación o los corrija. El
   enmascarado se hace en la VM al generar los JSON públicos; la base guarda los datos completos.
@@ -157,8 +159,8 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   retención; la base del directorio en la misma VM; baja inmediata que la sincronización respeta. Tres
   precisiones tomadas del código (categoría y CP completos, oculta tras dos ediciones sin aparecer, constancia
   de aprobación o baja). `docs/aviso-de-privacidad-revision.md` §4 bis marcado como aplicado en PROD.
-- **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`); tu revisión
-  de la rama; instalar en la VM con `deploy/directorio/INSTALAR.md`. **El aviso nuevo y la primera publicación de
+- **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`). La fusión de la
+  rama y la instalación en la VM ya se hicieron. Regla con la que se planeó: **el aviso nuevo y la primera publicación de
   fichas (paso 9) deben salir el mismo día**: si se fusiona `PROD` con `main` antes, el aviso describiría fichas
   que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la portada
   (`espacios.js`) ya leen `/datos` (2-dic-2026, con `Util.traerDirectorio`, compartida con `directorio.js`): con

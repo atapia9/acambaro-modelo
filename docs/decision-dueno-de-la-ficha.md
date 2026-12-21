@@ -140,7 +140,7 @@ Google, construido de forma semiautomática con aprobación expresa del dueño, 
    la primera ficha del DENUE. La revisión legal sigue pendiente (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`).
 5. **Respaldos** de la base fuera de la VM (§4).
 6. **Ligar automáticamente** un alta del formulario a su ficha del DENUE (§6).
-7. **Fecha de la fusión** de `PROD` con `main`.
+7. ~~Fecha de la fusión de `PROD` con `main`~~: hecha el 5 de diciembre de 2026 (PR #4).
 8. Lo marcado **POR VERIFICAR** en `docs/plan-denue-prod.md` (clave municipal, campos de la API, edición del DENUE…).
 
 Ya no aplican el hosting de WordPress ni lo que permita Kadence Blocks Form: WordPress no es dueño de la ficha.
