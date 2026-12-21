@@ -50,6 +50,12 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
   `/2026/11/25/diagnostico-expres/` responde 301 a `/diagnostico-expres/` y conserva la UTM. Respaldo en la VM:
   `/etc/caddy/sitio.caddy.antes-c6.bak`.
 
+- **Monitoreo externo** (C8, instalado el 20-dic-2026): Google Cloud revisa la portada y `/api/salud` del piloto cada
+  5 minutos y avisa a dos correos fuera del dominio. La alerta de prueba llegó a los dos. Guía: `deploy/monitoreo/LEEME.md`.
+- **Validación del corte** (C10, 20-dic-2026): `deploy/validar-corte.sh` terminó en «C10 CORRECTO». Abiertos a internet solo
+  22, 80 y 443; la regla `default-allow-rdp` (3389) quedó desactivada.
+- **DNS** (C9): base de 26 registros en `deploy/dns/`, igual a la captura del 20-dic-2026 a las 22:01. Se repite el día del ensayo.
+
 ## Atención 24/7 por Telegram (8-dic-2026, se publica al fusionar su PR)
 
 - Bot `@AcambaroAtencionBot`: enlace en el pie de todas las páginas públicas (menos `404.html`), bloque con QR

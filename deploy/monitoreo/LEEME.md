@@ -1,7 +1,7 @@
 # Monitoreo externo del sitio (C8)
 
 Preparado el 20 de diciembre de 2026 con asistencia de Claude (Anthropic). **Estado: instalado el 20 de
-diciembre de 2026; falta confirmar que el correo de prueba llegó a las dos direcciones.**
+diciembre de 2026; la alerta de prueba llegó a las dos direcciones.**
 
 Google Cloud abre la portada y `/api/salud` cada 5 minutos desde tres regiones de Estados Unidos. Si fallan desde dos o más
 durante 5 minutos, manda un correo a dos direcciones. Conviene que una esté fuera de `@acambaro.com.mx`.
