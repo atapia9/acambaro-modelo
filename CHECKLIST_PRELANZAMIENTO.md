@@ -12,7 +12,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **A** `amm.py diagnose` sin fallas
 - [ ] **A** `amm.py audit` sin fallas
 - [ ] **M** Lighthouse móvil en portada, `/sdda/`, `/anunciar.html`, `/blog/`, `/contacto/` y `/citas/`: LCP ≤ 2.5 s, CLS ≤ 0.1, accesibilidad ≥ 90 (R-13)
-- [ ] **M** Uptime check en Cloud Monitoring a `/` y `/api/salud`, con correo (R-09): `deploy/monitoreo/LEEME.md`
+- [x] **M** Uptime check en Cloud Monitoring a `/` y `/api/salud`, con correo (R-09): 20-dic-2026, Armando (`deploy/monitoreo/LEEME.md`)
 - [x] **M** Instantánea programada del disco de la VM, o copia diaria de `/var/lib/formularios` fuera de la VM (R-08): copia diaria, 20-dic-2026, Armando
 - [ ] **M** Ensayo de la vuelta atrás con `ensayo.acambaro.com.mx` en 15 minutos o menos (`PLAN_ROLLBACK.md` §4)
 
