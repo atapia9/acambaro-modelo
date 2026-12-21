@@ -103,6 +103,10 @@ En **Dominios → acambaro.com.mx → Registros DNS → Agregar registro**:
 
 No borres ni edites ningún otro registro.
 
+En cuanto `dig +short acambaro.com.mx @ns1.wordpress.com` responda 35.209.123.194, reinicia Caddy en la VM con
+`sudo systemctl restart caddy`. Caddy ya habrá intentado los certificados sin éxito y espacia los reintentos; al reiniciar
+los pide de inmediato.
+
 ### Paso 4. Verificar (después de 5 a 30 minutos)
 
 ```bash
