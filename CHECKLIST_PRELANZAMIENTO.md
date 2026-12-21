@@ -12,7 +12,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **A** `amm.py diagnose` sin fallas
 - [ ] **A** `amm.py audit` sin fallas
 - [ ] **M** Lighthouse móvil en portada, `/sdda/`, `/anunciar.html`, `/blog/`, `/contacto/` y `/citas/`: LCP ≤ 2.5 s, CLS ≤ 0.1, accesibilidad ≥ 90 (R-13)
-- [ ] **M** Uptime check en Cloud Monitoring a `/` y `/api/salud`, con correo (R-09)
+- [ ] **M** Uptime check en Cloud Monitoring a `/` y `/api/salud`, con correo (R-09): `deploy/monitoreo/LEEME.md`
 - [x] **M** Instantánea programada del disco de la VM, o copia diaria de `/var/lib/formularios` fuera de la VM (R-08): copia diaria, 20-dic-2026, Armando
 - [ ] **M** Ensayo de la vuelta atrás con `ensayo.acambaro.com.mx` en 15 minutos o menos (`PLAN_ROLLBACK.md` §4)
 
@@ -30,7 +30,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **M** Copiar la carpeta del respaldo fuera de la Mac (disco externo o Drive privado)
 - [ ] **A** `amm.py extract` y `amm.py transform` sin fallas
 - [ ] **A** `amm.py validate`: 0 diferencias
-- [ ] **M** TTL del A de `@` en 300 s (al menos 24 h antes)
+- [x] **M** TTL del A de `@` en 300 s (al menos 24 h antes): ya estaba en 300, leído el 20-dic-2026
 - [ ] **A** `amm.py prelaunch --con-qa`: CRITERIO AUTOMÁTICO GO
 - [ ] **A** `amm.py rollback`: WordPress.com en línea, respaldo íntegro
 - [ ] **A** `amm.py report` guardado con la decisión
@@ -41,7 +41,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **M** Paso 1: `jatapia99-tvcaz.wordpress.com` como dominio principal en WordPress.com
 - [ ] **A** `amm.py prelaunch` ya no avisa del paso 1 (`/contacto/` del subdominio responde 200)
 - [ ] **M** Paso 2: `Caddyfile.produccion` instalado, `caddy validate` correcto, `Caddyfile.piloto.bak` creado
-- [ ] **M** Paso 3: A de `@` → 35.209.123.194 (TTL 300); CNAME `www` opcional
+- [ ] **M** Paso 3: A de `@` → 35.209.123.194 (TTL 300); `www` no se toca
 - [ ] **A** `amm.py prelaunch --fase despues --con-qa`: GO
 - [ ] **A** `amm.py validate --base https://acambaro.com.mx`: 0 diferencias
 - [ ] **M** Correo de prueba a una dirección `@acambaro.com.mx` recibido

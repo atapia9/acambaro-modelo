@@ -1,0 +1,26 @@
+*.acambaro.com.mx. 14400 CNAME www.acambaro.com.mx.
+_dmarc.acambaro.com.mx. 3600 TXT "v=DMARC1; p=quarantine; rua=mailto:privacidad@acambaro.com.mx"
+_domainconnect.acambaro.com.mx. 3600 TXT "public-api.wordpress.com/rest/v1.3/domain-connect"
+acambaro.com.mx. 300 A 192.0.78.24
+acambaro.com.mx. 300 A 192.0.78.25
+acambaro.com.mx. 3600 MX 10 mail.protonmail.ch.
+acambaro.com.mx. 3600 MX 20 mailsec.protonmail.ch.
+acambaro.com.mx. 3600 TXT "google-site-verification=gQrau-bDrXDKcXmorm_bRL73abcELjWJ-9pGeYFwzls"
+acambaro.com.mx. 3600 TXT "google-site-verification=oS4uUSn3vdc5EKmpHM8aJQsG4V6esM3SigvxrYDm9Tk"
+acambaro.com.mx. 3600 TXT "openai-domain-verification=dv-UnhpLM2pjEvMk9wp3bkIxDZW"
+acambaro.com.mx. 3600 TXT "protonmail-verification=8e873feba9a83297f7c8417d62b264df2511c05d"
+acambaro.com.mx. 3600 TXT "v=spf1 include:_spf.protonmail.ch ~all"
+acambaro.com.mx. 86400 NS ns1.wordpress.com.
+acambaro.com.mx. 86400 NS ns2.wordpress.com.
+acambaro.com.mx. 86400 NS ns3.wordpress.com.
+b4f9cd5ade39779f663a7784ba36adcf.acambaro.com.mx. 3600 CNAME verify.bing.com.
+openai-business-profile.acambaro.com.mx. 3600 TXT "openai-business-profile=zrDWB9ADen1HYUyTamsGKRelj1bCQ1QFHk4NIiViGzo"
+piloto.acambaro.com.mx. 300 A 35.209.123.194
+protonmail._domainkey.acambaro.com.mx. 3600 CNAME protonmail.domainkey.dcnae2kpzkrw3jcj6apqw57om52dk23gelrlsx7gulipn65l2xweq.domains.proton.ch.
+protonmail2._domainkey.acambaro.com.mx. 3600 CNAME protonmail2.domainkey.dcnae2kpzkrw3jcj6apqw57om52dk23gelrlsx7gulipn65l2xweq.domains.proton.ch.
+protonmail3._domainkey.acambaro.com.mx. 3600 CNAME protonmail3.domainkey.dcnae2kpzkrw3jcj6apqw57om52dk23gelrlsx7gulipn65l2xweq.domains.proton.ch.
+resend._domainkey.acambaro.com.mx. 3600 TXT "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD4H3n20p6hKySGG17ZjQcL8drr47YskQrmxbVKEwhKnlGQloRz8kXPQpXVm+BqEwtwnPzQToVCzgkSeXo2Jq4lgOOmmscc/wu6+kGME6EPmALAcCFGZ8QmYajMbS3SuN4eMQm0uZIjZ7NEiXTTJyBI+y03yxyqMkJ4C6gH3aFwMwIDAQAB"
+rsend.acambaro.com.mx. 3600 CNAME rsend.forge.rmta.net.
+sdda.acambaro.com.mx. 300 A 35.209.123.194
+send.acambaro.com.mx. 3600 CNAME send.forge.rmta.net.
+www.acambaro.com.mx. 3600 CNAME acambaro.com.mx.

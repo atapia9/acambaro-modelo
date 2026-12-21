@@ -18,7 +18,7 @@ CRITERIOS = [
 
 PASOS = [
     "1. WordPress.com -> Dominios -> acambaro.com.mx -> Registros DNS: borrar el A de @ que apunta a la VM "
-    "(y el CNAME www si se agrego). WordPress.com restituye sus A.",
+    "(no borrar www: ya existia). WordPress.com restituye sus A.",
     "2. WordPress.com -> Dominios: volver a marcar acambaro.com.mx como dominio principal del sitio.",
     "3. VM (opcional, si se quiere volver al Caddyfile del piloto): sudo cp /etc/caddy/Caddyfile.piloto.bak "
     "/etc/caddy/Caddyfile && sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy",
