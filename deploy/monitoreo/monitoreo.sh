@@ -42,6 +42,13 @@ print(json.dumps({"type":"email","displayName":"Correo "+sys.argv[1],"labels":{"
   echo "$c"
 }
 
+estado_canales() {   # Google puede pedir verificar un correo; sin eso, el aviso no llega.
+  api "$API?pageSize=100" | python3 -c 'import json,sys
+for x in json.load(sys.stdin).get("notificationChannels",[]):
+    if x.get("type")!="email": continue
+    v=x.get("verificationStatus"); print("Correo:",x["labels"]["email_address"],"| SIN VERIFICAR: verificalo en Monitoring > Alerting > Edit notification channels" if v=="UNVERIFIED" else "| listo para la prueba")'
+}
+
 case "${1:-}" in
 instalar)
   [ $# = 3 ] || { echo "Uso: bash monitoreo.sh instalar correo1 correo2"; exit 1; }
@@ -75,6 +82,7 @@ PY
     gcloud monitoring policies create --project="$P" --policy-from-file="$f"
     echo "Creada la alerta: $POLITICA, a $2 y $3"
   fi
+  estado_canales
   echo "Sigue: bash monitoreo.sh prueba";;
 prueba)
   # /README.md existe en el repositorio y Caddy lo bloquea: siempre responde 404.
@@ -95,6 +103,7 @@ ver)
   verificaciones | python3 -c 'import json,sys
 for x in json.load(sys.stdin): print("Verificacion:",x["displayName"],"->",x["monitoredResource"]["labels"]["host"]+x["httpCheck"].get("path","/"))'
   gcloud monitoring policies list --project="$P" --format=json | python3 -c 'import json,sys
-for x in json.load(sys.stdin): print("Alerta:",x["displayName"],"| activa:",x.get("enabled",True),"| canales:",len(x.get("notificationChannels",[])))';;
+for x in json.load(sys.stdin): print("Alerta:",x["displayName"],"| activa:",x.get("enabled",True),"| canales:",len(x.get("notificationChannels",[])))'
+  estado_canales;;
 *) sed -n '2,9p' "$0"; exit 1;;
 esac

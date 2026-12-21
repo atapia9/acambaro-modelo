@@ -36,4 +36,7 @@ bash "$M" instalar uno@x.mx dos@y.com; bash "$M" instalar uno@x.mx dos@y.com >/d
 bash "$M" prueba; [ "$(cuenta up)" = 3 ]
 bash "$M" quitar-prueba; [ "$(cuenta up)" = 2 ]
 bash "$M" ver | tee "$T/ver"; grep -q 'canales: 2' "$T/ver"
+[ "$(grep -c 'listo para la prueba' "$T/ver")" = 2 ]
+sed -i 's/"type": "email"/"type": "email", "verificationStatus": "UNVERIFIED"/' "$T/can"
+[ "$(bash "$M" ver | grep -c 'SIN VERIFICAR')" = 2 ]
 echo "PRUEBA CORRECTA"
