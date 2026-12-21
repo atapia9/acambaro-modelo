@@ -188,3 +188,6 @@ correo), consultadas el 20 de diciembre de 2026.
    publica una ficha del DENUE aunque su dueño no la haya pedido. Armando decidió el 20 de diciembre mostrar solo
    negocios con autorización expresa. Esos apartados se ajustan cuando se ejecute la des-publicación (C16 de la lista
    de lanzamiento), no antes, para que el aviso describa lo que el sitio hace.
+4. **Copias de respaldo (C7):** el aviso agrega que el servidor se respalda en copias cifradas que duran 30 días.
+   Esa frase es cierta solo cuando el respaldo esté instalado (`deploy/respaldo/INSTALAR.md`, PR #34); si no lo está
+   al publicar el aviso, quitarla.
