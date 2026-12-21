@@ -72,8 +72,9 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 1. **Configurar la propiedad GA4** (antes del 31-dic-2026): conservación 14 meses (lo dice el aviso de privacidad),
    Google Signals apagado, «medición mejorada» de clics salientes y formularios apagada, contenedor publicado.
    Tarea en Notion: «Configurar la propiedad GA4 (G-6RDBKMVB2J)».
-2. **Antes del corte:** cambiar las 8 fichas ficticias de `data/directorio.json` por fichas reales y actualizar
-   `docs/decision-dueno-de-la-ficha.md` (hoy dice que WordPress es dueño de la ficha y de los formularios).
+2. **Antes del corte:** dejar publicadas en `/datos/` solo las fichas autorizadas (SDDA y Estética de Nely). Decidido por
+   Armando el 20-dic-2026; se aplica cuando él lo indique. Lo que antes decía este punto ya está hecho: las 8 fichas
+   ficticias se retiraron de `data/directorio.json` el 2-dic-2026 y `docs/decision-dueno-de-la-ficha.md` se revisó ese día.
 3. **Corte a producción** con `deploy/CORTE-PRODUCCION.md`. Incluye el atajo: al instalar `Caddyfile.produccion`
    pasa solo a **301** a `acambaro.com.mx/sdda/`, pero hay que cambiar lo esperado en el paso «Verificar» del
    workflow a `301 https://acambaro.com.mx/sdda/` (paso 5 de la guía) o el siguiente despliegue falla.
@@ -84,11 +85,13 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 
 ## Rama PROD (DENUE como semilla del directorio)
 
-Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`. **No se fusiona con `main`, no se despliega y no toca la VM**
-hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`, pero su `workflow_dispatch` (y
-`scripts/deploy-piloto.sh`) publicarían esta rama en el piloto si se lanzan desde ella.
+**Estado al 20-dic-2026: la rama ya está fusionada con `main` (PR #4) y el directorio está instalado en la VM**, con la
+base del DENUE publicada en `/datos/` del piloto. No hay que instalarlo de nuevo: lo que falta es dejar publicadas solo
+las fichas autorizadas («Pendiente», punto 2) y la revisión legal del aviso. Lo que sigue es el historial de las fases.
 
-- **Qué hay:** el plan, `docs/plan-denue-prod.md` (fase 0, revisión 1). Sin código. La revisión 1 (indicación de
+Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`.
+
+- **Plan:** `docs/plan-denue-prod.md`. La revisión 1 (indicación de
   Armando) muestra el nombre comercial completo y enmascara los datos sensibles (teléfono, correo, web, calle y número,
   razón social) dejando sus tres primeros caracteres, hasta que el titular apruebe su publicación o los corrija. El
   enmascarado se hace en la VM al generar los JSON públicos; la base guarda los datos completos.
@@ -156,14 +159,14 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   retención; la base del directorio en la misma VM; baja inmediata que la sincronización respeta. Tres
   precisiones tomadas del código (categoría y CP completos, oculta tras dos ediciones sin aparecer, constancia
   de aprobación o baja). `docs/aviso-de-privacidad-revision.md` §4 bis marcado como aplicado en PROD.
-- **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`); tu revisión
-  de la rama; instalar en la VM con `deploy/directorio/INSTALAR.md`. **El aviso nuevo y la primera publicación de
+- **Qué falta:** revisión legal del aviso (puntos 11 a 14 de `docs/aviso-de-privacidad-revision.md`). La fusión de la
+  rama y la instalación en la VM ya se hicieron. Regla con la que se planeó: **el aviso nuevo y la primera publicación de
   fichas (paso 9) deben salir el mismo día**: si se fusiona `PROD` con `main` antes, el aviso describiría fichas
   que todavía no existen; si se publican fichas antes, saldrían sin aviso. Además: los destacados de la portada
   (`espacios.js`) ya leen `/datos` (2-dic-2026, con `Util.traerDirectorio`, compartida con `directorio.js`): con
   datos del DENUE solo se destaca una ficha confirmada por su dueño y sin posible cierre, y `directorio.json` lleva
   el WhatsApp para la tarjeta. Cada espacio de `data/espacios.json` lleva `negocio_id` (para el
-  ejemplo) y `clee` (para `/datos`); hoy los CLEE son ficticios (`EJ...`). **Al contratar un anunciante real se
+  respaldo) y `clee` (para `/datos`); hoy los 12 espacios están libres. **Al contratar un anunciante real se
   pone su CLEE**; un espacio sin `clee` cuenta como libre con `/datos`. el enlace «Acerca del directorio» ya está
   en los pies de todas las páginas, incluidos SDDA, citas y diagnóstico exprés (2-dic-2026). Antes de cada fecha del
   temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.

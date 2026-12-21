@@ -55,4 +55,4 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **M** `scripts/estadisticas-visitas.sh 1`: revisar 404 y redirecciones
 - [ ] **M** Cobertura en Search Console sin errores nuevos
 - [ ] **M** Lighthouse móvil en producción
-- [ ] **M** Actualizar `deploy/ESTADO.md` (R-19)
+- [x] **M** Actualizar `deploy/ESTADO.md` (R-19) · 20-dic-2026

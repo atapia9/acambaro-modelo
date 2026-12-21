@@ -35,8 +35,8 @@ ese campo. La entrada del blog sobre atención fuera de horario lleva canónica,
 - **El piloto no se indexa.** Caddy manda `X-Robots-Tag: noindex, nofollow` en `piloto.acambaro.com.mx`. Así Google no
   duplica el sitio antes del corte. Todo lo de arriba empieza a contar cuando `acambaro.com.mx` apunte a esta VM
   (`deploy/CORTE-PRODUCCION.md`).
-- **`categoria.html` y `negocio.html` llevan `noindex, follow`.** Hoy muestran fichas de ejemplo. Cuando haya fichas
-  reales: quitar el `robots` de esas dos en el script y generar una página por categoría (o agregar sus URL al sitemap).
+- **`categoria.html` y `negocio.html` llevan `noindex, follow`.** Ya no hay fichas de ejemplo
+  (2-dic-2026). Pendiente: quitar el `robots` de esas dos en el script y generar una página por categoría (o agregar sus URL al sitemap).
 
 ## Después del corte
 

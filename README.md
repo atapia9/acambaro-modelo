@@ -98,8 +98,8 @@ Cada espacio activo dice que negocio lo ocupa con dos claves:
 { "posicion": 1, "estado": "activo", "negocio_id": "ej-001", "clee": "EJ0000000000000001", "vigencia_fin": "2026-12-31" }
 ```
 
-- `negocio_id`: el `id` del negocio en `data/directorio.json` (los de ejemplo, `ej-...`).
-  Se usa mientras el sitio no tenga `/datos/directorio.json`, como hoy en el piloto.
+- `negocio_id`: el `id` del negocio en `data/directorio.json`. Se usa cuando el sitio no
+  puede leer `/datos/directorio.json`. (Los `ej-...` son del conjunto de `docs/ejemplo/`.)
 - `clee`: la Clave Estadistica Empresarial del negocio en el DENUE del INEGI. Se usa
   cuando el sitio lee `/datos/directorio.json`, que genera la VM a partir del DENUE
   (ver `docs/plan-denue-prod.md`).
@@ -110,11 +110,10 @@ en `assets/js/util.js`). Con `/datos` hay dos reglas mas:
 - Solo se destaca una ficha **confirmada por su dueno** y que no este marcada como
   posible cierre. Una ficha del DENUE sin confirmar no aparece como anunciante.
 - Un espacio activo **sin `clee`**, o cuyo CLEE no esta publicado, cuenta como libre.
-  En `data/espacios.json` la posicion 11 no lleva `clee` a proposito para que se vea
-  esa regla.
 
-Los CLEE de `data/espacios.json` son **ficticios** (prefijo `EJ`, los mismos de
-`deploy/directorio/ejemplo-denue.json`). Al contratar un anunciante real se pone su
+Hoy los 12 espacios de `data/espacios.json` estan libres. Los CLEE **ficticios** (prefijo
+`EJ`) solo aparecen en `docs/ejemplo/espacios-ejemplo.json` y en
+`deploy/directorio/ejemplo-denue.json`. Al contratar un anunciante real se pone su
 CLEE en `clee`. El repositorio es publico: no subas datos de contacto del DENUE; el
 CLEE solo identifica al negocio.
 
@@ -123,7 +122,7 @@ CLEE solo identifica al negocio.
 | Archivo | Que controla |
 |---|---|
 | `data/espacios.json` | Espacios de la portada, `total_portada` y que negocio ocupa cada uno (`negocio_id` para el ejemplo, `clee` para `/datos`). |
-| `data/directorio.json` | Las fichas del directorio (los 8 negocios de ejemplo). Campo `categoria` = `id` de una categoria; `fecha_alta` alimenta "Ultimos negocios agregados". |
+| `data/directorio.json` | Las fichas reales y autorizadas del directorio (hoy 2: SDDA y Estética de Nely). Campo `categoria` = `id` de una categoria; `fecha_alta` alimenta "Ultimos negocios agregados". |
 | `data/categorias.json` | Las categorias: `id`, `nombre`, `slug`, `descripcion_corta`, `icono` (SVG local o `null`), `orden`, `activa`. El `slug` es lo que va en `categoria.html?c=slug`. Una categoria sin fichas (o con `"activa": false`) no se muestra. |
 | `data/tarifas.json` | Los precios de `anunciar.html`. `"estado": "supuesto"` = se pinta como precio de prueba; `"precio": null` = se muestra "por definir". |
 | `data/scian-sectores.json` | Catalogo SCIAN (INEGI) a nivel sector, 20 renglones, y el mapeo `sugerencia_por_categoria` que usa el formulario de levantamiento de `anunciar.html`. |

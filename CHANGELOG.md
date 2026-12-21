@@ -4,6 +4,14 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2026-12-20 · rama `docs/a9-fichas-ficticias`
+
+### Corregido
+
+- Las guías ya no dicen que el directorio publica 8 fichas ficticias: se retiraron el 2-dic-2026 y hoy hay 2 fichas reales
+  y autorizadas. Afecta a `deploy/CORTE-PRODUCCION.md` §0, `deploy/ESTADO.md`, `README.md` y las guías relacionadas.
+  Solo documentación; el sitio no cambia.
+
 ## 2026-12-20 · rama `precios-v0.4-iva-incluido`
 
 ### Cambiado

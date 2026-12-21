@@ -1,6 +1,6 @@
 # Corte a producción: acambaro.com.mx de WordPress.com a la VM de GCP
 
-**Preparado:** 28 de noviembre de 2026. **Estado:** listo para ejecutar, **no ejecutado**.
+**Preparado:** 28 de noviembre de 2026 (§0 actualizada el 20 de diciembre). **Estado:** listo para ejecutar, **no ejecutado**.
 Esta carpeta (`deploy/`) no se publica en el sitio.
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
@@ -13,13 +13,14 @@ El corte reemplaza la portada pública de WordPress por este modelo estático. H
 
 | Bloqueo | Detalle | Qué pasaría en producción |
 | :--- | :--- | :--- |
-| **Directorio de ejemplo** | `data/directorio.json` tiene 8 fichas y las 8 son ficticias (`ficticio: true`). | El público vería negocios de ejemplo en la portada de `acambaro.com.mx`. |
-| ~~Formularios sin envío~~ **Resuelto en código** | Diagnóstico y levantamiento envían a `/api/*`, al receptor `deploy/formularios/`. | Falta instalarlo en la VM: `deploy/formularios/INSTALAR.md`. Hazlo antes del corte. |
-| **Decisión registrada distinta** | `docs/decision-dueno-de-la-ficha.md` dice que WordPress es dueño de la ficha publicada y de los formularios. | Habría que actualizar esa decisión, o el corte la contradice. |
+| ~~Directorio de ejemplo~~ **Resuelto** | Las 8 fichas ficticias se retiraron el 2-dic-2026. `data/directorio.json` tiene 2 fichas reales y autorizadas: SDDA y Estética de Nely. El conjunto de ejemplo vive en `docs/ejemplo/` y no se publica. | Nada: ya no hay negocios de ejemplo. |
+| **Fichas del DENUE sin autorización** | La VM publica en `/datos/` la base del DENUE (20-dic-2026). Ese día Armando decidió dejar solo las fichas autorizadas; **todavía no se aplica**. | Saldrían en `acambaro.com.mx` fichas de negocios que no han dado su autorización expresa. |
+| ~~Formularios sin envío~~ **Resuelto en código** | Diagnóstico y levantamiento envían a `/api/*`, al receptor `deploy/formularios/`. | Nada: el receptor está instalado en la VM desde el 28-nov-2026. |
+| ~~Decisión registrada distinta~~ **Resuelto** | `docs/decision-dueno-de-la-ficha.md` se revisó el 2-dic-2026: la base del directorio en la VM es dueña de la ficha, no WordPress. | Nada: el corte ya no la contradice. |
 | ~~Sin `sitemap.xml`~~ **Entradas del blog en WordPress** | Ya hay `sitemap.xml`, `/contacto/` y `/preguntas-frecuentes/` propios y `/about/` va con 301 a `/sdda/` (actualizado 10-dic-2026). Las 9 entradas viejas no se migran (D3). | El Caddyfile las manda a WordPress.com (ver §2) para no romperlas, pero Google las verá en otro dominio. |
 
-Con el receptor instalado ya no se pierden prospectos. Lo que sigue pendiente es de contenido (fichas reales) y de
-decisión (actualizar `docs/decision-dueno-de-la-ficha.md`).
+Con el receptor instalado ya no se pierden prospectos. De esta tabla solo sigue abierto dejar publicadas únicamente las
+fichas autorizadas.
 
 ---
 

@@ -42,7 +42,7 @@ que auditar. Python local: 3.8.3. **POR VERIFICAR:** versión de Python, SQLite 
 | :--- | :--- | :--- |
 | `data/directorio.json` | `{negocios: [{id, nombre, categoria, giro, descripcion, telefono, whatsapp, web, fecha_alta}]}` | 1 ficha (`sdda-001`), igual en `main` y en el piloto |
 | `data/categorias.json` | `id, nombre, slug, descripcion_corta, icono, orden, activa` | |
-| `data/espacios.json` | `total_portada`, espacios con `negocio_id` y `clee` | CLEE de ejemplo con prefijo `EJ` |
+| `data/espacios.json` | `total_portada`, espacios con `negocio_id` y `clee` | Los 12 espacios están libres; los CLEE de ejemplo (`EJ`) viven en `docs/ejemplo/` |
 | `data/blog.json` | `{entradas: [{slug, titulo, fecha, hora?, resumen, cuerpo[]}]}` | Fuente de `scripts/blog-generar.py` |
 | `deploy/directorio/esquema.sql` | Tablas `fichas`, `solicitudes`, `sync_log`, `revisiones`, `scian_categoria` con restricciones `CHECK` | SQLite en la VM; no se versiona la base (`.gitignore`) |
 | Receptor | `*.jsonl` en `/var/lib/formularios` (diagnóstico, levantamiento, eventos) | Retención: 365 días los formularios y 91 los eventos |
@@ -113,6 +113,6 @@ WXR o el panel (**POR VERIFICAR**). Detalle: `MAPA_MIGRACION_WORDPRESS.md`.
 
 - `A-WORDPRESS.md` y el CPT `anunciante`: referencia histórica (la ficha ya no va a WordPress).
 - `DECISION-P1.md`: decisión resuelta el 22-sep-2026; se conserva como registro.
-- `deploy/ESTADO.md`, «Pendiente 2» (cambiar 8 fichas ficticias): ya se hizo el 2-dic.
+- `deploy/ESTADO.md`, «Pendiente 2» (cambiar 8 fichas ficticias): se hizo el 2-dic y la guía se corrigió el 20-dic.
 - 7 ramas locales sin fusionar con `main`. `privacidad/bot-telegram` ya está fusionada (PR #17 y #18).
 - `docs/prompt-gemini-estado.md` y `.claude/` sin versionar.

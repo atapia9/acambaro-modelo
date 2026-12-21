@@ -22,7 +22,7 @@ Plan completo: `docs/plan-denue-prod.md`. Instalación del receptor original: `d
 
 ## Orden y cuándo se ve algo en el sitio
 
-El sitio usa `/datos/directorio.json` **solo si existe**; si no, sigue mostrando los negocios de ejemplo. Los
+El sitio usa `/datos/directorio.json` **solo si existe**; si no, muestra las fichas autorizadas de `data/directorio.json`. Los
 JSON se generan con la primera corrida que publica. Por la decisión D1 del plan, las fichas reales salen
 **junto con** el aviso de privacidad modificado (fase 8). Por eso esta guía hace la primera corrida real con
 `--sin-publicar` y deja la publicación para el paso 9.
@@ -207,7 +207,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://piloto.acambaro.com.mx/datos/di
 ```
 
 `caddy validate` no se pudo correr fuera de la VM (POR VERIFICAR). Antes del paso 9 el último `curl` debe dar
-`404`: la carpeta todavía está vacía y el sitio sigue con los negocios de ejemplo.
+`404`: la carpeta todavía está vacía y el sitio sigue con las fichas de `data/directorio.json`.
 
 ## Paso 9. Publicar (junto con el aviso de privacidad, fase 8)
 
