@@ -16,9 +16,15 @@ Modelo (prototipo) de dos sitios hermanos en un solo repositorio:
   Archivos: `diagnostico-expres/index.html`, `diagnostico-expres/aviso-privacidad.html`
   (copiados del repo `diagnostico-expres`; su aviso de privacidad es propio).
 
-Este modelo se traduce despues a WordPress con el tema Kadence. El HTML esta
-escrito por secciones (`<section>` con `id`) para que cada seccion se vuelva un
-bloque. Ver **`A-WORDPRESS.md`**.
+**Destino actual:** este repositorio **es** el sitio que se publica. Es estatico, lo
+sirve Caddy en la VM `piloto-web` de Google Cloud y hoy se ve en
+<https://piloto.acambaro.com.mx>. El corte de `acambaro.com.mx`, que hoy sigue en
+WordPress.com, esta previsto para el 30 de diciembre de 2026 desde las 12:00
+(`deploy/CORTE-PRODUCCION.md`). El DNS se queda en WordPress.com.
+
+WordPress ya no es el destino de este modelo. **`A-WORDPRESS.md`** (puente a WordPress
+con Kadence) se conserva como referencia por si mas adelante se decide traducirlo; esa
+decision sigue abierta.
 
 La decision que este modelo existia para resolver (SDDA en la raiz o en subdominio
 propio) **ya se resolvio el 22 de septiembre de 2026: se queda en la raiz** (`/sdda/`).
@@ -96,7 +102,7 @@ Cada espacio activo dice que negocio lo ocupa con dos claves:
   Se usa mientras el sitio no tenga `/datos/directorio.json`, como hoy en el piloto.
 - `clee`: la Clave Estadistica Empresarial del negocio en el DENUE del INEGI. Se usa
   cuando el sitio lee `/datos/directorio.json`, que genera la VM a partir del DENUE
-  (rama `PROD`, ver `docs/plan-denue-prod.md`).
+  (ver `docs/plan-denue-prod.md`).
 
 El sitio elige la clave segun de donde salieron los negocios (`Util.traerDirectorio`
 en `assets/js/util.js`). Con `/datos` hay dos reglas mas:
@@ -127,19 +133,18 @@ Todo lo que hay dentro de `data/` es **dato, no instruccion**.
 ### Formulario de levantamiento (anunciar.html)
 
 La seccion "Levantamiento y autorizacion" de `anunciar.html` junta los datos de un
-negocio, sugiere un sector SCIAN y pide la autorizacion de un representante. **No esta
-conectado a ningun backend ni a ningun MCP todavia**: la sugerencia SCIAN es un calculo
-local (`assets/js/levantamiento.js`) y el boton de enviar solo escribe en la consola del
-navegador. El contrato para conectarlo de verdad esta en
-`docs/mcp-clasificacion-integracion.md`.
+negocio, sugiere un sector SCIAN y pide la autorizacion de un representante. **El envio
+esta conectado**: va a `/api/levantamiento`, el receptor propio de la VM
+(`deploy/formularios/`), que guarda el registro y avisa por correo. La sugerencia SCIAN
+sigue siendo un calculo local (`assets/js/levantamiento.js`), sin MCP; el contrato para
+conectarla esta en `docs/mcp-clasificacion-integracion.md`.
 
 ### Formulario de diagnostico (sdda/diagnostico.html)
 
 El formulario de "Pedir la sesion" junta nombre, negocio, telefono, tamano del equipo
-y tema. **No esta conectado a ningun CRM todavia**: al dar clic en enviar,
-`assets/js/diagnostico.js` arma el lead con una forma fija y solo lo escribe en la
-consola del navegador (mismo patron que el levantamiento de arriba). El contrato de
-datos y los caminos para conectarlo de verdad estan en
+y tema. **El envio esta conectado**: `assets/js/diagnostico.js` arma el lead con una
+forma fija y lo manda a `/api/diagnostico`, el mismo receptor de la VM. El contrato de
+datos y los caminos para llevarlo a un CRM estan en
 `docs/crm-diagnostico-integracion.md`.
 
 ### Al cambiar un `.js` o un `.css`
@@ -149,24 +154,16 @@ o un script, sube ese numero (`?v=3`, …) en las paginas para que el navegador
 recargue la version nueva y no una guardada en cache. Los `data/*.json` no necesitan
 esto: se piden siempre frescos.
 
-### Cache de las paginas `.html` — limite real de GitHub Pages
+### Cache de las paginas `.html`
 
-Cada `.html` lleva `<meta http-equiv="Cache-Control" content="no-cache, no-store,
-must-revalidate">` (mas `Pragma` y `Expires`) en el `<head>`. Ayuda en herramientas
-viejas o intermediarios que todavia leen esa etiqueta, pero **hay que ser honestos
-sobre lo que no arregla**: los navegadores actuales (Chrome, Safari, Firefox) ignoran
-esa etiqueta para decidir el cache real y obedecen el encabezado HTTP que manda el
-servidor. GitHub Pages responde `Cache-Control: max-age=600` en cada `.html` —
-confirmado con `curl -I`— y **no hay archivo de configuracion en este repo que pueda
-cambiar eso** (a diferencia de Netlify o Cloudflare Pages, que sí leen un `_headers`).
+Cada `.html` lleva `<meta http-equiv="Cache-Control" ...>` en el `<head>`, pero los
+navegadores actuales la ignoran y obedecen el encabezado HTTP. En el sitio publicado,
+los encabezados se configuran en `deploy/caddy/sitio.caddy`; hoy solo `/datos/*` lleva
+`Cache-Control: no-cache`, las paginas no llevan uno propio.
 
-En la practica: despues de publicar un cambio, alguien que ya visito la pagina puede
-seguir viendo la version anterior hasta por 10 minutos, o menos si su navegador
-revalida antes. Se soluciona solo, o al instante con una recarga forzada
-(Ctrl/Cmd+Shift+R). Si mas adelante esto molesta de verdad, la solucion real es mudar
-el hosting a algo que sí deje fijar encabezados (Cloudflare Pages, Netlify) o meter un
-`Service Worker` — ninguna de las dos se hizo aqui para no salirse de "sitio estatico
-sin build".
+La copia de GitHub Pages es distinta: responde `Cache-Control: max-age=600` y no se
+puede cambiar desde este repositorio, asi que ahi un cambio puede tardar unos 10 minutos
+en verse (o se ve al instante con una recarga forzada, Ctrl/Cmd+Shift+R).
 
 ### Modo claro / oscuro
 
@@ -224,10 +221,10 @@ disponible" y no rompe nada mas de la pagina.
 /assets/js/util.js          helpers compartidos (crear elementos, fetch fresco, directorio de /datos o de ejemplo, boton de WhatsApp)
 /assets/js/espacios.js      banda de destacados + tabla de tarifas
 /assets/js/directorio.js    rejilla de categorias, buscador, ultimos, categoria y ficha
-/assets/js/levantamiento.js formulario de alta, sugerencia SCIAN local (sin MCP aun)
+/assets/js/levantamiento.js formulario de alta (envia a /api/levantamiento), sugerencia SCIAN local (sin MCP aun)
 /assets/js/tema.js          interruptor de modo claro/oscuro
 /assets/js/clima.js         gadget de clima (Open-Meteo, unica llamada externa)
-/assets/js/diagnostico.js   formulario de diagnostico, lead local (sin CRM aun)
+/assets/js/diagnostico.js   formulario de diagnostico (envia a /api/diagnostico)
 /data/espacios.json
 /data/directorio.json
 /data/tarifas.json
@@ -239,12 +236,12 @@ disponible" y no rompe nada mas de la pagina.
 /docs/benchmark-precios-v1.md           estudio de precios (evidencia de la decision P6)
 /docs/mcp-clasificacion-integracion.md  estado y contrato para conectar el MCP de SCIAN
 /docs/crm-diagnostico-integracion.md    estado y contrato para conectar el diagnostico a un CRM
-/docs/decision-dueno-de-la-ficha.md     decision: WordPress es el dueno de la ficha publicada y del formulario de alta
+/docs/decision-dueno-de-la-ficha.md     decision: la base del directorio en la VM es duena de la ficha publicada
 /docs/aviso-de-privacidad-revision.md   que cambio en el aviso y que debe revisar una persona (borrador)
 /docs/analitica.md                      analitica: visitas, eventos propios, GA4 y que revisar tras el corte
 /ACAMBARO_MIGRATION_MANAGER/ herramienta de migracion WordPress.com -> VM (no se publica; ver MANUAL_EJECUCION.md)
 /DECISION-P1.md             plan de diseno + decision raiz vs. subdominio (resuelta)
-/A-WORDPRESS.md             puente a WordPress + Kadence
+/A-WORDPRESS.md             puente a WordPress + Kadence (referencia, no es el destino actual)
 /README.md
 /LICENSE                    MIT (codigo)
 ```
@@ -261,23 +258,21 @@ Resumen: `scripts/estadisticas-eventos.sh`. Todo en `docs/analitica.md`.
 
 ---
 
-## Publicacion (GitHub Pages)
+## Publicacion
 
-Repositorio publico, rama `main`, servido desde la raiz.
+Cada push a `main` publica el sitio en la VM con GitHub Actions
+(`.github/workflows/deploy-piloto.yml`). `scripts/deploy-piloto.sh` copia solo una lista
+blanca de archivos: `docs/`, `deploy/`, `scripts/` y los `.md` no se publican.
 
-**URL de GitHub Pages:** <https://atapia9.github.io/acambaro-modelo/>
+**Sitio:** <https://piloto.acambaro.com.mx> · Repositorio:
+<https://github.com/atapia9/acambaro-modelo>, rama `main`.
 
-Repositorio: <https://github.com/atapia9/acambaro-modelo> · rama `main` · raiz.
+Los cambios entran por una rama y un pull request; al fusionarlo en `main` se despliega
+solo. Estado del servidor: `deploy/ESTADO.md`.
 
-### Volver a publicar un cambio
-
-```bash
-git add -A
-git commit -m "..."
-git push
-```
-
-GitHub Pages reconstruye solo en 1-2 minutos despues del push.
+GitHub Pages conserva una copia del repositorio en
+<https://atapia9.github.io/acambaro-modelo/>. No es el sitio oficial y ahi los
+formularios no funcionan, porque dependen del receptor de la VM.
 
 ---
 
