@@ -28,12 +28,12 @@ decisión (actualizar `docs/decision-dueno-de-la-ficha.md`).
 | Registro | Hoy | Después del corte |
 | :--- | :--- | :--- |
 | `@` A | 192.0.78.24 / .25 (WordPress, protegido) | **35.209.123.194** (registro propio que reemplaza a los de WordPress) |
-| `www` | Lo cubre el comodín `*` → `acambaro.com.mx` | Igual, más un CNAME `www` explícito (recomendado) |
+| `www` | CNAME a `acambaro.com.mx` (ya existe) | **Sin cambio**: sigue a la raíz |
 | `piloto` A | 35.209.123.194 | Sin cambio |
 | MX, SPF, DKIM de Proton, DMARC | Proton Mail | **Sin cambio**: el correo no se interrumpe |
 | `resend._domainkey`, `send`, `rsend` | Resend | Sin cambio |
 | Verificaciones de Google, Bing y OpenAI | TXT y CNAME | Sin cambio |
-| Comodín `*` → `acambaro.com.mx` | Apunta a WordPress | Apuntará a la VM. Caddy solo responde a los nombres configurados. |
+| Comodín `*` → `www.acambaro.com.mx` | Apunta a WordPress | Apuntará a la VM. Caddy solo responde a los nombres configurados. |
 
 El dominio sigue registrado en WordPress.com con sus mismos servidores DNS. Solo cambia a dónde apunta la raíz.
 
@@ -63,6 +63,8 @@ tiene si se instaló el atajo antes del corte).
 ---
 
 ## 3. Pasos del corte (unos 20 minutos más la propagación)
+
+Antes de empezar, en Cloud Shell: `bash deploy/validar-corte.sh` debe terminar en «C10 CORRECTO».
 
 ### Paso 1. WordPress.com: cambiar el dominio principal (obligatorio y primero)
 
@@ -97,7 +99,7 @@ Mientras el DNS siga apuntando a WordPress, Caddy reintentará los certificados 
 En **Dominios → acambaro.com.mx → Registros DNS → Agregar registro**:
 
 1. Tipo **A**, nombre vacío (`@`), valor `35.209.123.194`, TTL `300`. Reemplaza automáticamente los A de WordPress.
-2. Opcional, recomendado: tipo **CNAME**, nombre `www`, valor `acambaro.com.mx.`. Así `www` ya no depende del comodín.
+2. No agregues nada para `www`: su CNAME ya existe y sigue a la raíz.
 
 No borres ni edites ningún otro registro.
 
@@ -117,8 +119,11 @@ Esperado: `200`, `301 → acambaro.com.mx`, `200`, `301 → acambaro.com.mx/diag
 
 También prueba que el correo sigue llegando: envía un mensaje a tu dirección `@acambaro.com.mx` desde otra cuenta.
 
+Compara el DNS completo con la captura base; solo deben cambiar los A de la raíz: `bash deploy/dns/capturar.sh`.
+
 ### Paso 5. Después del corte
 
+- Suma el sitio al monitoreo, en Cloud Shell: `bash deploy/monitoreo/monitoreo.sh corte`.
 - Cambia la verificación del workflow (`.github/workflows/deploy-piloto.yml`) para que pruebe `https://acambaro.com.mx`.
   En el mismo paso, cambia lo esperado del atajo `sdda.acambaro.com.mx` a `301 https://acambaro.com.mx/sdda/`
   (hoy espera `302` al piloto; si no se cambia, el siguiente despliegue falla).
@@ -132,7 +137,7 @@ También prueba que el correo sigue llegando: envía un mensaje a tu dirección 
 
 ## 4. Vuelta atrás (15 minutos o menos)
 
-1. En los registros DNS de WordPress.com, **borra el A de `@`** que agregaste (y el CNAME `www`, si lo agregaste).
+1. En los registros DNS de WordPress.com, **borra el A de `@`** que agregaste. **No borres `www`**: ya existía.
    Vuelven solos los A de WordPress.
 2. Vuelve a marcar `acambaro.com.mx` como dominio principal del sitio de WordPress.com.
 3. La VM puede quedarse con el Caddyfile nuevo sin causar daño. Para dejarla como antes:

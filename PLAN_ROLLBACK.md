@@ -36,8 +36,9 @@ paso 1 de §3, que basta por sí solo.
 ## 3. Procedimiento (meta: 15 minutos)
 
 1. **DNS (lo que de verdad revierte):** WordPress.com → Dominios → `acambaro.com.mx` → Registros DNS: borrar el
-   registro A de `@` que apunta a 35.209.123.194 y, si se agregó, el CNAME `www`. WordPress.com restituye sus A.
-   No tocar MX, TXT, CNAME de Resend ni verificaciones.
+   registro A de `@` que apunta a 35.209.123.194. WordPress.com restituye sus A (por comprobar).
+   No tocar `www` (ya existía y el comodín depende de él), MX, TXT, CNAME de Resend ni verificaciones.
+   Comprobar con `bash deploy/dns/capturar.sh`: debe decir IGUAL.
 2. **WordPress.com:** Dominios → volver a marcar `acambaro.com.mx` como dominio principal del sitio.
 3. **VM (opcional):** dejar el Caddyfile del piloto:
 
