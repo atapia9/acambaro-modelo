@@ -1,5 +1,5 @@
 #!/bin/bash
-# C10, en Cloud Shell: valida Caddyfile.produccion en la VM SIN activarlo y revisa el cortafuegos. No cambia nada.
+# C10, en la Mac o en Cloud Shell: valida Caddyfile.produccion en la VM SIN activarlo y revisa el cortafuegos. No cambia nada.
 #   bash deploy/validar-corte.sh
 set -euo pipefail
 P=piloto-web-armando-2026; Z=us-central1-a; VM=piloto-web
@@ -37,9 +37,8 @@ sys.exit(1 if faltan or extra else 0)
 PY
 
 echo "== Caddy: validacion en la VM, sin activar"
-cat "$R/Caddyfile.produccion" > "$T/Caddyfile"
-base64 "$T/Caddyfile" | tr -d '\n' > "$T/b64"
-suma="$(sha256sum "$R/sitio.caddy" | cut -d' ' -f1)"
+base64 < "$R/Caddyfile.produccion" | tr -d '\n' > "$T/b64"
+suma="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$R/sitio.caddy")"
 cat > "$T/remoto.sh" <<REMOTO
 set -u
 f=\$(mktemp); trap 'rm -f "\$f"' EXIT

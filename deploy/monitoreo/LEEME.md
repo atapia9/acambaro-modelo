@@ -1,11 +1,12 @@
 # Monitoreo externo del sitio (C8)
 
-Preparado el 20 de diciembre de 2026 con asistencia de Claude (Anthropic). **Estado: preparado, sin instalar.**
+Preparado el 20 de diciembre de 2026 con asistencia de Claude (Anthropic). **Estado: instalado el 20 de
+diciembre de 2026; falta confirmar que el correo de prueba llegó a las dos direcciones.**
 
 Google Cloud abre la portada y `/api/salud` cada 5 minutos desde tres regiones de Estados Unidos. Si fallan desde dos o más
 durante 5 minutos, manda un correo a dos direcciones. Conviene que una esté fuera de `@acambaro.com.mx`.
 
-| Cuándo | Comando, en Cloud Shell y dentro de `deploy/monitoreo` |
+| Cuándo | Comando, en la Mac o en Cloud Shell, dentro de `deploy/monitoreo` |
 | :--- | :--- |
 | Instalar | `bash monitoreo.sh instalar correo1 correo2` |
 | Probar que llega el correo | `bash monitoreo.sh prueba` y, al recibirlo, `bash monitoreo.sh quitar-prueba` |
