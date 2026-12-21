@@ -67,7 +67,7 @@ PAGINAS = {
         ld=[migas(("Inicio", "/"), ("Preguntas frecuentes", "/preguntas-frecuentes/"))]),
     "diagnostico-expres/index.html": dict(ruta="/diagnostico-expres/", titulo=None, desc=None,
         ld=[{"@type": "Service", "name": "Diagnóstico exprés gratuito", "serviceType": "Diagnóstico de presencia digital",
-             "description": "Revisión rápida y gratuita de cómo los clientes encuentran y perciben tu negocio en internet, con recomendaciones concretas por correo.",
+             "description": "Revisión rápida y gratuita de cómo los clientes encuentran y perciben tu negocio en internet, con recomendaciones concretas: un resumen por correo y una llamada de 30 minutos.",
              "provider": ORG_REF, "areaServed": {"@type": "Country", "name": "México"},
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}},
             migas(("Inicio", "/"), ("Diagnóstico exprés", "/diagnostico-expres/"))]),
