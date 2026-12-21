@@ -14,6 +14,8 @@ Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroali
 - **Aviso del Diagnóstico exprés (copia en `diagnostico-expres/`), sección 7:** Google, n8n, Anthropic, Odoo,
   Notion, Resend y Proton; sale Google AI Studio.
 - `docs/aviso-de-privacidad-revision.md`: puntos abiertos para la revisión.
+- **20 de diciembre:** Proton Calendar (Proton AG) como encargado de las citas de `/citas/`: datos, finalidad,
+  ubicación de los servidores y plazo. Fecha del aviso: 20 de diciembre de 2026.
 
 ## 2026-12-10 · rama `docs/n8n-en-lugar-de-make`
 

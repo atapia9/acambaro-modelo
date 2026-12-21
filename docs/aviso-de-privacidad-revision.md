@@ -168,3 +168,23 @@ exprés. Queda abierto:
 8. **Al publicar:** poner la fecha del día en los dos avisos. El aviso del Exprés (sección 8) promete avisar por
    correo a la base de contactos activos. Su texto vive en dos repositorios (`diagnostico-expres`, publicado en
    GitHub Pages, y `acambaro-modelo/diagnostico-expres/`): los dos PR van juntos.
+
+## Proton Calendar en las citas (20 de diciembre de 2026)
+
+Elaborado con asistencia de Claude (Anthropic); pendiente de revisión legal. El aviso no decía quién guarda las
+reservas de `/citas/`, que se hacen en la página de reservas de Proton Calendar.
+
+**Se agregó** el dato (nombre, correo y horario), la finalidad y el apartado «Citas (Proton Calendar)». Fuentes:
+[política de privacidad de Proton Calendar](https://proton.me/es-419/calendar/privacy-policy) (servidores en Suiza,
+Alemania o Noruega) y [ayuda de reservas](https://proton.me/support/calendar-appointment-scheduling) (se piden nombre y
+correo), consultadas el 20 de diciembre de 2026.
+
+**Por confirmar en la revisión:**
+
+1. **Plazo de 12 meses para las citas** [PROPUESTA]: es el mismo de los formularios. Proton no borra solo; hay que
+   hacerlo a mano en la revisión mensual.
+2. **Papel de Proton:** el texto lo trata como encargado que actúa por cuenta de SDDA.
+3. **Directorio:** «De donde vienen los datos», «Para que se usan» y «Que se publica y que no» todavía dicen que se
+   publica una ficha del DENUE aunque su dueño no la haya pedido. Armando decidió el 20 de diciembre mostrar solo
+   negocios con autorización expresa. Esos apartados se ajustan cuando se ejecute la des-publicación (C16 de la lista
+   de lanzamiento), no antes, para que el aviso describa lo que el sitio hace.
