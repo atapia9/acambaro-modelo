@@ -110,7 +110,7 @@ Estado: **Corregido** (en esta rama) · **Abierto** · **Aceptado** (riesgo asum
 | R-03 | WordPress.com | No hay respaldo completo (WXR y medios) | Solo el respaldo por API de hoy, en `trabajo/` local | Pérdida de contenido si se cierra o cambia el sitio | Alto | `amm.py backup --ejecutar --wxr` el 28-29 dic, verificado y copiado fuera de la Mac | Abierto |
 | R-04 | `deploy/CORTE-PRODUCCION.md` §4 | La vuelta atrás nunca se ha ensayado | No hay registro de ensayo | Recuperación más lenta de lo previsto (<15 min) | Alto | Ensayo con `sdda.acambaro.com.mx` (`PLAN_ROLLBACK.md` §4) | Abierto |
 | R-05 | WordPress.com, paso 1 del corte | `jatapia99-tvcaz.wordpress.com` aún redirige a `acambaro.com.mx` | `amm.py prelaunch`: 301 | Si se cambia el DNS antes, hay bucle de redirecciones | Alto | Paso 1 antes del DNS; `prelaunch` lo comprueba | Abierto |
-| R-06 | `aviso-de-privacidad.html`, D1, D2, D5 | Falta la revisión legal y las decisiones de razón social y domicilio | `docs/auditoria-lanzamiento.md` | Incumplimiento de la LFPDPPP 2025 | Alto | Revisión legal antes del 30-dic | Abierto |
+| R-06 | `aviso-de-privacidad.html`, D1, D2, D5 | Falta la revisión legal y las decisiones de razón social y domicilio | `docs/auditoria-lanzamiento.md` | Incumplimiento de la LFPDPPP 2025 | Alto | Revisión legal antes del 29-dic | Abierto |
 | R-07 | `deploy/directorio/` | Publicar fichas del DENUE sin solicitud del dueño (D1), sin instalar | `docs/plan-denue-prod.md`; `/datos/` → 404 | Reclamaciones de titulares y riesgo legal | Alto | No instalar hasta la revisión legal; publicar solo con revisión humana; aviso y fichas el mismo día | Abierto |
 | R-08 | VM | Sin respaldo fuera de la VM de formularios ni de la base del directorio | `docs/decision-dueno-de-la-ficha.md` §4 «Pendiente» | Pérdida de prospectos y autorizaciones si se pierde el disco | Medio | Instantánea programada del disco en GCP o copia cifrada diaria a Cloud Storage | Abierto |
 | R-09 | VM | Sin monitoreo de disponibilidad | Solo alerta de presupuesto | Caída sin aviso | Medio | Uptime check de Cloud Monitoring a `/` y `/api/salud` con correo | Abierto |
@@ -129,5 +129,5 @@ Estado: **Corregido** (en esta rama) · **Abierto** · **Aceptado** (riesgo asum
 
 ## Riesgos pendientes para el lanzamiento
 
-R-03, R-04, R-05 y R-06 deben quedar resueltos o aceptados por escrito antes del Go/No-Go del 30-dic
+R-03, R-04, R-05 y R-06 deben quedar resueltos o aceptados por escrito antes del Go/No-Go del 29-dic
 (`CHECKLIST_PRELANZAMIENTO.md`). R-07 no bloquea el corte si el directorio del DENUE no se instala.

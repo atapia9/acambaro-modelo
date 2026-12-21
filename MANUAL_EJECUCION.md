@@ -105,7 +105,7 @@ Copia las líneas de `trabajo/transformacion/redirecciones-propuestas.caddy` a l
 `deploy/caddy/sitio.caddy`, revisa el diff y abre un PR. Si la corrida se interrumpe, repítela con `--reanudar`:
 no duplica nada.
 
-## 5. Prelanzamiento (30 de diciembre)
+## 5. Prelanzamiento (29 de diciembre)
 
 ```bash
 python3 ACAMBARO_MIGRATION_MANAGER/amm.py prelaunch --con-qa

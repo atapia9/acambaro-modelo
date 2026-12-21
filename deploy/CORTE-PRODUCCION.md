@@ -128,7 +128,7 @@ También prueba que el correo sigue llegando: envía un mensaje a tu dirección 
 
 ---
 
-## 4. Vuelta atrás (menos de 10 minutos)
+## 4. Vuelta atrás (15 minutos o menos)
 
 1. En los registros DNS de WordPress.com, **borra el A de `@`** que agregaste (y el CNAME `www`, si lo agregaste).
    Vuelven solos los A de WordPress.

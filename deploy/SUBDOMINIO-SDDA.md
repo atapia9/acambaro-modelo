@@ -16,7 +16,7 @@ y conserva la ruta y la consulta (los `?utm_...` llegan intactos y los registra 
 | Periodo | `sdda.acambaro.com.mx/servicios.html` lleva a | Código | Archivo |
 | :--- | :--- | :--- | :--- |
 | Hasta el corte | `https://piloto.acambaro.com.mx/sdda/servicios.html` | 302 | `deploy/caddy/Caddyfile.piloto` |
-| Desde el corte (1-ene-2027) | `https://acambaro.com.mx/sdda/servicios.html` | 301 | `deploy/caddy/Caddyfile.produccion` |
+| Desde el corte (30-dic-2026) | `https://acambaro.com.mx/sdda/servicios.html` | 301 | `deploy/caddy/Caddyfile.produccion` |
 
 - La decisión P1 (`DECISION-P1.md`) **no cambia**: la URL canónica de SDDA sigue siendo `acambaro.com.mx/sdda/`.
 - Antes del corte va al piloto porque `acambaro.com.mx/sdda/` todavía es WordPress y daría 404.
@@ -162,7 +162,7 @@ Después del corte, cambia el valor esperado a `301 https://acambaro.com.mx/sdda
 
 ---
 
-## 5. Vuelta atrás (menos de 10 minutos)
+## 5. Vuelta atrás (15 minutos o menos)
 
 Cualquiera de las dos basta:
 
@@ -177,7 +177,7 @@ Con cualquiera de las dos, quita también las tres líneas del atajo en el paso 
 
 ---
 
-## 6. El día del corte (1-ene-2027)
+## 6. El día del corte (30-dic-2026)
 
 - No hay pasos extra: `deploy/caddy/Caddyfile.produccion` ya trae el bloque del subdominio con **301** a
   `https://acambaro.com.mx/sdda/{ruta}`. Se activa al instalar ese Caddyfile (paso 2 de `deploy/CORTE-PRODUCCION.md`).
