@@ -72,8 +72,9 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 1. **Configurar la propiedad GA4** (antes del 31-dic-2026): conservación 14 meses (lo dice el aviso de privacidad),
    Google Signals apagado, «medición mejorada» de clics salientes y formularios apagada, contenedor publicado.
    Tarea en Notion: «Configurar la propiedad GA4 (G-6RDBKMVB2J)».
-2. **Antes del corte:** cambiar las 8 fichas ficticias de `data/directorio.json` por fichas reales y actualizar
-   `docs/decision-dueno-de-la-ficha.md` (hoy dice que WordPress es dueño de la ficha y de los formularios).
+2. **Antes del corte:** dejar publicadas en `/datos/` solo las fichas autorizadas (SDDA y Estética de Nely). Decidido por
+   Armando el 20-dic-2026; se aplica cuando él lo indique. Lo que antes decía este punto ya está hecho: las 8 fichas
+   ficticias se retiraron de `data/directorio.json` el 2-dic-2026 y `docs/decision-dueno-de-la-ficha.md` se revisó ese día.
 3. **Corte a producción** con `deploy/CORTE-PRODUCCION.md`. Incluye el atajo: al instalar `Caddyfile.produccion`
    pasa solo a **301** a `acambaro.com.mx/sdda/`, pero hay que cambiar lo esperado en el paso «Verificar» del
    workflow a `301 https://acambaro.com.mx/sdda/` (paso 5 de la guía) o el siguiente despliegue falla.
@@ -163,7 +164,7 @@ hasta que Armando la revise. Ojo: el workflow solo se dispara con push a `main`,
   (`espacios.js`) ya leen `/datos` (2-dic-2026, con `Util.traerDirectorio`, compartida con `directorio.js`): con
   datos del DENUE solo se destaca una ficha confirmada por su dueño y sin posible cierre, y `directorio.json` lleva
   el WhatsApp para la tarjeta. Cada espacio de `data/espacios.json` lleva `negocio_id` (para el
-  ejemplo) y `clee` (para `/datos`); hoy los CLEE son ficticios (`EJ...`). **Al contratar un anunciante real se
+  respaldo) y `clee` (para `/datos`); hoy los 12 espacios están libres. **Al contratar un anunciante real se
   pone su CLEE**; un espacio sin `clee` cuenta como libre con `/datos`. el enlace «Acerca del directorio» ya está
   en los pies de todas las páginas, incluidos SDDA, citas y diagnóstico exprés (2-dic-2026). Antes de cada fecha del
   temporizador hay que poner la edición nueva en `EDICION_DENUE` de `/etc/denue.env`.

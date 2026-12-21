@@ -2,8 +2,8 @@
 
 **Fecha original:** 21 de septiembre de 2026 (entonces el dueño era WordPress; ver «Historial» al final).
 **Revisada:** 2 de diciembre de 2026, decisión D2 de `docs/plan-denue-prod.md`.
-**Estado: DECIDIDA** por Armando. Rige para la rama `PROD`. Mientras `PROD` no se fusione con `main`, el sitio publicado
-sigue funcionando con el puente manual de §5 (fichas ficticias en `data/directorio.json`).
+**Estado: DECIDIDA** por Armando. La rama `PROD` ya está fusionada con `main`. `data/directorio.json` queda como respaldo,
+solo con fichas reales y autorizadas (actualizado el 20 de diciembre de 2026).
 **Alcance:** dónde vive la ficha publicada de un negocio, de dónde salen sus datos y dónde se reciben el alta, la
 aprobación, el cambio y la baja.
 
@@ -13,8 +13,8 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Hay cuatro piezas:
 
-- **Este modelo** (HTML estático, desplegado a la VM `piloto-web`): hoy `data/directorio.json` alimenta el sitio con
-  8 fichas ficticias.
+- **Este modelo** (HTML estático, desplegado a la VM `piloto-web`): al tomar la decisión, `data/directorio.json`
+  alimentaba el sitio con 8 fichas ficticias, retiradas el 2 de diciembre de 2026.
 - **La base de prospección** (`acambaro-db`, repositorio privado): enriquecimiento de contactos, seguimiento (incluido
   `no contactar`) y la tabla `publicacion`, que registra a mano las autorizaciones y que `exportar_directorio.py`
   convierte en `directorio.json`. Hasta ahora era también la dueña de la copia del DENUE.

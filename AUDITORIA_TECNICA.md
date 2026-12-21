@@ -123,7 +123,7 @@ Estado: **Corregido** (en esta rama) · **Abierto** · **Aceptado** (riesgo asum
 | R-16 | VM | Un solo servidor | Arquitectura | Sitio y base caen juntos | Medio | Aceptar para el lanzamiento; vuelta atrás a WordPress los primeros 30 días | Aceptado |
 | R-17 | WordPress.com | 2 entradas sin texto (solo imagen o video) | `amm.py transform` | Contenido pobre si se migraran | Bajo | Agregar texto si se revoca D3 | Abierto |
 | R-18 | `README.md` | Indicaba `cd V2` | Línea 46 | Instrucción equivocada | Bajo | `cd acambaro-modelo` | Corregido |
-| R-19 | `deploy/ESTADO.md` | «Pendiente 2» habla de 8 fichas ficticias ya retiradas | Purga del 2-dic | Confusión | Bajo | Actualizar al cerrar el corte | Abierto |
+| R-19 | `deploy/ESTADO.md` | «Pendiente 2» habla de 8 fichas ficticias ya retiradas | Purga del 2-dic | Confusión | Bajo | Actualizado el 20-dic-2026 | Corregido |
 | R-20 | Repositorio | 7 ramas sin fusionar | `git branch --no-merged main` | Trabajo perdido o duplicado | Bajo | Fusionar o borrar tras revisar | Abierto |
 | R-21 | Python | 3.8 sin soporte desde oct-2024 (local); VM POR VERIFICAR | `python3 --version` | Sin parches de seguridad | Bajo | Usar el Python del sistema de la VM (3.10 o más nuevo) | Abierto |
 
