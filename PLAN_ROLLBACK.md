@@ -65,14 +65,9 @@ paso 1 de §3, que basta por sí solo.
 El ensayo prueba los mismos movimientos sin tocar el dominio principal ni el atajo `sdda` (que ya está en
 tarjetas y QR). Usa un subdominio desechable, `ensayo.acambaro.com.mx`.
 
-1. En la VM, agregar al `Caddyfile` un bloque `ensayo.acambaro.com.mx { import sitio \n header X-Robots-Tag "noindex, nofollow" }`
-   (con respaldo previo del archivo) y recargar Caddy.
-2. En WordPress.com, agregar A `ensayo` → 35.209.123.194, TTL 300. **Iniciar el cronómetro.**
-3. Verificar: `curl -sI https://ensayo.acambaro.com.mx/` responde 200 y el certificado se emite.
-4. **Vuelta atrás:** borrar el A `ensayo` y restaurar el `Caddyfile` respaldado; recargar.
-5. Verificar que `ensayo.acambaro.com.mx` deja de resolver y que `piloto` y `sdda` siguen igual
-   (`amm.py prelaunch`). **Detener el cronómetro.** Aprobado si son 15 minutos o menos.
-6. Registrar el resultado en `deploy/ESTADO.md` y en `CHECKLIST_PRELANZAMIENTO.md`.
+Los pasos y el cronómetro están en `deploy/ensayo/LEEME.md`: `antes` revisa, `ida` publica el subdominio y `vuelta` lo
+deshace. Aprobado si ida y vuelta suman 15 minutos o menos. Registrar el resultado en `deploy/ESTADO.md` y en
+`CHECKLIST_PRELANZAMIENTO.md`.
 
 Requiere tu autorización explícita: son cambios de DNS y de la configuración de la VM.
 
