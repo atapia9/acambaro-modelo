@@ -1,6 +1,7 @@
 # Respaldo diario fuera de la VM (C7)
 
-Preparado el 20 de diciembre de 2026 con asistencia de Claude (Anthropic). **Estado: preparado, sin instalar.**
+Preparado el 20 de diciembre de 2026 con asistencia de Claude (Anthropic). **Estado: instalado el 20 de
+diciembre de 2026, con restauración probada ese día.**
 Opción elegida por Armando el 17 de diciembre: copia diaria cifrada a Cloud Storage.
 
 **Qué se copia:** los envíos de los formularios (`*.jsonl`), la base del directorio, `/var/lib/directorio-publico`,
@@ -31,6 +32,8 @@ gcloud compute scp --zone=us-central1-a respaldo-piloto.* 2-instalar.sh piloto-w
 gcloud compute ssh piloto-web --zone=us-central1-a -- -t 'sudo bash ~/respaldo/2-instalar.sh'
 bash 3-restaurar-prueba.sh
 ```
+
+Corre el último siempre en Cloud Shell: macOS normalmente no trae `gpg`, y así los datos personales no pasan por la Mac.
 
 C7 queda cumplido si el último termina con «OK todos los archivos coinciden», «Base: ok» y el número de líneas de los
 `.jsonl` coincide con el que mostró el paso 2 (la VM puede tener alguna más si llegó un envío después).

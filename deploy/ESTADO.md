@@ -9,7 +9,7 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 
 - **Despliegue** automático a `https://piloto.acambaro.com.mx` en cada push a `main` (`.github/workflows/deploy-piloto.yml`).
 - **VM** `piloto-web` (GCP, proyecto `piloto-web-armando-2026`, zona `us-central1-a`): IP estática `piloto-web-ip`
-  (35.209.123.194), alerta de presupuesto de 20 MXN y `unattended-upgrades` activos. Administración con
+  (35.209.123.194), alerta de presupuesto de 40 MXN al mes y `unattended-upgrades` activos. Administración con
   `gcloud compute ssh piloto-web` (si pide llave: `ssh-add --apple-load-keychain`).
 - **Formularios** (desde el 28-nov-2026): diagnóstico y alta de negocio envían a `/api/*`; el receptor
   `deploy/formularios/formularios.py` los guarda en la VM y avisa por correo con Resend. Conserva los envíos
@@ -41,6 +41,14 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 - **Sección «Aliados» de SDDA** (3-dic-2026, publicada al fusionar su PR): `/sdda/aliados/` y
   `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Los precios SDDA de los paquetes siguen sin definir
   (la página dice «se lo decimos antes de empezar»). Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
+
+- **Respaldo diario fuera de la VM** (C7, instalado el 20-dic-2026, 20:32): copia cifrada a las 03:00 (centro de
+  México) en el bucket privado `respaldo-piloto-web-armando-2026`, 30 días de conservación. La VM usa la cuenta
+  `respaldo-piloto`, que solo puede crear copias. **Restauración probada ese día en Cloud Shell:** sumas correctas,
+  base íntegra con 5,986 fichas y configuración de Caddy incluida. Guía: `deploy/respaldo/INSTALAR.md`.
+- **Redirección de la entrada vieja del Diagnóstico exprés** (C6, instalada el 20-dic-2026):
+  `/2026/11/25/diagnostico-expres/` responde 301 a `/diagnostico-expres/` y conserva la UTM. Respaldo en la VM:
+  `/etc/caddy/sitio.caddy.antes-c6.bak`.
 
 ## Atención 24/7 por Telegram (8-dic-2026, se publica al fusionar su PR)
 
