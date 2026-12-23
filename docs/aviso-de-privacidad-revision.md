@@ -128,3 +128,69 @@ flujo «Agente de Atención Inicial», que corre en n8n Cloud. El 10 de diciembr
 3. **Correo de la cita:** enlaza la copia del aviso en `atapia9.github.io`; conviene apuntarlo al sitio.
 4. **Calendario:** en cada mensaje el flujo manda al modelo el calendario completo de Armando. Revisar que el
    enlace compartido solo muestre horarios ocupados, sin títulos ni invitados.
+
+## Odoo CRM y Notion (11 de diciembre de 2026)
+
+Elaborado con asistencia de Claude (Anthropic). **Pendiente de revisión de Indyra Tapia; no publicar antes.**
+Desde el 11 de diciembre los datos de prospectos también llegan a Odoo CRM (plan One App Free, base
+`acambarocommx`): por copia del aviso del asistente de Telegram, por el nodo «Crear lead en Odoo» del flujo del
+Diagnóstico exprés, por reenvío al alias `prospectos@acambarocommx.odoo.com` y por la carga de 25 negocios del
+DENUE (SDDA 16 y 17 en el proyecto). Notion guarda la lista de trabajo de prospectos y las notas de cada
+diagnóstico. Esta rama agrega a Odoo y a Notion como encargados en el aviso general y en el del Diagnóstico
+exprés. Queda abierto:
+
+1. **Entidad y región de Odoo.** La política de privacidad de Odoo nombra a Odoo S.A. (Chaussée de Namur 40,
+   1367 Grand-Rosière, Bélgica). Para la región América indica servidores en Estados Unidos y Canadá y respaldos
+   en Europa (Francia y Países Bajos) y Canadá. No se pudo confirmar en qué región quedó `acambarocommx`
+   [POR VERIFICAR en odoo.com, «Mis bases de datos», o con soporte de Odoo]. Por eso el texto solo dice «fuera de
+   México», que es cierto para cualquier región de Odoo. Tampoco se revisó qué acuerdo de tratamiento de datos
+   aplica al plan gratuito [POR VERIFICAR].
+2. **Nueva finalidad: proponer servicios de SDDA a negocios del DENUE.** Es la prospección de SDDA 17. Para que no
+   se contradiga, la frase «no se usan para enviar publicidad ni campañas masivas o automatizadas» quedó como «no
+   se usan para campañas masivas ni automatizadas». Es una decisión de Armando con Indyra. Mientras no se publique,
+   ningún prospecto del DENUE se contacta (en Notion siguen con «Aprobado para contacto» = No).
+3. **Plazos en Odoo y Notion [PROPUESTA].** Los mismos que la solicitud de origen; los negocios del DENUE, 12 meses
+   sin respuesta. Odoo y Notion no borran solos: hay que hacerlo a mano. En Odoo no se puede instalar otra app
+   (como Automatizaciones) sin que la base deje de ser gratuita.
+4. **Registros del Exprés sin la casilla de servicios (resuelto el 11 de diciembre).** El aviso del Exprés promete
+   que, sin la casilla, no se ofrecen servicios. Desde el 11 de diciembre, n8n manda esos registros al alias
+   `prospectos-sin-permiso@acambarocommx.odoo.com`, que crea el lead con la etiqueta «Sin permiso de contacto»
+   (SDDA 16 §2.2 y §3.2). Si la columna del formulario cambia, el registro se va a ese alias: falla del lado
+   seguro. Falta probarlo con un registro real del formulario.
+5. **Enriquecimiento automático de Odoo.** Odoo manda el correo del registro a su servicio
+   (`iap-services.odoo.com`) y agrega datos públicos de la empresa; omite correos de proveedores como Gmail.
+   Armando lo dejó en automático el 11 de diciembre. Revisar si se mantiene.
+6. **Notion.** Se nombra como Notion, de Notion Labs, con servidores fuera de México [POR VERIFICAR región].
+7. **Aviso del Diagnóstico exprés, sección 7.** Además de Odoo y Notion se corrigió lo que ya no coincidía con
+   n8n (SDDA 15): Google AI Studio cambia por Anthropic (Claude), y se agregan n8n y Gmail. Resend se dejó
+   [POR VERIFICAR si el Exprés todavía lo usa]. Se quitó «sin recibir su nombre ni sus datos de contacto» porque
+   no se revisó qué datos recibe hoy el modelo; revisar el nodo «Message a model» antes de volver a decirlo.
+8. **Al publicar:** poner la fecha del día en los dos avisos. El aviso del Exprés (sección 8) promete avisar por
+   correo a la base de contactos activos. Su texto vive en dos repositorios (`diagnostico-expres`, publicado en
+   GitHub Pages, y `acambaro-modelo/diagnostico-expres/`): los dos PR van juntos.
+
+## Proton Calendar en las citas (20 de diciembre de 2026)
+
+Elaborado con asistencia de Claude (Anthropic); pendiente de revisión legal. El aviso no decía quién guarda las
+reservas de `/citas/`, que se hacen en la página de reservas de Proton Calendar.
+
+**Se agregó** el dato (nombre, correo y horario), la finalidad y el apartado «Citas (Proton Calendar)». Fuentes:
+[política de privacidad de Proton Calendar](https://proton.me/es-419/calendar/privacy-policy) (servidores en Suiza,
+Alemania o Noruega) y [ayuda de reservas](https://proton.me/support/calendar-appointment-scheduling) (se piden nombre y
+correo), consultadas el 20 de diciembre de 2026.
+
+**Por confirmar en la revisión:**
+
+1. **Plazo de 12 meses para las citas** [PROPUESTA]: es el mismo de los formularios. Proton no borra solo; hay que
+   hacerlo a mano en la revisión mensual.
+2. **Papel de Proton:** el texto lo trata como encargado que actúa por cuenta de SDDA.
+3. **Directorio:** «De donde vienen los datos», «Para que se usan» y «Que se publica y que no» todavía dicen que se
+   publica una ficha del DENUE aunque su dueño no la haya pedido. Armando decidió el 20 de diciembre mostrar solo
+   negocios con autorización expresa. Esos apartados se ajustan cuando se ejecute la des-publicación (C16 de la lista
+   de lanzamiento), no antes, para que el aviso describa lo que el sitio hace.
+4. **Copias de respaldo (C7):** el aviso agrega que el servidor se respalda en copias cifradas que duran 30 días.
+   El respaldo se instaló y se probó el 20 de diciembre de 2026 (PR #34), así que la frase ya es cierta.
+5. **Llamada del Diagnóstico exprés:** Armando decidió el 20 de diciembre que el Diagnóstico exprés es un formulario más
+   una llamada gratuita de 30 minutos (PR #39). El aviso de `/diagnostico-expres/` solo menciona el envío del
+   diagnóstico por correo. Falta agregar la llamada a la finalidad necesaria y decir qué dato se usa para agendarla, en
+   los dos repositorios y en el texto del formulario de Google.
