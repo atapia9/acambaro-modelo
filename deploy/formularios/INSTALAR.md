@@ -115,8 +115,8 @@ Para ver el resumen, desde la Mac: `scripts/estadisticas-visitas.sh 30`.
 
 Haz push a `main`; GitHub Actions publica las páginas nuevas. Después, en `https://piloto.acambaro.com.mx`:
 
-1. Envía una solicitud de prueba en `/sdda/diagnostico.html` y otra en `/anunciar.html`.
-2. Revisa que te lleguen los dos correos.
+1. Envía una solicitud de prueba en `/anunciar.html`.
+2. Revisa que te llegue el correo.
 3. En la VM, mira lo guardado:
 
 ```bash
