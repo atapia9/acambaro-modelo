@@ -45,7 +45,8 @@ Fuera de `*.acambaro.com.mx` (por ejemplo `localhost`) no se manda nada: el even
 ## Ver las cifras
 
 ```bash
-scripts/estadisticas-visitas.sh 30     # páginas vistas (Caddy)
+scripts/estadisticas-visitas.sh 30          # páginas vistas en producción (Caddy)
+scripts/estadisticas-visitas.sh 30 piloto   # lo mismo del piloto (también: ensayo, todos)
 scripts/estadisticas-eventos.sh 30     # clics, conversiones y campañas
 ```
 
