@@ -54,6 +54,9 @@ POR_OMISION = {
         "/contacto/": "/contacto/",
         "/preguntas-frecuentes/": "/preguntas-frecuentes/",
         "/diagnostico/": "/sdda/diagnostico.html",
+        # C6 (20-dic-2026, PR #33): unica entrada con pagina propia en el sitio nuevo. Los videos y publicaciones
+        # de diciembre apuntan a esta ruta; sitio.caddy responde 301 y conserva la UTM.
+        "/2026/11/25/diagnostico-expres/": "/diagnostico-expres/",
     },
     # Decisiones por ruta que mandan sobre las reglas automaticas (ver transformacion.py).
     "decisiones": {},
