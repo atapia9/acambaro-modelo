@@ -71,7 +71,7 @@ de empezar a recabar mientras no se elige uno.
   "telefono": "4181234567",
   "tamano_equipo": "5-20",
   "tema": "No se en que se me va el dinero cada mes.",
-  "origen": "sdda-diagnostico-45min",
+  "origen": "sdda-diagnostico-30min",
   "pagina": "/sdda/diagnostico.html",
   "estado_inicial": "nuevo",
   "fecha_solicitud": "2026-09-17T22:14:00.000Z"

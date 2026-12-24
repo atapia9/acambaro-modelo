@@ -20,23 +20,23 @@
     },
     {
       "id": "categoria-mensual",
-      "nivel": "Categoria",
-      "nombre": "Espacio en categoria (hasta 12 por categoria)",
+      "nivel": "Categoría",
+      "nombre": "Espacio en categoría (hasta 12 por categoría)",
       "periodo": "mensual",
       "precio": 599,
       "estado": "firme"
     },
     {
       "id": "categoria-anual",
-      "nivel": "Categoria",
-      "nombre": "Espacio en categoria (hasta 12 por categoria)",
+      "nivel": "Categoría",
+      "nombre": "Espacio en categoría (hasta 12 por categoría)",
       "periodo": "anual",
       "precio": 5999,
       "estado": "firme"
     },
     {
       "id": "ficha-basica",
-      "nivel": "Ficha basica",
+      "nivel": "Ficha básica",
       "nombre": "Ficha en el directorio",
       "periodo": "siempre",
       "precio": 0,

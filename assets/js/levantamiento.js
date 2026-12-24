@@ -86,20 +86,20 @@
           categoria: selCategoria.value
         };
         if (!datos.categoria) {
-          pintarNota(notaSugerencia, "Elija primero una categoria para poder sugerir un sector SCIAN.");
+          pintarNota(notaSugerencia, "Elija primero una categoría para poder sugerir un sector SCIAN.");
           return;
         }
         var sugerencia = sugerirClasificacionScian(datos, scianData);
         if (sugerencia.codigo) selScian.value = sugerencia.codigo;
         pintarNota(
           notaSugerencia,
-          "Sugerencia local del modelo (por categoria), sin conexion real al MCP todavia: " +
-          sugerencia.codigo + " — " + sugerencia.nombre + ". Puede cambiarla en el menu."
+          "Sugerencia local del modelo (por categoría), sin conexión real al MCP todavía: " +
+          sugerencia.codigo + " — " + sugerencia.nombre + ". Puede cambiarla en el menú."
         );
       });
     }).catch(function (err) {
       console.error(err);
-      pintarNota(notaSugerencia, "No se pudieron cargar las categorias o el catalogo SCIAN. Usa un servidor local.");
+      pintarNota(notaSugerencia, "No se pudieron cargar las categorías o el catálogo SCIAN. Usa un servidor local.");
     });
 
     // Envio real a /api/levantamiento (deploy/formularios/formularios.py): el receptor guarda
@@ -138,7 +138,7 @@
           return;
         }
         if (!registro.autoriza) {
-          avisar("Falta marcar la casilla de autorizacion: sin ella, el negocio no se publica.");
+          avisar("Falta marcar la casilla de autorización: sin ella, el negocio no se publica.");
           return;
         }
 
@@ -146,7 +146,7 @@
         avisar("Enviando…");
         Util.enviarFormulario("levantamiento", registro).then(function (res) {
           if (res.ok) {
-            avisar("Listo, recibimos la solicitud con su autorizacion. La revisamos antes de publicar la ficha.");
+            avisar("Listo, recibimos la solicitud con su autorización. La revisamos antes de publicar la ficha.");
             return; // el boton queda desactivado para no duplicar la solicitud
           }
           btnEnviar.disabled = false;

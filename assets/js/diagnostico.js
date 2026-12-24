@@ -14,7 +14,7 @@
     "Menos de 5": "menos-5",
     "De 5 a 20": "5-20",
     "De 21 a 50": "21-50",
-    "Mas de 50": "mas-50"
+    "Más de 50": "mas-50"
   };
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -37,7 +37,7 @@
         telefono: document.getElementById("f-tel").value.trim(),
         tamano_equipo: CODIGO_TAMANO[tamanoTexto] || "",
         tema: document.getElementById("f-tema").value.trim(),
-        origen: "sdda-diagnostico-45min",
+        origen: "sdda-diagnostico-30min",
         pagina: location.pathname,
         estado_inicial: "nuevo",
         fecha_solicitud: new Date().toISOString(),
@@ -45,7 +45,7 @@
       };
 
       if (!lead.nombre_contacto || !lead.telefono) {
-        avisar("Faltan nombre o telefono: sin ellos no se puede confirmar la llamada.");
+        avisar("Faltan nombre o teléfono: sin ellos no se puede confirmar la llamada.");
         return;
       }
 
@@ -53,7 +53,7 @@
       avisar("Enviando…");
       Util.enviarFormulario("diagnostico", lead).then(function (res) {
         if (res.ok) {
-          avisar("Listo, recibimos su solicitud. Le llamamos al " + lead.telefono + " para agendar la sesion.");
+          avisar("Listo, recibimos su solicitud. Le llamamos al " + lead.telefono + " para agendar la sesión.");
           return; // el boton queda desactivado para no duplicar la solicitud
         }
         boton.disabled = false;

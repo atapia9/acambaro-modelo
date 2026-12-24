@@ -86,7 +86,7 @@ def pagina(ruta, profundidad, titulo, desc, tipo, cuerpo, ld, extra_og=""):
   </script>
   <link rel="stylesheet" href="{pre}{CSS}">
   <script src="{pre}assets/js/tema.js?v=1" defer></script>
-  <script src="{pre}assets/js/analitica.js?v=5" defer></script>
+  <script src="{pre}assets/js/analitica.js?v=6" defer></script>
   <script src="{pre}assets/js/clima.js?v=2" defer></script>
 </head>
 """

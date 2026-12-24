@@ -55,7 +55,7 @@
   <!-- SEO: fin -->
   <link rel="stylesheet" href="assets/css/estilo.css?v=19">
   <script src="assets/js/tema.js?v=1" defer></script>
-  <script src="assets/js/analitica.js?v=5" defer></script>
+  <script src="assets/js/analitica.js?v=6" defer></script>
   <script src="assets/js/clima.js?v=2" defer></script>
 </head>
 <body class="sitio-portal">
@@ -72,7 +72,7 @@
     <div class="contenedor">
       <a class="cabecera__marca" href="index.html"><img class="cabecera__logo" src="assets/img/logo-acambaro.svg" alt="" width="44" height="44"><span>acambaro.com.mx</span></a>
       <span class="cabecera__lema">Directorio de negocios de Acámbaro</span>
-      <nav class="cabecera__nav" aria-label="Navegacion principal">
+      <nav class="cabecera__nav" aria-label="Navegación principal">
         <a href="index.html">Directorio</a>
         <a href="anunciar.html">Anunciar mi negocio</a>
         <a href="blog/">Blog</a>
@@ -92,7 +92,7 @@
     <!-- SECCION: intro -->
     <section id="anunciar-intro">
       <h1>Anunciar tu negocio en el directorio</h1>
-      <p>Hay tres niveles. Entre mas arriba, mas gente lo ve y menos lugares hay.</p>
+      <p>Hay tres niveles. Entre más arriba, más gente lo ve y menos lugares hay.</p>
     </section>
 
     <!-- SECCION: los tres niveles de inventario -->
@@ -104,12 +104,12 @@
           <p>12 lugares en total para todo Acámbaro. Se ve en la primera pantalla del directorio.</p>
         </div>
         <div>
-          <h3>Categoria</h3>
-          <p>Hasta 12 lugares por categoria (alimentos, ferreteria, etc.). Se ve al entrar a esa categoria.</p>
+          <h3>Categoría</h3>
+          <p>Hasta 12 lugares por categoría (alimentos, ferretería, etc.). Se ve al entrar a esa categoría.</p>
         </div>
         <div>
-          <h3>Ficha basica</h3>
-          <p>Sin limite y sin costo. Es lo que llena el directorio para que valga la pena anunciarse arriba.</p>
+          <h3>Ficha básica</h3>
+          <p>Sin límite y sin costo. Es lo que llena el directorio para que valga la pena anunciarse arriba.</p>
         </div>
       </div>
     </section>
@@ -131,7 +131,7 @@
           <thead>
             <tr>
               <th scope="col">Nivel</th>
-              <th scope="col">Que incluye</th>
+              <th scope="col">Qué incluye</th>
               <th scope="col">Periodo</th>
               <th scope="col">Precio</th>
             </tr>
@@ -155,11 +155,11 @@
          es un sustituto local (ver assets/js/levantamiento.js y
          docs/mcp-clasificacion-integracion.md). -->
     <section id="levantamiento" aria-labelledby="levantamiento-titulo">
-      <h2 id="levantamiento-titulo">Levantamiento y autorizacion</h2>
+      <h2 id="levantamiento-titulo">Levantamiento y autorización</h2>
       <p>Antes de publicar una ficha se levantan los datos del negocio y se pide la
-        autorizacion de un representante. Aqui se sugiere tambien a que sector SCIAN
+        autorización de un representante. Aquí se sugiere también a qué sector SCIAN
         (INEGI) corresponde el negocio.</p>
-      <p class="nota-ficticio">La clasificacion que se sugiere aqui es orientativa. SDDA revisa cada solicitud antes de publicar la ficha.</p>
+      <p class="nota-ficticio">La clasificación que se sugiere aquí es orientativa. SDDA revisa cada solicitud antes de publicar la ficha.</p>
 
       <form id="lv-formulario" class="formulario" aria-label="Levantamiento del negocio">
         <p>
@@ -167,31 +167,31 @@
           <input type="text" id="lv-nombre" maxlength="120" name="nombre">
         </p>
         <p>
-          <label for="lv-giro">Que hace el negocio (breve)</label>
+          <label for="lv-giro">Qué hace el negocio (breve)</label>
           <textarea id="lv-giro" maxlength="300" name="giro"></textarea>
         </p>
         <p>
-          <label for="lv-categoria">Categoria del directorio</label>
+          <label for="lv-categoria">Categoría del directorio</label>
           <select id="lv-categoria" name="categoria">
             <option value="">Seleccione</option>
           </select>
         </p>
         <p>
-          <button type="button" id="lv-sugerir" class="boton boton--claro">Sugerir clasificacion SCIAN</button>
+          <button type="button" id="lv-sugerir" class="boton boton--claro">Sugerir clasificación SCIAN</button>
         </p>
         <div id="lv-sugerencia-nota" class="lv-sugerencia" aria-live="polite"></div>
         <p>
-          <label for="lv-scian">Clasificacion SCIAN (INEGI)</label>
+          <label for="lv-scian">Clasificación SCIAN (INEGI)</label>
           <select id="lv-scian" name="scian">
             <option value="">Seleccione o use la sugerencia</option>
           </select>
         </p>
         <p>
-          <label for="lv-descripcion">Descripcion para la ficha (opcional)</label>
+          <label for="lv-descripcion">Descripción para la ficha (opcional)</label>
           <textarea id="lv-descripcion" maxlength="1000" name="descripcion"></textarea>
         </p>
         <p>
-          <label for="lv-direccion">Direccion</label>
+          <label for="lv-direccion">Dirección</label>
           <input type="text" id="lv-direccion" maxlength="200" name="direccion">
         </p>
         <p>
@@ -199,19 +199,19 @@
           <input type="text" id="lv-horario" maxlength="120" name="horario">
         </p>
         <p>
-          <label for="lv-telefono">Telefono (opcional)</label>
+          <label for="lv-telefono">Teléfono (opcional)</label>
           <input type="tel" id="lv-telefono" maxlength="20" name="telefono" autocomplete="tel">
         </p>
         <p>
           <label for="lv-whatsapp">WhatsApp (opcional)</label>
           <input type="tel" id="lv-whatsapp" maxlength="20" name="whatsapp">
         </p>
-        <p class="lv-sugerencia">Solo se publica el telefono y el WhatsApp que escriba aqui.</p>
+        <p class="lv-sugerencia">Solo se publica el teléfono y el WhatsApp que escriba aquí.</p>
 
-        <h3>Autorizacion del representante</h3>
+        <h3>Autorización del representante</h3>
         <p>Quien firma debe estar autorizado por el negocio para publicar esta ficha.</p>
-        <p>En la ficha se publica lo que escribio arriba: nombre, a que se dedica, categoria, descripcion,
-          direccion, horario, telefono y WhatsApp. El nombre y el cargo de quien autoriza no se publican.</p>
+        <p>En la ficha se publica lo que escribió arriba: nombre, a qué se dedica, categoría, descripción,
+          dirección, horario, teléfono y WhatsApp. El nombre y el cargo de quien autoriza no se publican.</p>
         <p>
           <label for="lv-rep-nombre">Nombre de quien autoriza</label>
           <input type="text" id="lv-rep-nombre" maxlength="80" name="representante" autocomplete="name">
@@ -223,10 +223,10 @@
         <p>
           <label class="formulario__casilla">
             <input type="checkbox" id="lv-autoriza" name="autoriza">
-            Autorizo la publicacion de estos datos en el directorio de acambaro.com.mx.
+            Autorizo la publicación de estos datos en el directorio de acambaro.com.mx.
           </label>
         </p>
-        <p class="lv-sugerencia">La fecha de esta autorizacion se registra al enviar. Vea el
+        <p class="lv-sugerencia">La fecha de esta autorización se registra al enviar. Vea el
           <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
         <p class="campo-trampa" aria-hidden="true">
           <label for="lv-sitio-web">No llene este campo</label>
@@ -244,7 +244,7 @@
       <a class="franja-diagnostico" href="diagnostico-expres/">
         <strong>Diagnóstico exprés gratis</strong>
         <span class="franja-diagnostico__ir">Pedirlo &rarr;</span>
-        <span class="franja-diagnostico__desc">Como te encuentran tus clientes en internet.</span>
+        <span class="franja-diagnostico__desc">Cómo te encuentran tus clientes en internet.</span>
       </a>
     </section>
 
@@ -266,8 +266,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/util.js?v=6"></script>
-  <script src="assets/js/espacios.js?v=13"></script>
-  <script src="assets/js/levantamiento.js?v=4"></script>
+  <script src="assets/js/util.js?v=7"></script>
+  <script src="assets/js/espacios.js?v=14"></script>
+  <script src="assets/js/levantamiento.js?v=5"></script>
 </body>
 </html>

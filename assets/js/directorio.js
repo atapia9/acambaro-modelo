@@ -211,7 +211,7 @@
     if (!cont) return;
     cont.innerHTML = "";
     if (!negocios.length) {
-      cont.appendChild(el("p", "dir-vacio", "Todavia no hay fichas en esta categoria."));
+      cont.appendChild(el("p", "dir-vacio", "Todavía no hay fichas en esta categoría."));
       return;
     }
     negocios
@@ -278,7 +278,7 @@
       var a = el("a", "espacios-resumen");
       a.href = "anunciar.html";
       a.appendChild(el("span", "espacios-resumen__n", "Quedan " + libres + " de " + TOPE_CATEGORIA + " lugares"));
-      a.appendChild(el("span", "espacios-resumen__cta", "Anunciar en esta categoria"));
+      a.appendChild(el("span", "espacios-resumen__cta", "Anunciar en esta categoría"));
       cont.appendChild(a);
     }
     cont.classList.toggle("es-tira", enEspacio.length < 6);
@@ -376,9 +376,9 @@
       d.appendChild(el("dd", "valor" + (claseVal ? " " + claseVal : ""), val));
       dl.appendChild(d);
     }
-    if (n.direccion) fila("Direccion", n.direccion);
+    if (n.direccion) fila("Dirección", n.direccion);
     if (n.horario) fila("Horario", n.horario);
-    if (n.telefono) fila("Telefono", n.telefono, "ficha-tel");
+    if (n.telefono) fila("Teléfono", n.telefono, "ficha-tel");
     if (n.web && /^https:\/\//.test(n.web)) {
       var dw = document.createElement("div");
       dw.appendChild(el("dt", null, "Sitio web"));
@@ -416,7 +416,7 @@
     // Solo las fichas de ejemplo llevan el aviso: una ficha real no puede decir que es ficticia.
     if (n.ficticio) {
       cont.appendChild(el("p", "nota-ficticio",
-        "Negocio de ejemplo. Los datos de esta ficha son ficticios y no corresponden a ningun negocio real de Acámbaro."));
+        "Negocio de ejemplo. Los datos de esta ficha son ficticios y no corresponden a ningún negocio real de Acámbaro."));
     }
   }
 
@@ -439,7 +439,7 @@
     var h1 = el("h1", null, n.nombre);
     if (tapado("nombre_comercial")) {
       h1.className = "dato-enmascarado";
-      h1.setAttribute("aria-label", "Nombre pendiente de aprobacion del titular; " + (n.giro || "negocio"));
+      h1.setAttribute("aria-label", "Nombre pendiente de aprobación del titular; " + (n.giro || "negocio"));
     }
     cab.appendChild(h1);
     if (n.verificacion === "sin_verificar") {
@@ -462,12 +462,12 @@
       dl.appendChild(d);
     }
     var dir = n.direccion || {};
-    fila("Direccion", direccionTexto(dir), tapado("calle") || tapado("num_exterior") || tapado("num_interior"));
+    fila("Dirección", direccionTexto(dir), tapado("calle") || tapado("num_exterior") || tapado("num_interior"));
     fila("Horario", n.horario);
-    fila("Telefono", n.telefono, tapado("telefono"), "ficha-tel");
+    fila("Teléfono", n.telefono, tapado("telefono"), "ficha-tel");
     fila("Correo", n.correo, tapado("correo"));
     fila("Sitio web", n.web, tapado("web"));
-    fila("Razon social", n.razon_social, tapado("razon_social"));
+    fila("Razón social", n.razon_social, tapado("razon_social"));
     fila("Personas que trabajan", n.estrato);
     cont.appendChild(dl);
 
@@ -592,7 +592,7 @@
       if (esCategoria) {
         var slug = slugCategoria();
         var cat = categorias.filter(function (c) { return c.slug === slug; })[0];
-        var nombreCat = cat ? cat.nombre : "Categoria";
+        var nombreCat = cat ? cat.nombre : "Categoría";
 
         var titulo = document.getElementById("cat-nombre");
         if (titulo) titulo.textContent = nombreCat;
