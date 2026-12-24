@@ -144,6 +144,33 @@ class Publicacion(unittest.TestCase):
         self.assertIsNone(f["razon_social"])
         self.assertEqual(f["direccion"]["num_interior"], M)
 
+    def test_reconoce_nombre_y_apellido(self):
+        si = [("SASTRERIA RAUL LOPEZ PEREZ", "", ""), ("Tienda Antonio González", "", ""), ("GUSTAVO GARCIA", "", ""),
+              ("LOPEZ PEREZ JUAN", "", ""), ("TALLER SR. JUAN LOPEZ", "", ""), ("SEÑORA ROSA LUNA", "", ""),
+              ("DRA. MA. TERESA DE LA CRUZ", "", ""),
+              ("TALLER JOSE CHINCHILLA", "CHINCHILLA RARO JOSE", "")]
+        no = [("ABARROTES EL SOL", "", ""), ("HILOS Y ESTAMBRES MARTIN", "", ""), ("TACOS LOPEZ", "LOPEZ RUIZ ANA", ""),
+              ("FARMACIA SAN JOSE", "", ""), ("TEMPLO SAN JUAN DE LA CRUZ", "", ""), ("PANADERIA SAN MARTIN TORRES", "", ""),
+              ("COLEGIO BENITO JUAREZ", "", ""), ("ESTETICA ROSA", "GARCIA ROSA", ""), ("", "", ""),
+              ("CENTRO DE SALUD PEDRO LOPEZ", "", "Centros de atención del sector público"),
+              ("BIBLIOTECA PUBLICA MUNICIPAL ALBERTO QUINTERO", "", ""), ("MUSEO JOSE CARDOSO", "", "")]
+        for caso in si:
+            self.assertTrue(publicar.comun.lleva_nombre_de_persona(*caso), caso)
+        for caso in no:
+            self.assertFalse(publicar.comun.lleva_nombre_de_persona(*caso), caso)
+        self.assertFalse(publicar.comun.lleva_nombre_de_persona(None, None, None))
+
+    def test_nombre_con_persona_sale_enmascarado_y_se_puede_aprobar(self):
+        self.sql("UPDATE fichas SET nombre_comercial = 'SASTRERIA RAUL LOPEZ' WHERE clee = 'EJ0000000000000003'")
+        self.generar()
+        f = self.ficha("EJ0000000000000003")
+        self.assertEqual(f["nombre"], "SAS" + M)
+        self.assertIn("nombre_comercial", f["enmascarado"])
+        self.assertNotIn("RAUL LOPEZ", self.todo_lo_publicado())
+        self.sql("UPDATE fichas SET campos_aprobados = '[\"nombre_comercial\"]' WHERE clee = 'EJ0000000000000003'")
+        self.generar()
+        self.assertEqual(self.ficha("EJ0000000000000003")["nombre"], "SASTRERIA RAUL LOPEZ")
+
     def test_sin_datos_de_contacto(self):
         self.generar()
         f = self.ficha("EJ0000000000000004")
