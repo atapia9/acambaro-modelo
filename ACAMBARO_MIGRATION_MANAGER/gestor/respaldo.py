@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import urllib.parse
+import xml.parsers.expat
 
 from . import VERSION
 from . import bitacora as _b
@@ -114,12 +115,24 @@ def urls_sitemap(xml):
 
 
 def revisar_wxr(ruta):
-    """Rechaza un WXR con DOCTYPE o ENTITY (proteccion contra XXE y expansion de entidades)."""
-    with open(str(ruta), "rb") as f:
-        cabeza = f.read(1 << 20)
-    if b"<!DOCTYPE" in cabeza or b"<!ENTITY" in cabeza:
+    """Rechaza un WXR con DOCTYPE o ENTITY (proteccion contra XXE y expansion de entidades).
+
+    Lo decide el analizador XML, no una busqueda de texto: WordPress guarda el HTML de cada entrada en CDATA y ahi
+    un «<!DOCTYPE html>» es solo contenido. Se lee el archivo completo, asi que tambien detecta un XML mal formado.
+    """
+    def prohibido(*_):
         raise ValueError("el WXR trae DOCTYPE o ENTITY: no se procesa")
-    if b"wordpress.org/export" not in cabeza:
+
+    p = xml.parsers.expat.ParserCreate()
+    p.StartDoctypeDeclHandler = prohibido
+    p.EntityDeclHandler = prohibido
+    with open(str(ruta), "rb") as f:
+        datos = f.read()
+    try:
+        p.Parse(datos, True)
+    except xml.parsers.expat.ExpatError as e:
+        raise ValueError("el WXR no es un XML valido: %s" % e)
+    if b"wordpress.org/export" not in datos:
         raise ValueError("no parece un archivo WXR de WordPress")
 
 
