@@ -138,13 +138,12 @@ esta conectado**: va a `/api/levantamiento`, el receptor propio de la VM
 sigue siendo un calculo local (`assets/js/levantamiento.js`), sin MCP; el contrato para
 conectarla esta en `docs/mcp-clasificacion-integracion.md`.
 
-### Formulario de diagnostico (sdda/diagnostico.html)
+### Diagnostico expres: una sola entrada
 
-El formulario de "Pedir la sesion" junta nombre, negocio, telefono, tamano del equipo
-y tema. **El envio esta conectado**: `assets/js/diagnostico.js` arma el lead con una
-forma fija y lo manda a `/api/diagnostico`, el mismo receptor de la VM. El contrato de
-datos y los caminos para llevarlo a un CRM estan en
-`docs/crm-diagnostico-integracion.md`.
+El Diagnostico expres se pide solo en `/diagnostico-expres/`, que abre el formulario de
+Google. `sdda/diagnostico.html` ya no tiene formulario: lleva ahi y conserva la campana
+(`assets/js/ir-a-diagnostico.js`). El formulario anterior (`assets/js/diagnostico.js`,
+`/api/diagnostico`, `docs/crm-diagnostico-integracion.md`) queda sin uso, por si se retoma.
 
 ### Al cambiar un `.js` o un `.css`
 

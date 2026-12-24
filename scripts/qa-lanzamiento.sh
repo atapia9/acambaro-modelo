@@ -41,7 +41,7 @@ done
 datos="$(curl -s -m 20 "$BASE/data/directorio.json")"
 grep -qE '"ficticio": *true|"ej-' <<<"$datos" && falla "data/directorio.json publica fichas ficticias" || ok "sin fichas ficticias publicadas"
 aviso="$(curl -s -m 20 "$BASE/aviso-de-privacidad.html")"
-for t in '20 de marzo de 2025' 'Anticorrupci' 'privacidad@acambaro.com.mx' '20 dias habiles'; do
+for t in '20 de marzo de 2025' 'Anticorrupci' 'privacidad@acambaro.com.mx' '20 días hábiles'; do
   grep -q "$t" <<<"$aviso" && ok "aviso: $t" || falla "aviso sin: $t"
 done
 

@@ -16,7 +16,6 @@ Datos clave:
 - [SDDA](https://acambaro.com.mx/sdda/): consultoría de administración y mercadotecnia en Acámbaro.
 - [Servicios y precios de SDDA](https://acambaro.com.mx/sdda/servicios.html): Diagnóstico Exprés (gratis), Consultoría 1:1 ($1,399), Diagnóstico Empresarial 360° ($2,899), Mapa de Oportunidades ($7,999), Ponencia ($6,899), Capacitación Ejecutiva y Empresarial ($8,699), Impulso Digital para PyMEs ($12,699), Taller ($19,599), Sprint ($34,699) y Acompañamiento ($17,299 al mes). Precios con IVA incluido, actualizados el 20 de diciembre de 2026.
 - [Aliados de SDDA](https://acambaro.com.mx/sdda/aliados/): herramientas de otras empresas que SDDA recomienda, instala y enseña a usar. Hoy solo [Proton](https://acambaro.com.mx/sdda/aliados/proton.html) (correo, contraseñas, archivos y VPN); SDDA es afiliado independiente.
-- [Agendar el Diagnóstico Exprés de SDDA](https://acambaro.com.mx/sdda/diagnostico.html)
 - [Anunciar un negocio](https://acambaro.com.mx/anunciar.html): alta en el directorio y espacios de anunciante.
 - [Acerca del directorio](https://acambaro.com.mx/acerca-del-directorio.html): de dónde vienen los datos (DENUE del INEGI), por qué algunos están enmascarados y cómo el titular aprueba, corrige o da de baja su ficha.
 

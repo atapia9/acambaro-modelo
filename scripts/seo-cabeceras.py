@@ -91,12 +91,7 @@ PAGINAS = {
                 oferta("Acompañamiento", 14900, "Trabajo continuo sobre el plan del Mapa, con revisión cada quince días.",
                        {"unitText": "MONTH"})]},
             migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Servicios", "/sdda/servicios.html"))]),
-    "sdda/diagnostico.html": dict(ruta="/sdda/diagnostico.html", titulo="Diagnóstico Exprés gratuito de 30 minutos — SDDA",
-        desc="Agende el diagnóstico Exprés de SDDA: 30 minutos por llamada o en persona, sin costo ni compromiso. Deje sus datos y le llamamos para agendar.",
-        ld=[{"@type": "Service", "name": "Diagnóstico Exprés de 30 minutos", "provider": SDDA_REF,
-             "description": "Conversación de 30 minutos, por llamada o en persona, para entender el negocio y decir qué conviene revisar primero.",
-             "areaServed": ORG["areaServed"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}},
-            migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Diagnóstico Exprés", "/sdda/diagnostico.html"))]),
+    # sdda/diagnostico.html solo lleva a /diagnostico-expres/ (A4): sin bloque SEO.
     "sdda/aliados/index.html": dict(ruta="/sdda/aliados/", titulo="Aliados de SDDA | Herramientas que instalamos",
         desc="Herramientas de otras empresas que SDDA recomienda, instala y le enseña a usar. Usted paga la licencia al fabricante; nosotros lo dejamos funcionando.",
         ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"))]),

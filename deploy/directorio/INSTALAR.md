@@ -107,7 +107,7 @@ ls -la /var/lib/formularios
 ```
 
 Debe responder `{"ok": true}` y los archivos `*.jsonl` deben seguir ahí, de `formularios`. Haz un envío de
-prueba en `/sdda/diagnostico.html` para confirmar que el receptor escribe con el usuario nuevo.
+prueba en `/anunciar.html` para confirmar que el receptor escribe con el usuario nuevo.
 
 ## Paso 5. Configuración del DENUE
 
