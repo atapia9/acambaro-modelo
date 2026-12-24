@@ -19,7 +19,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 ## Antes del 29 de diciembre
 
 - [ ] **M** Revisión legal del aviso de privacidad (puntos de `docs/aviso-de-privacidad-revision.md`). No condiciona el corte: decisión de Armando, 23-dic-2026
-- [ ] **M** Decisiones D1 (razón social), D2 (domicilio) y D5 (rama `PROD`)
+- [x] **M** Decisiones D1 (razón social: persona física con actividad empresarial), D2 (domicilio fiscal de Ocoyoacac) y D5 (las fichas del DENUE enmascaradas salen con el corte): 23-dic-2026, Armando
 - [ ] **M** GA4: conservación 14 meses, Google Signals apagado, medición mejorada de clics y formularios apagada, contenedor publicado
 - [ ] **M** Formulario de diagnóstico y de alta enviados de verdad; correo de Resend recibido; registro de prueba borrado
 - [ ] **M** Proton: catch-all desactivado; correo a `contraloria@acambaro.com.mx` rebota

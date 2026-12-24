@@ -84,7 +84,7 @@ revisión legal del aviso sigue pendiente y se hace en paralelo.
 | 5 | Vuelta atrás | Ensayo registrado | Hecho en 15 min o menos |
 | 6 | `main` = piloto | R-01 cerrado | Sí |
 | 7 | Datos | `amm.py audit` | 0 fichas ficticias, 0 secretos |
-| 8 | Legal | D1, D2. La revisión del aviso no condiciona el corte (decisión de Armando, 23-dic-2026) | Firmada |
+| 8 | Legal | D1, D2 (confirmadas por Armando el 23-dic-2026). La revisión del aviso no condiciona el corte (decisión de Armando, 23-dic-2026) | Firmada |
 | 9 | Formularios | Envío real de punta a punta | Correo recibido |
 | 10 | Seguridad | `audit` + encabezados | 0 hallazgos altos sin aceptar por escrito |
 
