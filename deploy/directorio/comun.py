@@ -209,7 +209,7 @@ APELLIDOS = frozenset("""
 _PERSONAJES = re.compile(
     r"\b(BENITO JUAREZ|MIGUEL HIDALGO|JOSE MARIA MORELOS|LAZARO CARDENAS|EMILIANO ZAPATA|FRANCISCO VILLA|"
     r"VICENTE GUERRERO|IGNACIO ALLENDE|FRANCISCO I MADERO|JUANA INES DE LA CRUZ|JUAN DE LA CRUZ)\b")
-_SANTOS = frozenset(("SAN", "SANTA", "SANTO", "SENOR", "SR", "SRA", "VIRGEN", "NUESTRA"))
+_SANTOS = frozenset(("SAN", "SANTA", "SANTO", "VIRGEN"))  # no SR ni SRA: son tratamientos de una persona
 _ENLACES = frozenset(("DE", "DEL", "LA", "LAS", "LOS", "Y"))
 # Actividades del DENUE cuyo nombre es el de una institucion, no el de un dueno.
 _INSTITUCIONAL = re.compile(r"SECTOR PUBLICO|RELIGIOSAS|ADMINISTRACION PUBLICA|ORGANOS LEGISLATIVOS")

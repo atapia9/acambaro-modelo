@@ -146,7 +146,8 @@ class Publicacion(unittest.TestCase):
 
     def test_reconoce_nombre_y_apellido(self):
         si = [("SASTRERIA RAUL LOPEZ PEREZ", "", ""), ("Tienda Antonio González", "", ""), ("GUSTAVO GARCIA", "", ""),
-              ("LOPEZ PEREZ JUAN", "", ""), ("DRA. MA. TERESA DE LA CRUZ", "", ""),
+              ("LOPEZ PEREZ JUAN", "", ""), ("TALLER SR. JUAN LOPEZ", "", ""), ("SEÑORA ROSA LUNA", "", ""),
+              ("DRA. MA. TERESA DE LA CRUZ", "", ""),
               ("TALLER JOSE CHINCHILLA", "CHINCHILLA RARO JOSE", "")]
         no = [("ABARROTES EL SOL", "", ""), ("HILOS Y ESTAMBRES MARTIN", "", ""), ("TACOS LOPEZ", "LOPEZ RUIZ ANA", ""),
               ("FARMACIA SAN JOSE", "", ""), ("TEMPLO SAN JUAN DE LA CRUZ", "", ""), ("PANADERIA SAN MARTIN TORRES", "", ""),
