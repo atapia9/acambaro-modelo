@@ -141,10 +141,9 @@ for u in https://piloto.acambaro.com.mx/ https://piloto.acambaro.com.mx/sdda/ ht
 
 Esperado: `200`, `200`, `200` (la raíz sigue siendo WordPress hasta el corte).
 
-**Prueba del formulario:** en el celular abre `https://sdda.acambaro.com.mx/diagnostico.html`, confirma que llegas
-a `piloto.acambaro.com.mx/sdda/diagnostico.html`, envía un registro de prueba con tu nombre y la palabra «PRUEBA», y
-comprueba que llega el aviso por correo de Resend. Borra después el registro de prueba en la VM si no quieres que
-cuente.
+**Prueba del diagnóstico y del receptor:** en el celular abre `https://sdda.acambaro.com.mx/diagnostico.html` y confirma
+que llegas a `/diagnostico-expres/` (el formulario es de Google). Para probar el receptor y el aviso de Resend, envía en
+`piloto.acambaro.com.mx/anunciar.html` un registro con la palabra «PRUEBA», confirma que llega el correo y bórralo.
 
 ---
 
