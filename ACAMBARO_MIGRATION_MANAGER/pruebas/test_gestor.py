@@ -244,6 +244,28 @@ class PruebasRespaldo(Base):
         self.assertIsNone(res["respaldo"])
         self.assertEqual(res["fallas"], 1)
 
+    def test_wxr_con_doctype_dentro_del_contenido_se_acepta(self):
+        texto = WXR.read_text(encoding="utf-8")
+        self.assertIn("<content:encoded><![CDATA[", texto)
+        bueno = pathlib.Path(self.tmp) / "bueno.xml"
+        bueno.write_text(texto.replace("<content:encoded><![CDATA[",
+                                       '<content:encoded><![CDATA[<!DOCTYPE html><!ENTITY a "b">', 1), encoding="utf-8")
+        respaldo.revisar_wxr(bueno)
+        self.assertEqual(len(extraccion.desde_wxr(bueno)["elementos"]), 6)
+
+    def test_wxr_con_doctype_real_se_rechaza(self):
+        texto = WXR.read_text(encoding="utf-8")
+        malo = pathlib.Path(self.tmp) / "doctype.xml"
+        malo.write_text(texto.replace("<rss ", '<!DOCTYPE rss SYSTEM "file:///etc/passwd">\n<rss ', 1), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            respaldo.revisar_wxr(malo)
+
+    def test_wxr_cortado_se_rechaza(self):
+        malo = pathlib.Path(self.tmp) / "cortado.xml"
+        malo.write_bytes(WXR.read_bytes()[:-200])
+        with self.assertRaises(ValueError):
+            respaldo.revisar_wxr(malo)
+
     def test_no_descarga_de_dominios_ajenos(self):
         self.assertEqual(respaldo.urls_medios('<img src="https://malo.example/x.png">', self.cfg), [])
 
