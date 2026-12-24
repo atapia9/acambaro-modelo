@@ -61,7 +61,7 @@
           // estado y mensaje: los usa /api/ficha ("baja_aplicada" o "pendiente"); los demas no los mandan.
           return { ok: true, estado: j.estado, mensaje: j.mensaje };
         }
-        if (r.status === 429) return { ok: false, error: "Ya recibimos varios envios desde aqui. Intente de nuevo en unos minutos." };
+        if (r.status === 429) return { ok: false, error: "Ya recibimos varios envíos desde aquí. Intente de nuevo en unos minutos." };
         return { ok: false, error: j.error || "No se pudo enviar." };
       });
     }).catch(function () {

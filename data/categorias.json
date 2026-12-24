@@ -5,16 +5,16 @@
       "id": "comida-y-abarrotes",
       "nombre": "Comida y abarrotes",
       "slug": "comida-y-abarrotes",
-      "descripcion_corta": "Tortillerias, panaderias, abarrotes y fruterias.",
+      "descripcion_corta": "Tortillerías, panaderías, abarrotes y fruterías.",
       "icono": null,
       "orden": 1,
       "activa": true
     },
     {
       "id": "donde-comer",
-      "nombre": "Donde comer",
+      "nombre": "Dónde comer",
       "slug": "donde-comer",
-      "descripcion_corta": "Fondas, taquerias, loncherias y restaurantes.",
+      "descripcion_corta": "Fondas, taquerías, loncherías y restaurantes.",
       "icono": null,
       "orden": 2,
       "activa": true
@@ -23,25 +23,25 @@
       "id": "talleres-y-refacciones",
       "nombre": "Talleres y refacciones",
       "slug": "talleres-y-refacciones",
-      "descripcion_corta": "Mecanicos, refaccionarias, llanteras y bicicletas.",
+      "descripcion_corta": "Mecánicos, refaccionarias, llanteras y bicicletas.",
       "icono": null,
       "orden": 3,
       "activa": true
     },
     {
       "id": "esteticas-y-barberias",
-      "nombre": "Esteticas y barberias",
+      "nombre": "Estéticas y barberías",
       "slug": "esteticas-y-barberias",
-      "descripcion_corta": "Corte de cabello, tinte, barba y unas.",
+      "descripcion_corta": "Corte de cabello, tinte, barba y uñas.",
       "icono": null,
       "orden": 4,
       "activa": true
     },
     {
       "id": "ferreterias-y-material",
-      "nombre": "Ferreterias y material",
+      "nombre": "Ferreterías y material",
       "slug": "ferreterias-y-material",
-      "descripcion_corta": "Material electrico, plomeria, pintura y herramienta.",
+      "descripcion_corta": "Material eléctrico, plomería, pintura y herramienta.",
       "icono": null,
       "orden": 5,
       "activa": true
@@ -68,7 +68,7 @@
       "id": "mascotas-y-veterinarias",
       "nombre": "Mascotas y veterinarias",
       "slug": "mascotas-y-veterinarias",
-      "descripcion_corta": "Consulta, vacunas, bano y estetica canina.",
+      "descripcion_corta": "Consulta, vacunas, baño y estética canina.",
       "icono": null,
       "orden": 8,
       "activa": true
@@ -95,7 +95,7 @@
       "id": "servicios-profesionales",
       "nombre": "Servicios profesionales",
       "slug": "servicios-profesionales",
-      "descripcion_corta": "Consultoria, contadores, abogados y diseno.",
+      "descripcion_corta": "Consultoría, contadores, abogados y diseño.",
       "icono": null,
       "orden": 11,
       "activa": true

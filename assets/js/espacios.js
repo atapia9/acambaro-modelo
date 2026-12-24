@@ -133,7 +133,7 @@
         var resto = tarjetas.slice(LIMITE_MOVIL);
         var ver = el("button", "espacios-ver-mas");
         ver.type = "button";
-        ver.textContent = "Ver los demas (" + resto.length + ")";
+        ver.textContent = "Ver los demás (" + resto.length + ")";
         ver.addEventListener("click", function () {
           resto.forEach(function (t) { cont.insertBefore(t, ver); });
           ver.parentNode.removeChild(ver);

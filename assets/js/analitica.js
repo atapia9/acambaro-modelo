@@ -213,7 +213,7 @@
     aviso.className = "aviso-cookies";
     aviso.setAttribute("role", "dialog");
     aviso.setAttribute("aria-live", "polite");
-    aviso.setAttribute("aria-label", "Preferencias de medicion");
+    aviso.setAttribute("aria-label", "Preferencias de medición");
 
     var p = document.createElement("p");
     p.textContent = "¿Nos permites medir tu visita con Google Analytics? Usa cookies de Google para " +
