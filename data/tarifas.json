@@ -1,5 +1,5 @@
 {
-  "_comentario": "Precios de los espacios de anunciante. Mientras un renglon tenga estado 'supuesto', anunciar.html lo pinta con la marca 'precio de prueba'. Si 'precio' es null, se muestra 'por definir'. NO se ha confirmado ninguna de estas cifras.",
+  "_comentario": "Precios de los espacios de anunciante. Mientras un renglon tenga estado 'supuesto', anunciar.html lo pinta con la marca 'precio de prueba'. Si 'precio' es null, se muestra 'por definir'. Tarifas confirmadas por Armando el 23-dic-2026, con IVA incluido.",
   "moneda": "MXN",
   "tarifas": [
     {
@@ -7,32 +7,32 @@
       "nivel": "Portada",
       "nombre": "Espacio en portada (1 de 12)",
       "periodo": "mensual",
-      "precio": 1800,
-      "estado": "supuesto"
+      "precio": 1799,
+      "estado": "firme"
     },
     {
       "id": "portada-anual",
       "nivel": "Portada",
       "nombre": "Espacio en portada (1 de 12)",
       "periodo": "anual",
-      "precio": 18000,
-      "estado": "supuesto"
+      "precio": 17999,
+      "estado": "firme"
     },
     {
       "id": "categoria-mensual",
       "nivel": "Categoria",
       "nombre": "Espacio en categoria (hasta 12 por categoria)",
       "periodo": "mensual",
-      "precio": 600,
-      "estado": "supuesto"
+      "precio": 599,
+      "estado": "firme"
     },
     {
       "id": "categoria-anual",
       "nivel": "Categoria",
       "nombre": "Espacio en categoria (hasta 12 por categoria)",
       "periodo": "anual",
-      "precio": null,
-      "estado": "por definir"
+      "precio": 5999,
+      "estado": "firme"
     },
     {
       "id": "ficha-basica",

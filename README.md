@@ -39,7 +39,7 @@ junto con el plan de diseno.
 > negocio real de Acámbaro; se muestran con la etiqueta **"Negocio de ejemplo"** y
 > sus telefonos son ceros. Un negocio con `"ficticio": false` es real y se publica
 > solo con la autorizacion de su representante. Los precios de `data/tarifas.json`
-> marcados como `"supuesto"` son de prueba, no son una oferta.
+> incluyen IVA (confirmados el 23-dic-2026); los marcados como `"supuesto"` serian de prueba.
 
 ---
 

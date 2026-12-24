@@ -171,7 +171,7 @@
         } else if (Number(t.precio) === 0) {
           tdP.textContent = "Gratis";
         } else {
-          tdP.textContent = "$" + Number(t.precio).toLocaleString("es-MX") + " " + (data.moneda || "");
+          tdP.textContent = "$" + Number(t.precio).toLocaleString("es-MX"); // moneda e IVA: los dice anunciar.html
         }
         // Mientras el precio sea "supuesto": marca visible de precio de prueba.
         if (t.estado === "supuesto") {
