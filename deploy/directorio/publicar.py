@@ -95,10 +95,12 @@ def _lista(texto):
 
 
 def nombre_parece_de_persona(f):
-    """D5: el DENUE usa como nombre del negocio el de su dueno (persona fisica)."""
-    if not f["persona_fisica_probable"] or not f["razon_social"]:
+    """D5: el nombre del negocio es el de su dueno (persona fisica) o lleva su nombre y apellido."""
+    if not f["persona_fisica_probable"]:
         return False
-    return comun.normalizar(f["nombre_comercial"]) == comun.normalizar(f["razon_social"])
+    if f["razon_social"] and comun.normalizar(f["nombre_comercial"]) == comun.normalizar(f["razon_social"]):
+        return True
+    return comun.lleva_nombre_de_persona(f["nombre_comercial"], f["razon_social"], f["actividad"])
 
 
 def se_publica(f):
