@@ -13,12 +13,14 @@ CRITERIOS = [
     "Bucle de redirecciones entre el sitio nuevo y WordPress.com que no se corrige en 15 minutos.",
     "Los formularios (/api/diagnostico, /api/levantamiento) fallan y no se corrigen en 30 minutos.",
     "El correo @acambaro.com.mx deja de recibirse (MX, SPF o DKIM alterados).",
-    "Se publica por error un dato personal o una ficha sin autorizacion y no se puede retirar en 15 minutos.",
+    "Se publica por error un dato que debia ir enmascarado, o una ficha que su dueno pidio retirar, y no se puede "
+    "quitar en 15 minutos (las fichas del DENUE enmascaradas no cuentan).",
 ]
 
 PASOS = [
     "1. WordPress.com -> Dominios -> acambaro.com.mx -> Registros DNS: borrar el A de @ que apunta a la VM "
-    "(no borrar www: ya existia). WordPress.com restituye sus A.",
+    "(no borrar www: ya existia). WordPress.com restituye sus A. No empezar por 'Restaurar registros A por defecto': "
+    "podria borrar sdda y piloto (PLAN_ROLLBACK.md, seccion 3).",
     "2. WordPress.com -> Dominios: volver a marcar acambaro.com.mx como dominio principal del sitio.",
     "3. VM (opcional, si se quiere volver al Caddyfile del piloto): sudo cp /etc/caddy/Caddyfile.piloto.bak "
     "/etc/caddy/Caddyfile && sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy",

@@ -337,6 +337,13 @@ class PruebasTransformacion(Base):
         self.assertIn("/feed/", por)
         self.assertIn("/category/noticias/", por)
 
+    def test_c6_diagnostico_expres_va_a_su_pagina(self):
+        ruta = "/2026/11/25/diagnostico-expres/"
+        accion, destino, codigo, _ = transformacion.decidir({"ruta": ruta, "tipo": "post"}, copy.deepcopy(C.POR_OMISION))
+        self.assertEqual((accion, destino, codigo), ("transformar", "/diagnostico-expres/", 301))
+        caddy = (C.RAIZ_REPO / "deploy" / "caddy" / "sitio.caddy").read_text(encoding="utf-8")
+        self.assertIn("@diagnosticoViejo path /2026/11/25/diagnostico-expres ", caddy)
+
     def test_migrar_entradas_true_da_301_al_blog(self):
         self.cfg["migrar_entradas"] = True
         self.cadena()
