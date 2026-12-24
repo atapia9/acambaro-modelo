@@ -17,7 +17,10 @@ El Migration Manager **no ejecuta** ningún paso de este plan: solo comprueba el
 | 3 | Bucle de redirecciones entre el sitio nuevo y WordPress.com | 15 minutos |
 | 4 | Los formularios fallan (sin guardar o sin aviso por correo) | 30 minutos |
 | 5 | El correo `@acambaro.com.mx` deja de llegar | Inmediato |
-| 6 | Se publica por error un dato personal o una ficha sin autorización y no se puede retirar | 15 minutos |
+| 6 | Se publica por error un dato que debía ir enmascarado, o una ficha que su dueño pidió retirar, y no se puede quitar | 15 minutos |
+
+Las fichas del DENUE enmascaradas no activan el criterio 6: Armando decidió el 23 de diciembre de 2026 que salen a
+producción aunque el dueño no las haya autorizado.
 
 Quién decide: la persona responsable del corte. Si no está, cualquiera con acceso a WordPress.com aplica el
 paso 1 de §3, que basta por sí solo.
