@@ -12,15 +12,15 @@ Comprobación automática: `scripts/qa-lanzamiento.sh [url]`.
 | `piloto.acambaro.com.mx` inaccesible | Responde 200 con HSTS, CSP y `X-Robots-Tag: noindex`; `robots.txt` y `sitemap.xml` también. Fue una limitación de la herramienta del auditor. |
 | Producción sin aviso de privacidad | WordPress ya tiene `/aviso-de-privacidad/` (26-nov) y `/contacto/` lo enlaza. |
 | Migración a Netlify o Cloudflare Pages (`_headers`, `_redirects`) | El sitio corre en la VM con Caddy: encabezados y redirecciones van en `deploy/caddy/sitio.caddy`. |
-| Responsable: «Servicios Digitales de Acámbaro, S.A.S.» | Los avisos publicados el 25 y 26-nov nombran a una persona física con actividad empresarial. **Por decidir (D1).** La página `/about/` actual sí dice S.A.S. |
+| Responsable: «Servicios Digitales de Acámbaro, S.A.S.» | Los avisos publicados el 25 y 26-nov nombran a una persona física con actividad empresarial. **Decidido (D1, 23-dic-2026): persona física.** La página `/about/` actual sí dice S.A.S. |
 
 ## Decisiones que faltan
 
-- **D1. Razón social.** ¿Existe la S.A.S.? Se usó la persona física, como en los avisos publicados. Si es la S.A.S., cambiar aviso, pie de todas las páginas y aviso del Diagnóstico exprés, con su domicilio.
-- **D2. Domicilio.** Se usó el domicilio fiscal ya publicado en el aviso del Diagnóstico exprés (Ocoyoacac). Confirmar.
+- **D1. Razón social: resuelta (23-dic-2026).** Persona física con actividad empresarial, con el nombre legal de Armando. El aviso ya lo dice así.
+- **D2. Domicilio.** Se usó el domicilio fiscal ya publicado en el aviso del Diagnóstico exprés (Ocoyoacac). **Confirmado por Armando el 23-dic-2026.**
 - **D3. Entradas del blog: resuelta (2-dic). No se migran.** Mientras exista la regla de transición de `sitio.caddy`, sus enlaces siguen yendo a WordPress.com; si se quita la regla o se cierra ese sitio, darán 404.
 - **D4. Precios** de `data/tarifas.json`: siguen marcados «precio de prueba». Confirmar o dejar «por definir».
-- **D5. Rama `PROD` (DENUE).** Publica fichas sin autorización previa. La auditoría pide autorización documentada por negocio (§5 y batería 2). Resolver con la revisión legal antes de fusionar; esta rama toca los mismos archivos, así que habrá conflictos al unirlas.
+- **D5. Rama `PROD` (DENUE): resuelta (23-dic-2026).** Las fichas enmascaradas salen con el corte, sin esperar la revisión legal. Lo que decía: publica fichas sin autorización previa. La auditoría pide autorización documentada por negocio (§5 y batería 2). Resolver con la revisión legal antes de fusionar; esta rama toca los mismos archivos, así que habrá conflictos al unirlas.
 
 ## Calendario
 
@@ -35,7 +35,7 @@ Estado: ✅ hecho y publicado en el piloto · ⬜ pendiente. «Tú»: requiere a
 | ✅ | Aviso: ley del 20-mar-2025, responsable, domicilio, finalidades necesarias y adicionales, ARCO, SABG | Claude |
 | ✅ | Deslinde del Gobierno Municipal y enlaces legales en los pies | Claude |
 | ⬜ | Revisión legal del aviso (puntos de `docs/aviso-de-privacidad-revision.md`; transferencias, art. 35) | Tú |
-| ⬜ | Decidir D1, D2 y D5 | Tú |
+| ✅ | Decidir D1, D2 y D5 (23-dic-2026) | Tú |
 | ✅ | Publicado en el piloto (fusionado a `main`) | Claude, autorizado |
 
 ### Fase 2 · 10–16 dic · Redirecciones, encabezados y correo
