@@ -37,8 +37,9 @@ entradas del blog (decisión D3). Detalle por elemento: `MAPA_MIGRACION_WORDPRES
 | 7. Seguimiento | 30 dic – 15 ene | 404, redirecciones, correo, Search Console, GA4 | Tú / Claude | `amm.py validate --base https://acambaro.com.mx` |
 | 8. Retiro de WordPress | después del 31 ene | Decidir cada entrada; quitar la regla 5; `/feed/` → `/blog/feed.xml` | Tú | `MAPA_MIGRACION_WORDPRESS.md` §6 |
 
-El directorio del DENUE **no forma parte de este corte**. Va después de la revisión legal, con su propia
-instalación (`deploy/directorio/INSTALAR.md`) y publicando solo lo revisado.
+Las fichas del DENUE, enmascaradas, **sí salen con este corte**, aunque el aviso de privacidad definitivo no esté
+liberado (decisión de Armando, 23-dic-2026). Ya están instaladas en la VM (`deploy/directorio/INSTALAR.md`). La
+revisión legal del aviso sigue pendiente y se hace en paralelo.
 
 ## 4. Antes del lanzamiento
 
@@ -83,7 +84,7 @@ instalación (`deploy/directorio/INSTALAR.md`) y publicando solo lo revisado.
 | 5 | Vuelta atrás | Ensayo registrado | Hecho en 15 min o menos |
 | 6 | `main` = piloto | R-01 cerrado | Sí |
 | 7 | Datos | `amm.py audit` | 0 fichas ficticias, 0 secretos |
-| 8 | Legal | Revisión del aviso, D1, D2 | Firmada |
+| 8 | Legal | D1, D2. La revisión del aviso no condiciona el corte (decisión de Armando, 23-dic-2026) | Firmada |
 | 9 | Formularios | Envío real de punta a punta | Correo recibido |
 | 10 | Seguridad | `audit` + encabezados | 0 hallazgos altos sin aceptar por escrito |
 
