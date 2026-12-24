@@ -1,5 +1,5 @@
 {
-  "_comentario": "Precios de los espacios de anunciante. Mientras un renglon tenga estado 'supuesto', anunciar.html lo pinta con la marca 'precio de prueba'. Si 'precio' es null, se muestra 'por definir'. Tarifas confirmadas por Armando el 23-dic-2026, con IVA incluido; falta la anual por categoria.",
+  "_comentario": "Precios de los espacios de anunciante. Mientras un renglon tenga estado 'supuesto', anunciar.html lo pinta con la marca 'precio de prueba'. Si 'precio' es null, se muestra 'por definir'. Tarifas confirmadas por Armando el 23-dic-2026, con IVA incluido.",
   "moneda": "MXN",
   "tarifas": [
     {
@@ -31,8 +31,8 @@
       "nivel": "Categoria",
       "nombre": "Espacio en categoria (hasta 12 por categoria)",
       "periodo": "anual",
-      "precio": null,
-      "estado": "por definir"
+      "precio": 5999,
+      "estado": "firme"
     },
     {
       "id": "ficha-basica",
