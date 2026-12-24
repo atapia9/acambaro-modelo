@@ -39,10 +39,15 @@ paso 1 de §3, que basta por sí solo.
 ## 3. Procedimiento (meta: 15 minutos)
 
 1. **DNS (lo que de verdad revierte):** WordPress.com → Dominios → `acambaro.com.mx` → Registros DNS: borrar el
-   registro A de `@` que apunta a 35.209.123.194. WordPress.com restituye sus A (por comprobar).
+   registro A de `@` que apunta a 35.209.123.194. WordPress.com restituye sus A, según su guía oficial y su
+   asistente de soporte (consulta del 24-dic-2026); en la raíz no se ha probado.
+   **No empezar por «Restaurar registros A por defecto»:** la guía dice que quita los A personalizados y no aclara qué
+   pasa con los subdominios, así que podría borrar `sdda` y `piloto`. Usarla solo si, al borrar el A de `@`, los de
+   WordPress.com no vuelven; después, reponer lo que falte según la captura del DNS.
    No tocar `www` (ya existía y el comodín depende de él), MX, TXT, CNAME de Resend ni verificaciones.
    Comprobar con `bash deploy/dns/capturar.sh`: debe decir IGUAL.
-2. **WordPress.com:** Dominios → volver a marcar `acambaro.com.mx` como dominio principal del sitio.
+2. **WordPress.com:** Mejoras → Dominios → «Dirección principal del sitio» → elegir `acambaro.com.mx` →
+   «Establecer como principal».
 3. **VM (opcional):** dejar el Caddyfile del piloto:
 
    ```bash
