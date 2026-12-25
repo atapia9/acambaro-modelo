@@ -1,6 +1,6 @@
 # Plan de migración y lanzamiento
 
-**Fecha:** 10 de diciembre de 2026. **Corte previsto:** 30 de diciembre de 2026, desde las 12:00 (centro de México). **Go / No-Go:** 29 de diciembre de 2026. **Fecha alterna:** 8 de enero de 2027.
+**Fecha:** 10 de diciembre de 2026. **Corte previsto:** 30 de diciembre de 2026, desde las 12:00 (centro de México). **Go / No-Go:** 30 de diciembre de 2026, 09:30, antes del corte. **Fecha alterna:** 8 de enero de 2027.
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Este plan ordena lo que ya existe; no lo sustituye. Pasos técnicos del corte: `deploy/CORTE-PRODUCCION.md`.
@@ -30,9 +30,9 @@ entradas del blog (decisión D3). Detalle por elemento: `MAPA_MIGRACION_WORDPRES
 | 0. Alinear | 10–13 dic | Fusionar esta rama a `main` (R-01 ya cerrado: PR #17 y #18 fusionados el 8 y 9-dic) | Tú (revisión) / Claude | PR |
 | 1. Preparar | 14–23 dic | Lighthouse y accesibilidad, monitoreo de disponibilidad, respaldo fuera de la VM | Claude / Tú | `amm.py audit`, `prelaunch` |
 | 2. Ensayar | 23 dic (tarde) | Ensayo de la vuelta atrás con `sdda` (`PLAN_ROLLBACK.md` §4) | Tú + Claude | `amm.py rollback` |
-| 3. Decidir | antes del 29 dic | Revisión legal; D1, D2, D5; GA4 | Tú | — |
-| 4. Congelar y respaldar | 28 dic | Congelamiento de `main`; WXR y respaldo verificado; TTL 300 s | Tú (exportar) / Claude (verificar) | `amm.py backup --ejecutar --wxr` |
-| 5. Go / No-Go | 29 dic | `CHECKLIST_PRELANZAMIENTO.md` completa | Tú | `amm.py prelaunch --con-qa`, `report` |
+| 3. Decidir | antes del 30 dic | Revisión legal; D1, D2, D5; GA4 | Tú | — |
+| 4. Congelar y respaldar | 27 dic, 20:00 | Congelamiento de `main`; WXR y respaldo verificado (hechos el 24 dic; repetir si se edita WordPress antes del corte); TTL 300 s | Tú (exportar) / Claude (verificar) | `amm.py backup --ejecutar --wxr` |
+| 5. Go / No-Go | 30 dic, 09:30 | `CHECKLIST_PRELANZAMIENTO.md` completa | Tú | `amm.py prelaunch --con-qa`, `report` |
 | 6. Corte | 30 dic, desde las 12:00 | `deploy/CORTE-PRODUCCION.md`, pasos 1 a 5 | Tú | `amm.py prelaunch --fase despues` |
 | 7. Seguimiento | 30 dic – 15 ene | 404, redirecciones, correo, Search Console, GA4 | Tú / Claude | `amm.py validate --base https://acambaro.com.mx` |
 | 8. Retiro de WordPress | después del 31 ene | Decidir cada entrada; quitar la regla 5; `/feed/` → `/blog/feed.xml` | Tú | `MAPA_MIGRACION_WORDPRESS.md` §6 |
@@ -43,7 +43,7 @@ revisión legal del aviso sigue pendiente y se hace en paralelo.
 
 ## 4. Antes del lanzamiento
 
-- **Congelamiento:** desde el 28-dic solo entran a `main` correcciones aprobadas para el corte.
+- **Congelamiento:** desde el 27-dic a las 20:00 solo entran a `main` correcciones aprobadas para el corte.
 - **Respaldo completo:** WXR exportado en WordPress.com (Herramientas → Exportar), luego
   `amm.py backup --ejecutar --wxr <archivo>` y `amm.py backup --verificar`. Copiar la carpeta a un segundo lugar
   (disco externo o Drive). En la VM: `Caddyfile.piloto.bak` lo crea el paso 2 del corte.
@@ -71,7 +71,7 @@ revisión legal del aviso sigue pendiente y se hace en paralelo.
 - **Rendimiento:** Lighthouse móvil a la semana.
 - **Registros:** `scripts/estadisticas-eventos.sh 7` y GA4 en tiempo real.
 
-## 7. Criterios Go / No-Go (29 de diciembre)
+## 7. Criterios Go / No-Go (30 de diciembre, 09:30)
 
 **GO solo si se cumplen todos.** Un solo NO-GO pospone el corte; la fecha alternativa propuesta es el 8 de enero de 2027.
 

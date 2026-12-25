@@ -68,7 +68,7 @@ paso 1 de §3, que basta por sí solo.
    Debe decir «apunta a WordPress.com». Además `scripts/qa-lanzamiento.sh` (piloto) sin fallas y un correo de prueba recibido.
 6. **Registrar** en `deploy/ESTADO.md`: hora de inicio y fin, criterio que se activó, causa y siguiente fecha.
 
-## 4. Ensayo (23 de diciembre, antes del Go / No-Go del 29)
+## 4. Ensayo (23 de diciembre, antes del Go / No-Go del 30)
 
 El ensayo prueba los mismos movimientos sin tocar el dominio principal ni el atajo `sdda` (que ya está en
 tarjetas y QR). Usa un subdominio desechable, `ensayo.acambaro.com.mx`.
