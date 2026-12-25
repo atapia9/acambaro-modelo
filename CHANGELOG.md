@@ -4,6 +4,13 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2026-12-25 · rama `docs/fechas-congelamiento-go-no-go`
+
+### Cambiado
+
+- Fechas movidas por Armando: el congelamiento de `main` pasa del 28 al 27 de diciembre, 20:00, y el Go / No-Go, del 29
+  al 30 de diciembre, 09:30. El corte sigue el 30 desde las 12:00. Solo documentación; el sitio no cambia.
+
 ## 2026-12-20 · rama `docs/a9-fichas-ficticias`
 
 ### Corregido

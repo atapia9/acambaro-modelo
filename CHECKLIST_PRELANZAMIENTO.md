@@ -1,6 +1,6 @@
 # Checklist de prelanzamiento
 
-**Corte:** 30 de diciembre de 2026, desde las 12:00 · **Go / No-Go:** 29 de diciembre de 2026.
+**Corte:** 30 de diciembre de 2026, desde las 12:00 · **Go / No-Go:** 30 de diciembre de 2026, 09:30, antes del corte.
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
 Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Criterios y umbrales: `PLAN_MIGRACION.md` §7.
@@ -16,14 +16,14 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [x] **M** Instantánea programada del disco de la VM, o copia diaria de `/var/lib/formularios` fuera de la VM (R-08): copia diaria, 20-dic-2026, Armando
 - [ ] **M** Ensayo de la vuelta atrás con `ensayo.acambaro.com.mx` en 15 minutos o menos (`PLAN_ROLLBACK.md` §4)
 
-## Antes del 29 de diciembre
+## Antes del Go / No-Go (30 de diciembre, 09:30)
 
 - [ ] **M** Revisión legal del aviso de privacidad (puntos de `docs/aviso-de-privacidad-revision.md`). No condiciona el corte: decisión de Armando, 23-dic-2026
 - [x] **M** Decisiones D1 (razón social: persona física con actividad empresarial), D2 (domicilio fiscal de Ocoyoacac) y D5 (las fichas del DENUE enmascaradas salen con el corte): 23-dic-2026, Armando
 - [ ] **M** GA4: conservación 14 meses, Google Signals apagado, medición mejorada de clics y formularios apagada, contenedor publicado
 - [ ] **M** Formulario de diagnóstico y de alta enviados de verdad; correo de Resend recibido; registro de prueba borrado
 - [ ] **M** Proton: catch-all desactivado; correo a `contraloria@acambaro.com.mx` rebota
-- [ ] **M** 28-dic: declarar el congelamiento de `main`
+- [ ] **M** 27-dic, 20:00: declarar el congelamiento de `main`
 - [ ] **M** 28-dic: exportar el WXR (WordPress.com → Herramientas → Exportar → todo el contenido)
 - [ ] **A** `amm.py backup --ejecutar --wxr <archivo.xml>`: 0 faltantes
 - [ ] **A** `amm.py backup --verificar`: integridad correcta
