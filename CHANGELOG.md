@@ -9,7 +9,8 @@ Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroali
 ### Cambiado
 
 - Fechas movidas por Armando: el congelamiento de `main` pasa del 28 al 27 de diciembre, 20:00, y el Go / No-Go, del 29
-  al 30 de diciembre, 09:30. El corte sigue el 30 desde las 12:00. Solo documentación; el sitio no cambia.
+  al 30 de diciembre, 09:30. El corte sigue el 30 desde las 12:00. La exportación
+  del WXR consta como hecha y verificada el 24 de diciembre (R-03). Solo documentación; el sitio no cambia.
 
 ## 2026-12-20 · rama `docs/a9-fichas-ficticias`
 

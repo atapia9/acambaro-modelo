@@ -24,7 +24,7 @@ Marcar con fecha y quién. **A** = lo comprueba `amm.py` · **M** = manual. Crit
 - [ ] **M** Formulario de diagnóstico y de alta enviados de verdad; correo de Resend recibido; registro de prueba borrado
 - [ ] **M** Proton: catch-all desactivado; correo a `contraloria@acambaro.com.mx` rebota
 - [ ] **M** 27-dic, 20:00: declarar el congelamiento de `main`
-- [ ] **M** 28-dic: exportar el WXR (WordPress.com → Herramientas → Exportar → todo el contenido)
+- [x] **M** Exportar el WXR (WordPress.com → Herramientas → Exportar → todo el contenido): 24-dic-2026, Armando; repetir si se edita WordPress antes del corte
 - [ ] **A** `amm.py backup --ejecutar --wxr <archivo.xml>`: 0 faltantes
 - [ ] **A** `amm.py backup --verificar`: integridad correcta
 - [ ] **M** Copiar la carpeta del respaldo fuera de la Mac (disco externo o Drive privado)
