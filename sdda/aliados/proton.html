@@ -33,6 +33,57 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://acambaro.com.mx/#organizacion",
+   "name": "Acambaro.com.mx",
+   "alternateName": [
+    "acambaro.com.mx",
+    "Directorio de Acámbaro"
+   ],
+   "url": "https://acambaro.com.mx/",
+   "logo": "https://acambaro.com.mx/assets/img/apple-touch-icon.png",
+   "email": "ceo@acambaro.com.mx",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Acámbaro",
+    "addressRegion": "Guanajuato",
+    "addressCountry": "MX"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Acámbaro, Guanajuato"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@AcambaroComMX",
+    "https://www.facebook.com/acambaroguanajuatomexico/",
+    "https://www.linkedin.com/company/acambaro-com-mx/",
+    "https://www.instagram.com/acambarocommx/"
+   ]
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://acambaro.com.mx/sdda/#sdda",
+   "name": "SDDA — Servicios Digitales de Acámbaro",
+   "alternateName": "SDDA",
+   "url": "https://acambaro.com.mx/sdda/",
+   "image": "https://acambaro.com.mx/assets/img/og-acambaro.png",
+   "parentOrganization": {
+    "@id": "https://acambaro.com.mx/#organizacion"
+   },
+   "description": "Consultoría de administración y mercadotecnia para dueños de negocios de 5 a 50 personas.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Acámbaro",
+    "addressRegion": "Guanajuato",
+    "addressCountry": "MX"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Acámbaro, Guanajuato"
+   },
+   "email": "ceo@acambaro.com.mx"
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -58,6 +109,72 @@
      "position": 4,
      "name": "Proton",
      "item": "https://acambaro.com.mx/sdda/aliados/proton.html"
+    }
+   ]
+  },
+  {
+   "@type": "OfferCatalog",
+   "name": "Paquetes de SDDA con Proton",
+   "provider": {
+    "@id": "https://acambaro.com.mx/sdda/#sdda"
+   },
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "price": "2099",
+     "priceCurrency": "MXN",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Arranque seguro",
+      "description": "Una persona y un producto de Proton: elegir el plan, instalar en celular y computadora, pasar contraseñas o correo y guía impresa.",
+      "provider": {
+       "@id": "https://acambaro.com.mx/sdda/#sdda"
+      }
+     },
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": 2099,
+      "priceCurrency": "MXN",
+      "valueAddedTaxIncluded": true
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": "4199",
+     "priceCurrency": "MXN",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Correo con el nombre de su negocio",
+      "description": "Dominio propio en Proton Mail, migración de correos y contactos, firma, alias, filtros y una hora de capacitación. Hasta 3 buzones.",
+      "provider": {
+       "@id": "https://acambaro.com.mx/sdda/#sdda"
+      }
+     },
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": 4199,
+      "priceCurrency": "MXN",
+      "valueAddedTaxIncluded": true
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": "7699",
+     "priceCurrency": "MXN",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Negocio bajo llave",
+      "description": "Plan de Proton para el equipo, correo, contraseñas compartidas, nube y VPN, capacitación por persona y revisión a los 30 días. Hasta 3 personas.",
+      "provider": {
+       "@id": "https://acambaro.com.mx/sdda/#sdda"
+      }
+     },
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": 7699,
+      "priceCurrency": "MXN",
+      "valueAddedTaxIncluded": true
+     }
     }
    ]
   },
@@ -356,7 +473,7 @@
             <li>Pasar sus contraseñas o su correo anterior a Proton</li>
             <li>Guía impresa de una página con lo básico</li>
           </ul>
-          <p><strong>Servicio SDDA:</strong> se lo decimos antes de empezar</p>
+          <p><strong>Servicio SDDA:</strong> $2,099 con IVA incluido</p>
           <p><strong>Proton:</strong> Plan gratis o el que elija</p>
         </div>
         <div class="servicio">
@@ -368,7 +485,7 @@
             <li>Firma, alias y filtros listos</li>
             <li>Una hora de capacitación</li>
           </ul>
-          <p><strong>Servicio SDDA:</strong> se lo decimos antes de empezar</p>
+          <p><strong>Servicio SDDA:</strong> $4,199 con IVA incluido, hasta 3 buzones. Cada buzón adicional, $699</p>
           <p><strong>Proton:</strong> Mail Plus (una persona) o Mail Essentials (por persona, para equipos)</p>
         </div>
         <div class="servicio">
@@ -381,7 +498,7 @@
             <li>Capacitación para cada persona</li>
             <li>Revisión a los 30 días para resolver dudas</li>
           </ul>
-          <p><strong>Servicio SDDA:</strong> se lo decimos antes de empezar</p>
+          <p><strong>Servicio SDDA:</strong> $7,699 con IVA incluido, hasta 3 personas. Cada persona adicional, $699</p>
           <p><strong>Proton:</strong> Según el plan y el número de personas</p>
         </div>
         <!-- ALIADOS: fin paquetes -->

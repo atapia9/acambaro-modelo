@@ -4,6 +4,16 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2026-12-26 · rama `precios-paquetes-proton`
+
+### Cambiado
+
+- **Precios SDDA de los paquetes de Proton** (decisión de Armando del 26 de diciembre de 2026: IVA incluido,
+  terminación 99, como la v0.4 del catálogo y sujeto al visto bueno del contador, BF-1): Arranque seguro $2,099;
+  Correo con el nombre de su negocio $4,199, hasta 3 buzones; Negocio bajo llave $7,699, hasta 3 personas; $699 por
+  buzón o persona adicional. Cambia `data/proton.json`, `sdda/aliados/proton.html` y su JSON-LD (`OfferCatalog` con
+  IVA incluido en `scripts/seo-cabeceras.py`). Las licencias de Proton se siguen pagando aparte a Proton.
+
 ## 2026-12-25 · rama `docs/fechas-congelamiento-go-no-go`
 
 ### Cambiado
