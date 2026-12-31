@@ -37,6 +37,8 @@ def oferta(nombre, precio, desc, extra=None):
                                    "valueAddedTaxIncluded": False, **(extra or {})}
     return o
 
+IVA_INCL = {"valueAddedTaxIncluded": True}
+
 def preguntas(archivo):
     faq = json.loads((RAIZ / "data" / archivo).read_text())["faq"]
     return {"@type": "FAQPage", "mainEntity": [
@@ -95,11 +97,15 @@ PAGINAS = {
     "sdda/aliados/index.html": dict(ruta="/sdda/aliados/", titulo="Aliados de SDDA | Herramientas que instalamos",
         desc="Herramientas de otras empresas que SDDA recomienda, instala y le enseña a usar. Usted paga la licencia al fabricante; nosotros lo dejamos funcionando.",
         ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"))]),
-    # Sin Product ni precios: los productos de Proton no son de SDDA. Los paquetes de SDDA se
-    # agregan como servicios cuando tengan precio (hoy sin definir).
+    # Sin Product de Proton: sus productos no son de SDDA. Solo los paquetes de servicio de SDDA llevan
+    # Offer, con IVA incluido (decisión de Armando, 26 dic 2026).
     "sdda/aliados/proton.html": dict(ruta="/sdda/aliados/proton.html", titulo="Proton con SDDA | Correo y contraseñas seguros",
         desc="Correo, contraseñas, archivos y conexión protegidos con Proton, instalados y explicados por SDDA en Acámbaro. Usted paga a Proton; nosotros se lo dejamos funcionando.",
         ld=[migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Aliados", "/sdda/aliados/"), ("Proton", "/sdda/aliados/proton.html")),
+            {"@type": "OfferCatalog", "name": "Paquetes de SDDA con Proton", "provider": SDDA_REF, "itemListElement": [
+                oferta("Arranque seguro", 2099, "Una persona y un producto de Proton: elegir el plan, instalar en celular y computadora, pasar contraseñas o correo y guía impresa.", IVA_INCL),
+                oferta("Correo con el nombre de su negocio", 4199, "Dominio propio en Proton Mail, migración de correos y contactos, firma, alias, filtros y una hora de capacitación. Hasta 3 buzones.", IVA_INCL),
+                oferta("Negocio bajo llave", 7699, "Plan de Proton para el equipo, correo, contraseñas compartidas, nube y VPN, capacitación por persona y revisión a los 30 días. Hasta 3 personas.", IVA_INCL)]},
             preguntas("proton.json")]),
     "citas/index.html": dict(ruta="/citas/", titulo=None, desc=None,
         ld=[SDDA, migas(("Inicio", "/"), ("SDDA", "/sdda/"), ("Agendar una cita", "/citas/"))]),

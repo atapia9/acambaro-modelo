@@ -39,8 +39,8 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
   `deploy/caddy/sitio.caddy`. La CSP permite solo el propio sitio, Open-Meteo (clima) y los dominios de GA4.
 
 - **Sección «Aliados» de SDDA** (3-dic-2026, publicada al fusionar su PR): `/sdda/aliados/` y
-  `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Los precios SDDA de los paquetes siguen sin definir
-  (la página dice «se lo decimos antes de empezar»). Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
+  `/sdda/aliados/proton.html`, detalle en `docs/aliados.md`. Precios SDDA de los paquetes fijados el 26-dic-2026
+  ($2,099, $4,199 y $7,699 con IVA incluido). Clics a Proton: evento `aliado_clic` (`analitica.js?v=4`); hoja `estilo.css?v=17`.
 
 - **Respaldo diario fuera de la VM** (C7, instalado el 20-dic-2026, 20:32): copia cifrada a las 03:00 (centro de
   México) en el bucket privado `respaldo-piloto-web-armando-2026`, 30 días de conservación. La VM usa la cuenta

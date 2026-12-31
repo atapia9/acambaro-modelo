@@ -32,8 +32,10 @@ El resto del texto se edita directamente en el HTML. `data/` se publica: no pone
 
 ## Pendiente de verificar
 
-- [ ] Precios SDDA de los tres paquetes: sin definir; la página dice «se lo decimos antes de empezar». Al fijarlos,
-      ponerlos en `precio_sdda` de `data/proton.json` y agregarlos como `Offer` en `scripts/seo-cabeceras.py`.
+- [x] Precios SDDA de los tres paquetes (26-dic-2026, decisión de Armando: IVA incluido, terminación 99): Arranque
+      seguro $2,099; Correo con el nombre de su negocio $4,199 (hasta 3 buzones); Negocio bajo llave $7,699 (hasta
+      3 personas); persona o buzón adicional $699. Horas estimadas a $1,200 la hora; medir el primer caso real.
+      Sujeto, como el resto de la v0.4, al visto bueno del contador (BF-1).
 - [ ] Precios personales y de empresa en proton.me. Pass Plus: la fuente trae US$1.99 y ≈US$2.99 al mes.
 - [ ] Que el descuento del 40 % del enlace de Drive siga vigente.
 - [ ] Unlimited no tiene enlace de afiliado propio: apunta al de Mail (`offer_id=7`).
