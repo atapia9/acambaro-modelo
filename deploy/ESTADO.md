@@ -1,13 +1,14 @@
-# Estado del piloto: 2 de diciembre de 2026
+# Estado del sitio: 1 de enero de 2027
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
-Todo está en `main` y publicado en `https://piloto.acambaro.com.mx`. El corte a producción (`acambaro.com.mx`) está
-previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecutado**: guía en `deploy/CORTE-PRODUCCION.md`.
+Todo está en `main` y publicado en `https://acambaro.com.mx`, en producción desde el corte del **30 de diciembre de 2026**
+(guía: `deploy/CORTE-PRODUCCION.md`). `https://piloto.acambaro.com.mx` sigue como espejo con `noindex`. Cada punto de abajo
+lleva su fecha; los anteriores al corte describen lo que había entonces.
 
 ## Ya funciona (en `main` y en la VM)
 
-- **Despliegue** automático a `https://piloto.acambaro.com.mx` en cada push a `main` (`.github/workflows/deploy-piloto.yml`).
+- **Despliegue** automático a producción y al piloto (la misma carpeta de la VM) en cada push a `main` (`.github/workflows/deploy-piloto.yml`).
 - **VM** `piloto-web` (GCP, proyecto `piloto-web-armando-2026`, zona `us-central1-a`): IP estática `piloto-web-ip`
   (35.209.123.194), alerta de presupuesto de 40 MXN al mes y `unattended-upgrades` activos. Administración con
   `gcloud compute ssh piloto-web` (si pide llave: `ssh-add --apple-load-keychain`).
@@ -25,15 +26,18 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
     **solo en `acambaro.com.mx` y solo si la persona acepta el aviso**, así que en el piloto no mide: empieza con el corte.
   - Receptor y `/etc/caddy/sitio.caddy` actualizados en la VM el 1-dic-2026; respaldos `*.antes-eventos.bak`.
 - **Atajo `sdda.acambaro.com.mx`** (desde el 2-dic-2026), detalle en `deploy/SUBDOMINIO-SDDA.md`: para tarjetas, QR
-  y anuncios. No sirve páginas: responde **302** a `https://piloto.acambaro.com.mx/sdda/<ruta>` y conserva la consulta
-  (`?utm_...`). Registro A `sdda` → 35.209.123.194 (TTL 300) en WordPress.com; certificado de Let's Encrypt emitido
-  por Caddy (lo renueva solo). El workflow comprueba el 302 en cada despliegue. Probado de punta a punta con un
+  y anuncios. No sirve páginas: desde el corte responde **301** a `https://acambaro.com.mx/sdda/<ruta>` y conserva la
+  consulta (`?utm_...`); antes era 302 al piloto. Registro A `sdda` → 35.209.123.194 (TTL 300) en WordPress.com; certificado de Let's Encrypt emitido
+  por Caddy (lo renueva solo). El workflow comprueba el 301 en cada despliegue. Probado de punta a punta con un
   formulario de diagnóstico (guardado, aviso de Resend entregado y registro de prueba borrado). La decisión P1 no
   cambia: la URL canónica de SDDA sigue siendo `/sdda/`. Respaldo en la VM: `/etc/caddy/Caddyfile.antes-sdda.bak`.
 - **Modo oscuro en los formularios** (corregido el 2-dic-2026): lo que se escribe en los campos del diagnóstico de
   SDDA y del alta de negocio ya se ve (antes salía negro sobre fondo oscuro). `assets/css/estilo.css` declara
   `color-scheme` por tema y usa `--borde-campo` (contraste de 3:1 o más) en los campos; hoja `estilo.css?v=15`.
   Revisado en local y en el celular, también con el modo oscuro del sistema.
+- **Página 404 propia** (instalada el 1-ene-2027): una ruta inexistente muestra `404.html` con estado 404; solo una lista
+  cerrada de rutas viejas va con 302 a WordPress.com. Detalle: `deploy/CORRECCION-404-SDDA.md`. Respaldo en la VM:
+  `/etc/caddy/sitio.caddy.antes-404.bak`.
 - **Seguridad:** el receptor exige el `Origin` del sitio y JSON exacto, limita envíos y eventos por IP (por separado,
   para que los eventos no gasten el tope de los formularios); Caddy con HSTS, CSP y demás encabezados en
   `deploy/caddy/sitio.caddy`. La CSP permite solo el propio sitio, Open-Meteo (clima) y los dominios de GA4.
@@ -75,9 +79,8 @@ previsto para el **30 de diciembre de 2026, desde las 12:00** y **no se ha ejecu
 2. **Antes del corte:** dejar publicadas en `/datos/` solo las fichas autorizadas (SDDA y Estética de Nely). Decidido por
    Armando el 20-dic-2026; se aplica cuando él lo indique. Lo que antes decía este punto ya está hecho: las 8 fichas
    ficticias se retiraron de `data/directorio.json` el 2-dic-2026 y `docs/decision-dueno-de-la-ficha.md` se revisó ese día.
-3. **Corte a producción** con `deploy/CORTE-PRODUCCION.md`. Incluye el atajo: al instalar `Caddyfile.produccion`
-   pasa solo a **301** a `acambaro.com.mx/sdda/`, pero hay que cambiar lo esperado en el paso «Verificar» del
-   workflow a `301 https://acambaro.com.mx/sdda/` (paso 5 de la guía) o el siguiente despliegue falla.
+3. ~~**Corte a producción**~~ **Hecho el 30-dic-2026.** El atajo `sdda` ya responde 301 a `acambaro.com.mx/sdda/` y el
+   paso «Verificar» del workflow ya lo espera.
 4. **Después del corte (30-dic-2026):** lista «Después del corte» de `docs/analitica.md`: aceptar el aviso en
    `acambaro.com.mx` y ver la visita en GA4 → Tiempo real, revisar `scripts/estadisticas-eventos.sh 1`, enviar el
    sitemap a Search Console y guardar el histórico de Jetpack Stats si se quiere la línea base. Tarea en Notion:
