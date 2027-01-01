@@ -76,9 +76,9 @@ lleva su fecha; los anteriores al corte describen lo que había entonces.
 1. **Configurar la propiedad GA4** (antes del 31-dic-2026): conservación 14 meses (lo dice el aviso de privacidad),
    Google Signals apagado, «medición mejorada» de clics salientes y formularios apagada, contenedor publicado.
    Tarea en Notion: «Configurar la propiedad GA4 (G-6RDBKMVB2J)».
-2. **Antes del corte:** dejar publicadas en `/datos/` solo las fichas autorizadas (SDDA y Estética de Nely). Decidido por
-   Armando el 20-dic-2026; se aplica cuando él lo indique. Lo que antes decía este punto ya está hecho: las 8 fichas
-   ficticias se retiraron de `data/directorio.json` el 2-dic-2026 y `docs/decision-dueno-de-la-ficha.md` se revisó ese día.
+2. ~~**Dejar publicadas en `/datos/` solo las fichas autorizadas**~~ **Ya no aplica.** El 23-dic-2026 Armando decidió que las
+   fichas del DENUE se quedan y también salen a producción, con el contacto y el domicilio enmascarados (reemplaza su
+   decisión del 20-dic; ver `deploy/CORTE-PRODUCCION.md` §0). Sigue pendiente la revisión legal del aviso de privacidad.
 3. ~~**Corte a producción**~~ **Hecho el 30-dic-2026.** El atajo `sdda` ya responde 301 a `acambaro.com.mx/sdda/` y el
    paso «Verificar» del workflow ya lo espera.
 4. **Después del corte (30-dic-2026):** lista «Después del corte» de `docs/analitica.md`: aceptar el aviso en
@@ -89,8 +89,8 @@ lleva su fecha; los anteriores al corte describen lo que había entonces.
 ## Rama PROD (DENUE como semilla del directorio)
 
 **Estado al 20-dic-2026: la rama ya está fusionada con `main` (PR #4) y el directorio está instalado en la VM**, con la
-base del DENUE publicada en `/datos/` del piloto. No hay que instalarlo de nuevo: lo que falta es dejar publicadas solo
-las fichas autorizadas («Pendiente», punto 2) y la revisión legal del aviso. Lo que sigue es el historial de las fases.
+base del DENUE publicada en `/datos/`, también en producción desde el corte. No hay que instalarlo de nuevo: lo que falta
+es la revisión legal del aviso. Lo que sigue es el historial de las fases.
 
 Rama `PROD`, creada el 2-dic-2026 desde `6f55bfa`.
 
