@@ -65,14 +65,14 @@ Acciones: **Migrar** (mismo contenido en el sitio nuevo) · **Transformar** (equ
 | `/2026/02/20/impulsa-la-transformacion-digital-…-recursos-humanos/` | Mantener en WP | 302 | Igual |
 | `/2025/11/25/video-explicativo-del-proyecto/` | Mantener en WP | 302 | Igual |
 | `/2025/11/05/✈️-de-american-airlines-a-acambaro-com-mx-…/` | Mantener en WP | 302 | Igual |
-| `/2025/07/30/vision-espacio-digital-permanente-acambaro/` | Mantener en WP | 302 | Igual (es el mural de píxeles retirado: candidata a archivar) |
-| `/category/<slug>/` (8) | Mantener en WP | 302 | Igual |
+| `/2025/07/30/vision-espacio-digital-permanente-acambaro/` | Archivar | 404 | Ya no está publicada en WordPress.com (1-ene-2027) |
+| `/category/acambaro-com-mx/` y `/category/noticias-y-actualizaciones-del-proyecto/` | Mantener en WP | 302 | Igual; las demás categorías no tienen entradas: 404 |
 | `/feed/` | Mantener en WP | 302 | Igual; después 301 a `/blog/feed.xml` |
 | `/wp-content/uploads/*` | Mantener en WP | 302 | Igual |
-| `/author/*` | Descartar | 301 | `/` |
+| `/author/*` y cualquier otra ruta inexistente | Descartar | 404 | `404.html` propia |
 
-Todas las filas de 301 ya existen en `deploy/caddy/sitio.caddy` (regla 4). Las de 302 las resuelve la regla 5
-(«lo que no existe aquí va a WordPress.com»). `amm.py validate` las probó contra el piloto: 26 de 26 correctas.
+**Actualizado el 1-ene-2027.** Las filas de 301 están en `deploy/caddy/sitio.caddy` (regla 4). Las de 302 son la lista
+cerrada de la regla 5; lo que no está en ella da 404 (regla 5 bis). Antes del cambio, `amm.py validate` las probó contra el piloto: 26 de 26 correctas.
 
 ## 4. Si se revoca D3 (migrar las entradas)
 
@@ -94,5 +94,5 @@ como origen de lo no migrado al menos 30 días.
    plan del dominio se mantiene aunque se cierre el sitio. Confirmar en el panel antes de cerrarlo.
 3. Es la vuelta atrás de los primeros 30 días (`PLAN_ROLLBACK.md`).
 
-Para apagarlo: decidir archivar o migrar cada entrada, quitar la regla 5 de `sitio.caddy` (lo que falte dará
+Para apagarlo: decidir archivar o migrar cada entrada, quitar la regla 5 de `sitio.caddy` (sus rutas darán
 404), agregar `redir /feed /blog/feed.xml 301`, y repetir `amm.py validate --base https://acambaro.com.mx`.

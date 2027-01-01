@@ -23,7 +23,7 @@ B
 cat > "$T/bin/curl" <<'B'
 #!/bin/bash
 u="${@: -1}"
-case "$u" in *sdda*) printf '302 https://piloto.acambaro.com.mx/sdda/';; *ensayo*) grep -q ensayo "$T/zona" && grep -q '^restart' "$T/systemctl" && printf '200 ' || { printf '000 '; exit 60; };; *) printf '200 ';; esac
+case "$u" in *sdda*) printf '301 https://acambaro.com.mx/sdda/';; *ensayo*) grep -q ensayo "$T/zona" && grep -q '^restart' "$T/systemctl" && printf '200 ' || { printf '000 '; exit 60; };; *) printf '200 ';; esac
 B
 printf '#!/bin/bash\nexec "$@"\n' > "$T/bin/sudo"; chmod +x "$T"/bin/*; export PATH="$T/bin:$PATH" PAUSA=0.2 ESTADO="$T/e"
 S="$D/ensayo/ensayo.sh"
