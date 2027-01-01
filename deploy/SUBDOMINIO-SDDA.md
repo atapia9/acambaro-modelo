@@ -1,7 +1,8 @@
 # Subdominio `sdda.acambaro.com.mx` (atajo, modelo B)
 
 **Preparado:** 1 de diciembre de 2026. **Estado:** **activo desde el 2 de diciembre de 2026** (DNS, Caddy del piloto,
-certificado, comprobación del workflow y prueba del formulario hechos). Pendiente solo lo del día del corte (§6).
+certificado, comprobación del workflow y prueba del formulario hechos). Desde el corte responde **301** a
+`acambaro.com.mx/sdda/` (comprobado el 1 de enero de 2027: conserva la ruta y la consulta).
 Esta carpeta (`deploy/`) no se publica en el sitio.
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
@@ -110,14 +111,14 @@ vale.
 for u in https://sdda.acambaro.com.mx/ https://sdda.acambaro.com.mx/servicios.html "https://sdda.acambaro.com.mx/?utm_source=prueba" https://sdda.acambaro.com.mx/sdda/diagnostico.html http://sdda.acambaro.com.mx/; do printf "%-55s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$u"; done
 ```
 
-Esperado antes del corte:
+Esperado desde el corte:
 
 | Pide | Código | Destino |
 | :--- | :--- | :--- |
-| `/` | 302 | `https://piloto.acambaro.com.mx/sdda/` |
-| `/servicios.html` | 302 | `https://piloto.acambaro.com.mx/sdda/servicios.html` |
-| `/?utm_source=prueba` | 302 | `https://piloto.acambaro.com.mx/sdda/?utm_source=prueba` |
-| `/sdda/diagnostico.html` | 302 | `https://piloto.acambaro.com.mx/sdda/diagnostico.html` |
+| `/` | 301 | `https://acambaro.com.mx/sdda/` |
+| `/servicios.html` | 301 | `https://acambaro.com.mx/sdda/servicios.html` |
+| `/?utm_source=prueba` | 301 | `https://acambaro.com.mx/sdda/?utm_source=prueba` |
+| `/sdda/diagnostico.html` | 301 | `https://acambaro.com.mx/sdda/diagnostico.html` |
 | `http://…/` | 308 | `https://sdda.acambaro.com.mx/` (Caddy fuerza HTTPS) |
 
 Encabezados y certificado:
@@ -139,7 +140,7 @@ Que el piloto y la raíz no cambiaron:
 for u in https://piloto.acambaro.com.mx/ https://piloto.acambaro.com.mx/sdda/ https://acambaro.com.mx/; do printf "%-45s " "$u"; curl -s -o /dev/null -w "%{http_code}\n" "$u"; done
 ```
 
-Esperado: `200`, `200`, `200` (la raíz sigue siendo WordPress hasta el corte).
+Esperado: `200`, `200`, `200` (la raíz es el sitio nuevo desde el corte).
 
 **Prueba del diagnóstico y del receptor:** en el celular abre `https://sdda.acambaro.com.mx/diagnostico.html` y confirma
 que llegas a `/diagnostico-expres/` (el formulario es de Google). Para probar el receptor y el aviso de Resend, envía en
@@ -154,10 +155,10 @@ que llegas a `/diagnostico-expres/` (el formulario es de Google). Para probar el
 
 ```bash
 loc=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --retry 3 https://sdda.acambaro.com.mx/)
-echo "sdda -> $loc"; [ "$loc" = "302 https://piloto.acambaro.com.mx/sdda/" ]
+echo "sdda -> $loc"; [ "$loc" = "301 https://acambaro.com.mx/sdda/" ]
 ```
 
-Después del corte, cambia el valor esperado a `301 https://acambaro.com.mx/sdda/`.
+El valor esperado cambió de 302 (piloto) a 301 con el corte del 30-dic-2026.
 
 ---
 
@@ -195,9 +196,9 @@ Requiere un ADR nuevo que reemplace la decisión P1 y cambios en Caddy, `scripts
 `FORM_ORIGINS` del receptor. Riesgos conocidos:
 
 - **Bucle de redirección** si la regla `/sdda/* → subdominio` se pone en el bloque común `sitio.caddy` (el
-  subdominio reescribe a `/sdda/...` y se redirigiría a sí mismo). También `/diagnostico` (`sitio.caddy:85`).
+  subdominio reescribe a `/sdda/...` y se redirigiría a sí mismo). También `/diagnostico` (`sitio.caddy`, paso 4).
 - El subdominio tendría que servir `/assets/`, `/data/` y `/api/` sin reescribir, y no mandar lo faltante a
-  WordPress (`sitio.caddy:91`).
+  WordPress (`sitio.caddy`, paso 5).
 - Las páginas de `sdda/` usan enlaces relativos al portal (`../`, `../aviso-de-privacidad.html`,
   `../diagnostico-expres/`): tendrían que ser absolutos.
 - Analítica: el consentimiento de GA4 se guarda por origen (el aviso saldría dos veces), `borrarCookiesGA` no borra

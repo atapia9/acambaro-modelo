@@ -22,7 +22,7 @@ vecinos() {   # el piloto y el atajo de SDDA deben seguir igual
   local m=0
   [ "$(codigo https://piloto.acambaro.com.mx/)" = "200 " ] && echo "OK  piloto" || { echo "FALLA  piloto"; m=1; }
   [ "$(codigo https://piloto.acambaro.com.mx/api/salud)" = "200 " ] && echo "OK  formularios" || { echo "FALLA  formularios"; m=1; }
-  [ "$(codigo https://sdda.acambaro.com.mx/)" = "302 https://piloto.acambaro.com.mx/sdda/" ] && echo "OK  sdda" || { echo "FALLA  sdda"; m=1; }
+  [ "$(codigo https://sdda.acambaro.com.mx/)" = "301 https://acambaro.com.mx/sdda/" ] && echo "OK  sdda" || { echo "FALLA  sdda"; m=1; }
   return $m
 }
 
