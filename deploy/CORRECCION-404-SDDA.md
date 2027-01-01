@@ -1,6 +1,7 @@
 # Corrección: página 404 propia y redirecciones (1 de enero de 2027)
 
-**Estado:** preparado, **sin instalar en la VM**. Esta carpeta (`deploy/`) no se publica en el sitio.
+**Estado:** **instalado en la VM y verificado el 1 de enero de 2027** en producción y piloto (0 fallas). No hay que repetirlo.
+Los pasos quedan como registro. Esta carpeta (`deploy/`) no se publica en el sitio.
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
 
@@ -12,7 +13,7 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 - En la VM se reemplaza **un solo archivo**: `/etc/caddy/sitio.caddy`. Lo usan producción y piloto; el piloto conserva su `noindex`.
 
 **Regla de esta semana: recargar, nunca reiniciar Caddy** (límite de certificados de Let's Encrypt). Si la recarga falla,
-Caddy sigue con la configuración anterior: ve a «Vuelta atrás».
+Caddy sigue con la configuración anterior: ve a la sección de emergencia, al final.
 
 ## 1. Publicar la página (primero)
 
@@ -78,9 +79,9 @@ sudo install -m 644 -o root -g root /tmp/sitio.caddy.nuevo /etc/caddy/sitio.cadd
 sudo systemctl reload caddy && systemctl is-active caddy
 ```
 
-Debe decir `active`. Si la recarga da error, **no reinicies**: vuelta atrás.
+Debe decir `active`. Si la recarga da error, **no reinicies**: ve a la sección de emergencia, al final.
 
-## 6. Verificar (en la Mac)
+## 6. Verificar (en la Mac; sal de la VM con `exit`)
 
 ```bash
 curl -sI https://acambaro.com.mx/ | head -1
@@ -109,13 +110,13 @@ curl -sI https://piloto.acambaro.com.mx/ruta-inventada-prueba | grep -iE '^(HTTP
 Esperado, en orden: `200`; `404`; `301` a `https://acambaro.com.mx/sdda/`; `https://acambaro.com.mx/sdda/?utm_source=prueba`;
 `0`; `404` con `noindex, nofollow`.
 
-Todo junto, con las rutas de WordPress y los encabezados:
+Todo junto, con las rutas de WordPress y los encabezados (**en la Mac**; el script no está en la VM):
 
 ```bash
 bash scripts/qa-lanzamiento.sh https://acambaro.com.mx
 ```
 
-Debe terminar en `Fallas: 0`.
+Debe terminar en `Fallas: 0`. **Con eso la instalación está completa.**
 
 Al terminar, borra los temporales en la VM:
 
@@ -123,7 +124,16 @@ Al terminar, borra los temporales en la VM:
 sudo rm -f /tmp/sitio.caddy.anterior /tmp/sitio.caddy.nuevo /tmp/Caddyfile.produccion /tmp/Caddyfile.prueba
 ```
 
-## Vuelta atrás (en la VM)
+## Prueba local
+
+Sin tocar la VM (requiere Caddy; con `CADDY=/ruta/caddy` si no está instalado): `bash deploy/caddy/pruebas/probar.sh`.
+
+---
+
+## SOLO EN EMERGENCIA: vuelta atrás (en la VM)
+
+> **No es un paso de la instalación.** Estos comandos la deshacen. Úsalos solo si la recarga falló o el sitio se
+> comporta mal. Si el paso 6 salió bien, no los ejecutes.
 
 ```bash
 sudo cp -p /etc/caddy/sitio.caddy.antes-404.bak /etc/caddy/sitio.caddy
@@ -134,7 +144,3 @@ sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile && sudo sy
 ```
 
 Las rutas inexistentes vuelven a ir a WordPress.com. `404.html` puede quedarse publicada.
-
-## Prueba local
-
-Sin tocar la VM (requiere Caddy; con `CADDY=/ruta/caddy` si no está instalado): `bash deploy/caddy/pruebas/probar.sh`.

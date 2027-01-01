@@ -9,7 +9,7 @@ Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroali
 ### Corregido
 
 - Las rutas inexistentes muestran `404.html` con estado 404; el 302 a WordPress.com queda solo para una lista cerrada.
-  La 404 conserva los encabezados de seguridad. **Falta instalarlo en la VM:** `deploy/CORRECCION-404-SDDA.md`.
+  La 404 conserva los encabezados de seguridad. Instalado en la VM y verificado el mismo día: `deploy/CORRECCION-404-SDDA.md`.
 - `acerca-del-directorio.html` cita al INEGI como sugieren sus términos y ya no lleva el comentario «POR VERIFICAR».
 - El ensayo y la guía de `sdda.acambaro.com.mx` esperan el 301 vigente desde el corte.
 
