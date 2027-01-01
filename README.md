@@ -17,10 +17,11 @@ Modelo (prototipo) de dos sitios hermanos en un solo repositorio:
   (copiados del repo `diagnostico-expres`; su aviso de privacidad es propio).
 
 **Destino actual:** este repositorio **es** el sitio que se publica. Es estatico, lo
-sirve Caddy en la VM `piloto-web` de Google Cloud y hoy se ve en
-<https://piloto.acambaro.com.mx>. El corte de `acambaro.com.mx`, que hoy sigue en
-WordPress.com, esta previsto para el 30 de diciembre de 2026 desde las 12:00
-(`deploy/CORTE-PRODUCCION.md`). El DNS se queda en WordPress.com.
+sirve Caddy en la VM `piloto-web` de Google Cloud y esta en produccion en
+<https://acambaro.com.mx> desde el corte del 30 de diciembre de 2026
+(`deploy/CORTE-PRODUCCION.md`). <https://piloto.acambaro.com.mx> es un espejo con
+`noindex`, y `sdda.acambaro.com.mx` responde 301 a `acambaro.com.mx/sdda/`. El DNS se
+queda en WordPress.com, igual que unas pocas entradas viejas (`deploy/caddy/sitio.caddy`, paso 5).
 
 WordPress ya no es el destino de este modelo. **`A-WORDPRESS.md`** (puente a WordPress
 con Kadence) se conserva como referencia por si mas adelante se decide traducirlo; esa
@@ -262,7 +263,7 @@ Cada push a `main` publica el sitio en la VM con GitHub Actions
 (`.github/workflows/deploy-piloto.yml`). `scripts/deploy-piloto.sh` copia solo una lista
 blanca de archivos: `docs/`, `deploy/`, `scripts/` y los `.md` no se publican.
 
-**Sitio:** <https://piloto.acambaro.com.mx> · Repositorio:
+**Sitio:** <https://acambaro.com.mx> (espejo: <https://piloto.acambaro.com.mx>) · Repositorio:
 <https://github.com/atapia9/acambaro-modelo>, rama `main`.
 
 Los cambios entran por una rama y un pull request; al fusionarlo en `main` se despliega

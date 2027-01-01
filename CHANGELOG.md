@@ -4,6 +4,13 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2027-01-01 · rama `docs/estado-tras-corte`
+
+### Cambiado
+
+- `README.md` y `deploy/ESTADO.md` reflejan que el corte se hizo el 30-dic-2026, que `sdda.acambaro.com.mx` responde 301 y
+  que la página 404 propia está activa. Solo documentación; el sitio no cambia.
+
 ## 2027-01-01 · rama `correccion-404-sdda-inegi`
 
 ### Corregido
