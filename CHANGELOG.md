@@ -4,6 +4,13 @@ Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por 
 
 Formato: lo más reciente arriba. Historial anterior: `git log` y `docs/retroalimentacion.md`.
 
+## 2027-01-01 · rama `docs/corte-hecho`
+
+### Corregido
+
+- `deploy/CORTE-PRODUCCION.md` ya no dice que el corte está por ejecutarse: avisa que se hizo el 30-dic-2026, que los pasos
+  no se repiten y que el workflow ya espera el 301 de `sdda`. Solo documentación; el sitio no cambia.
+
 ## 2027-01-01 · rama `docs/estado-tras-corte`
 
 ### Cambiado
