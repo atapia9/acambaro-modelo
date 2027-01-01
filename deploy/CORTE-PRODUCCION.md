@@ -56,8 +56,8 @@ Ya se validó y se probó en la VM con una copia temporal:
   consulta `?utm_...`.
 - Cualquier ruta que no exista en el sitio nuevo (entradas del blog, `/feed/`, `/category/...`, `/wp-content/...`) va con
   **302** a `https://jatapia99-tvcaz.wordpress.com` con la misma ruta. Es temporal: cuando el contenido se migre o se
-  descarte, ese bloque se cambia por un 404. **Desde el 1-ene-2027 el repositorio solo manda allá una lista cerrada de
-  rutas; lo demás muestra `404.html`.** Instalación en la VM: `deploy/CORRECCION-404-SDDA.md`.
+  descarte, ese bloque se cambia por un 404. **Desde el 1-ene-2027 solo va allá una lista cerrada de
+  rutas; lo demás muestra `404.html`.** Instalado en la VM: `deploy/CORRECCION-404-SDDA.md`.
 
 Caddy emite solo los certificados de `acambaro.com.mx` y `www`, en cuanto el DNS apunta a la VM (el de `sdda` ya lo
 tiene si se instaló el atajo antes del corte).
