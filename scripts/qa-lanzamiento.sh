@@ -67,6 +67,22 @@ done <<'URLS'
 /2025/07/30/vision-espacio-digital-permanente-acambaro/
 URLS
 
+echo "== Pagina 404 y redirecciones (1-ene-2027; regla en deploy/caddy/sitio.caddy, pasos 5 y 5 bis)"
+va() { # ruta o URL, codigo y destino esperados
+  local u="$1" r; [[ "$u" == http* ]] || u="$BASE$u"
+  r="$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$u")"
+  [ "$r" = "$2 $3" ] && ok "$1 -> $r" || falla "$1 -> $r (se esperaba $2 $3)"
+}
+W=https://jatapia99-tvcaz.wordpress.com
+va / 200 ""; va /sdda/ 200 ""; va /radio/ 200 ""
+va /ruta-inventada-prueba 404 ""
+curl -s -m 20 "$BASE/ruta-inventada-prueba" | grep -q 'No encontramos esta página' && ok "la 404 es la pagina propia" || falla "la 404 no muestra la pagina propia"
+curl -sI -m 20 "$BASE/ruta-inventada-prueba" | grep -qi '^content-security-policy:' && ok "la 404 lleva encabezados de seguridad" || falla "la 404 va sin encabezados de seguridad"
+va /2026/11/20/oferta-especial-conexion-emprendedora-unadm-2026/ 302 "$W/2026/11/20/oferta-especial-conexion-emprendedora-unadm-2026/"
+va /feed/ 302 "$W/feed/"
+va https://sdda.acambaro.com.mx/ 301 https://acambaro.com.mx/sdda/
+va "https://sdda.acambaro.com.mx/?utm_source=prueba" 301 "https://acambaro.com.mx/sdda/?utm_source=prueba"
+
 echo "== Correo del dominio (DNS)"
 mx="$(dig +short MX acambaro.com.mx)"; spf="$(dig +short TXT acambaro.com.mx | grep spf1)"; dmarc="$(dig +short TXT _dmarc.acambaro.com.mx)"
 grep -q protonmail <<<"$mx" && ok "MX en Proton" || falla "MX inesperado: $mx"

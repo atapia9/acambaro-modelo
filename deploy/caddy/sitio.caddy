@@ -6,6 +6,28 @@
 # los formularios, 404 a lo oculto). Todo va dentro de un solo `route` para que las
 # reglas se apliquen EN ESTE ORDEN y ninguna se salte a otra.
 
+# Encabezados de seguridad. Aparte porque `-Server` los aplaza al final de la respuesta y en
+# una respuesta de error Caddy no los arrastra: handle_errors tiene que importarlos tambien.
+(encabezados) {
+	header {
+		# HTTPS obligatorio por 1 año. Sin includeSubDomains: no forzar otros
+		# subdominios de acambaro.com.mx (correo, etc.) que no controla esta VM.
+		Strict-Transport-Security "max-age=31536000"
+		# Misma politica que el <meta> de cada pagina, mas lo que un <meta> no puede
+		# declarar. Los formularios usan fetch al mismo dominio: connect-src 'self'.
+		# Dominios de Google: solo para GA4, que analitica.js carga UNICAMENTE en
+		# acambaro.com.mx y si la persona acepta (docs/analitica.md).
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+}
+
 (sitio) {
 	root * /var/www/piloto
 
@@ -34,8 +56,9 @@
 	}
 	encode zstd gzip
 
-	# Pagina propia para lo que no existe (cuando se quite el reenvio a WordPress del paso 5).
+	# Pagina propia para lo que no existe, con estado 404 (la dispara `error` en el paso 5).
 	handle_errors {
+		import encabezados
 		@noEsta expression {err.status_code} == 404
 		handle @noEsta {
 			rewrite * /404.html
@@ -43,23 +66,7 @@
 		}
 	}
 
-	header {
-		# HTTPS obligatorio por 1 año. Sin includeSubDomains: no forzar otros
-		# subdominios de acambaro.com.mx (correo, etc.) que no controla esta VM.
-		Strict-Transport-Security "max-age=31536000"
-		# Misma politica que el <meta> de cada pagina, mas lo que un <meta> no puede
-		# declarar. Los formularios usan fetch al mismo dominio: connect-src 'self'.
-		# Dominios de Google: solo para GA4, que analitica.js carga UNICAMENTE en
-		# acambaro.com.mx y si la persona acepta (docs/analitica.md).
-		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-		X-Frame-Options "DENY"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
-		Cross-Origin-Opener-Policy "same-origin"
-		Cross-Origin-Resource-Policy "same-origin"
-		-Server
-	}
+	import encabezados
 
 	route {
 		# 1) Archivos ocultos y lo que no es del sitio: 404 (antes que el reenvio a WordPress).
@@ -116,11 +123,27 @@
 			redir {uri} 301
 		}
 
-		# 5) Mientras dure la transicion, lo que no exista aqui sigue viviendo en WordPress.com
-		#    (entradas del blog, /contacto/, /feed/, imagenes de /wp-content/). Cuando ya no haga
-		#    falta, borra estas dos lineas: lo que no exista dara 404 normal.
+		# 5) Lo unico que sigue viviendo en WordPress.com mientras dure la transicion: entradas
+		#    publicadas, las dos categorias con entradas, el feed y las imagenes. Lista revisada el
+		#    1-ene-2027 contra la API publica de WordPress.com. Si alla se retira algo, quitalo de aqui.
+		@wordpress {
+			path /2026/11/29/vista-previa-nuevo-sitio-acambaro /2026/11/29/vista-previa-nuevo-sitio-acambaro/
+			path /2026/11/20/oferta-especial-conexion-emprendedora-unadm-2026 /2026/11/20/oferta-especial-conexion-emprendedora-unadm-2026/
+			path /2026/09/06/directorio-negocios-enero-2027 /2026/09/06/directorio-negocios-enero-2027/
+			path /2026/04/07/privacidad-digital-para-directivos-alternativa-segura-a-gmail /2026/04/07/privacidad-digital-para-directivos-alternativa-segura-a-gmail/
+			path /2026/02/20/impulsa-la-transformacion-digital-de-tu-empresa-en-acambaro-con-una-consultoria-gratuita-en-recursos-humanos /2026/02/20/impulsa-la-transformacion-digital-de-tu-empresa-en-acambaro-con-una-consultoria-gratuita-en-recursos-humanos/
+			path /2025/11/25/video-explicativo-del-proyecto /2025/11/25/video-explicativo-del-proyecto/
+			path /2025/11/05/✈️-de-american-airlines-a-acambaro-com-mx-el-poder-de-conectar-tecnologia-vision-y-comunidad /2025/11/05/✈️-de-american-airlines-a-acambaro-com-mx-el-poder-de-conectar-tecnologia-vision-y-comunidad/
+			path /category/acambaro-com-mx /category/acambaro-com-mx/
+			path /category/noticias-y-actualizaciones-del-proyecto /category/noticias-y-actualizaciones-del-proyecto/
+			path /feed /feed/
+			path /wp-content/uploads/*
+		}
+		redir @wordpress https://jatapia99-tvcaz.wordpress.com{uri} 302
+
+		# 5 bis) Cualquier otra ruta que no exista: 404.html con estado 404 (handle_errors, arriba).
 		@falta not file {path} {path}/index.html
-		redir @falta https://jatapia99-tvcaz.wordpress.com{uri} 302
+		error @falta 404
 
 		# 6) Archivos del sitio.
 		file_server

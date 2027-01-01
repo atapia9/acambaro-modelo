@@ -56,7 +56,8 @@ Ya se validó y se probó en la VM con una copia temporal:
   consulta `?utm_...`.
 - Cualquier ruta que no exista en el sitio nuevo (entradas del blog, `/feed/`, `/category/...`, `/wp-content/...`) va con
   **302** a `https://jatapia99-tvcaz.wordpress.com` con la misma ruta. Es temporal: cuando el contenido se migre o se
-  descarte, ese bloque se cambia por un 404.
+  descarte, ese bloque se cambia por un 404. **Desde el 1-ene-2027 el repositorio solo manda allá una lista cerrada de
+  rutas; lo demás muestra `404.html`.** Instalación en la VM: `deploy/CORRECCION-404-SDDA.md`.
 
 Caddy emite solo los certificados de `acambaro.com.mx` y `www`, en cuanto el DNS apunta a la VM (el de `sdda` ya lo
 tiene si se instaló el atajo antes del corte).
@@ -135,7 +136,7 @@ Compara el DNS completo con la captura base; solo deben cambiar los A de la raí
 - En Google Search Console, sube un `sitemap.xml` del sitio nuevo cuando exista.
 - Revisa la analítica con la lista «Después del corte» de `docs/analitica.md` (eventos propios y GA4). Jetpack Stats
   deja de contar en este momento.
-- Cuando el contenido de WordPress se haya migrado o descartado, cambia el bloque `handle @falta` por un 404 y decide
+- Cuando el contenido de WordPress se haya migrado o descartado, quita el bloque `@wordpress` (paso 5 de `sitio.caddy`) y decide
   qué hacer con el sitio de WordPress.com.
 
 ---
