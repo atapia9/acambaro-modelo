@@ -1,9 +1,13 @@
 # Corte a producción: acambaro.com.mx de WordPress.com a la VM de GCP
 
-**Preparado:** 28 de noviembre de 2026 (§0 actualizada el 23 de diciembre). **Estado:** listo para ejecutar, **no ejecutado**.
+**Preparado:** 28 de noviembre de 2026 (§0 actualizada el 23 de diciembre). **Estado:** **ejecutado el 30 de diciembre de 2026**.
 Esta carpeta (`deploy/`) no se publica en el sitio.
 
 Este material fue elaborado con asistencia de Claude (Anthropic) y revisado por Armando Tapia.
+
+> **El corte ya se hizo: no repitas los pasos de DNS ni de Caddy (§3).** Quedan como registro y escritos como se
+> prepararon: donde dicen «hoy», se refieren a antes del corte. Siguen vigentes la vuelta atrás (§4), solo para una
+> emergencia, y lo que falte de «Después del corte» (§3, paso 5). Estado actual del sitio: `deploy/ESTADO.md`.
 
 ---
 
@@ -64,7 +68,7 @@ tiene si se instaló el atajo antes del corte).
 
 ---
 
-## 3. Pasos del corte (unos 20 minutos más la propagación)
+## 3. Pasos del corte (ya ejecutados el 30-dic-2026; no repetir)
 
 Antes de empezar, en Cloud Shell: `bash deploy/validar-corte.sh` debe terminar en «C10 CORRECTO».
 
@@ -130,9 +134,8 @@ Compara el DNS completo con la captura base; solo deben cambiar los A de la raí
 ### Paso 5. Después del corte
 
 - Suma el sitio al monitoreo, en Cloud Shell: `bash deploy/monitoreo/monitoreo.sh corte`.
-- Cambia la verificación del workflow (`.github/workflows/deploy-piloto.yml`) para que pruebe `https://acambaro.com.mx`.
-  En el mismo paso, cambia lo esperado del atajo `sdda.acambaro.com.mx` a `301 https://acambaro.com.mx/sdda/`
-  (hoy espera `302` al piloto; si no se cambia, el siguiente despliegue falla).
+- ~~Cambiar la verificación del workflow~~ **Hecho (PR #53):** `.github/workflows/deploy-piloto.yml` ya prueba
+  `https://acambaro.com.mx` y espera `301 https://acambaro.com.mx/sdda/` del atajo `sdda.acambaro.com.mx`. No hay que editarlo.
 - En Google Search Console, sube un `sitemap.xml` del sitio nuevo cuando exista.
 - Revisa la analítica con la lista «Después del corte» de `docs/analitica.md` (eventos propios y GA4). Jetpack Stats
   deja de contar en este momento.
