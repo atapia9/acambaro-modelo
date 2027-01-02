@@ -14,6 +14,7 @@ dias = int(sys.argv[1]); desde = datetime.now(timezone.utc) - timedelta(days=dia
 tipos = collections.Counter(); por_dia = collections.Counter(); redes = collections.Counter()
 negocios = collections.Counter(); campanas = collections.Counter(); conv_campana = collections.Counter()
 formularios = collections.Counter(); paginas_cta = collections.Counter(); salidas = collections.Counter(); n = 0
+plataformas = collections.Counter(); episodios = collections.Counter()
 CONVERSION = ("formulario_enviado", "diagnostico_formulario", "cita_reserva", "whatsapp", "telefono", "correo")
 for linea in sys.stdin:
     try: e = json.loads(linea); t = datetime.fromisoformat(e["recibido"])
@@ -28,6 +29,8 @@ for linea in sys.stdin:
     if tipo == "formulario_enviado": formularios[e.get("destino", "?")] += 1
     if tipo in ("cta_diagnostico", "diagnostico_formulario"): paginas_cta["%s desde %s" % (tipo, e.get("pagina", "?"))] += 1
     if tipo == "salida": salidas[e.get("destino", "?")] += 1
+    if tipo == "radio_plataforma": plataformas[e.get("destino", "?")] += 1
+    if tipo == "radio_reproduccion": episodios[e.get("destino", "?")] += 1
 def bloque(titulo, c, k=10):
     print(f"\n{titulo}:")
     if not c: print("  (nada)"); return
@@ -40,6 +43,8 @@ bloque("Hacia el Diagnostico expres (clic y desde que pagina)", paginas_cta)
 bloque("Llegadas por campana (utm_source / utm_campaign)", campanas)
 bloque("Conversiones atribuidas a una campana", conv_campana)
 bloque("Redes sociales (clics de salida)", redes)
+bloque("Radio: clics por plataforma", plataformas)
+bloque("Radio: reproducciones por episodio (en /radio/)", episodios, 20)
 bloque("Directorio: clics por negocio (reporte al anunciante)", negocios)
 bloque("Otros sitios a los que salen", salidas, 8)
 ' "$DIAS"
