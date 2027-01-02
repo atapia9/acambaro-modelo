@@ -92,7 +92,7 @@ if plataformas:
         f' data-evento="radio_plataforma" data-evento-destino="{p["id"]}">{escape(p["nombre"])}</a>' for p in plataformas)
     bloque_plataformas = f"""
     <section id="plataformas">
-      <h2>Síguelo en tu aplicación</h2>
+      <h2>Escúchalo también en</h2>
       <div class="botones">
 {enlaces}
       </div>
