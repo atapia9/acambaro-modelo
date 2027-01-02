@@ -5,10 +5,10 @@
     "aviso_ia": "Las voces de este podcast se generan con inteligencia artificial. Los conductores no son personas reales. Acambaro.com.mx define los temas y revisa cada episodio antes de publicarlo."
   },
   "plataformas": [
-    { "nombre": "Spotify", "id": "spotify", "url": "" },
-    { "nombre": "Apple Podcasts", "id": "apple", "url": "" },
-    { "nombre": "Amazon Music", "id": "amazon", "url": "" },
-    { "nombre": "YouTube", "id": "youtube", "url": "" }
+    { "nombre": "Spotify", "id": "spotify", "url": "https://open.spotify.com/show/3JPF7npAlXdW8BzotZGKVr" },
+    { "nombre": "Apple Podcasts", "id": "apple", "url": "https://podcasts.apple.com/mx/podcast/acambaro.com.mx-radio/id6850385173" },
+    { "nombre": "Amazon Music", "id": "amazon", "url": "https://music.amazon.com.mx/podcasts/e22c4114-ed9f-4933-9bf8-971114955955/acambarocommx-radio" },
+    { "nombre": "YouTube", "id": "youtube", "url": "https://www.youtube.com/playlist?list=PLChtW-fVdpgM" }
   ],
   "episodios": [
     {
